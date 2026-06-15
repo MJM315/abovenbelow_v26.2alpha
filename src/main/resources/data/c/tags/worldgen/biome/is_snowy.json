@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "abovenbelow:frosted_taiga",
+    "abovenbelow:snowy_desert",
+    "abovenbelow:frozen_swamp",
+    "abovenbelow:windswept_ice_spikes",
+    "minecraft:windswept_gravelly_hills",
+    "abovenbelow:frozen_cliffs",
+    "abovenbelow:popsicle_plains",
+    "abovenbelow:mega_ice_spikes",
+    "abovenbelow:amethyst_peaks",
+    "abovenbelow:starview_peaks",
+    "abovenbelow:frozen_caves"
+  ]
+}

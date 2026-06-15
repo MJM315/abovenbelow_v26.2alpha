@@ -1,0 +1,41 @@
+{
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:dual_noise_provider",
+            "noise": {
+              "amplitudes": [
+                1
+              ],
+              "firstOctave": -1
+            },
+            "scale": 1,
+            "seed": 2345,
+            "slow_noise": {
+              "amplitudes": [
+                1
+              ],
+              "firstOctave": -1
+            },
+            "slow_scale": 1,
+            "states": [
+              {
+                "Name": "minecraft:pitcher_plant",
+                "Properties": {
+                  "half": "lower"
+                }
+              },
+              {
+                "Name": "minecraft:torchflower"
+              },
+              {
+                "Name": "minecraft:golden_dandelion"
+              }
+            ],
+            "variety": [
+              1,
+              3
+            ]
+          }
+        }
+      }

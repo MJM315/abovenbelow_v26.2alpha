@@ -1,0 +1,22 @@
+{
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "abovenbelow:daffodil"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "abovenbelow:asiatic_lily"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      }

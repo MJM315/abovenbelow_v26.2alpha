@@ -1,0 +1,59 @@
+{
+  "fallback": "abovenbelow:hall_spread",
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "location": "abovenbelow:stronghold/crossroads1",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "abovenbelow:stronghold/crossroads2",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "abovenbelow:stronghold/crossroads3",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/library",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/mega_library",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:stronghold/boss",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

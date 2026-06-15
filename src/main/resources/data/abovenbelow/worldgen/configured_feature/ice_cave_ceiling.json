@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:vegetation_patch",
+  "config": {
+    "surface": "ceiling",
+    "depth": 1,
+    "vertical_range": 10,
+    "extra_bottom_block_chance": 1,
+    "extra_edge_column_chance": 0.3,
+    "vegetation_chance": 0.02,
+    "xz_radius": 12,
+    "replaceable": "#minecraft:overworld_carver_replaceables",
+    "ground_state": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 1,
+          "data": {
+            "Name": "minecraft:blue_ice"
+          }
+        },
+        {
+          "weight": 10,
+          "data": {
+            "Name": "minecraft:packed_ice"
+          }
+        }
+      ]
+    },
+    "vegetation_feature": {
+      "feature": {
+        "config": {
+          "direction": "down",
+          "allowed_placement": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          },
+          "prioritize_tip": true,
+          "layers": [
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 0,
+                "max_inclusive": 1
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:packed_ice"
+
+                }
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 1
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "abovenbelow:ice_spike",
+                  "Properties": {
+                    "thickness": "base",
+                    "vertical_direction": "down",
+                    "waterlogged": "false"
+                  }
+                }
+              }
+            },
+            {
+              "height": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 0,
+                "max_inclusive": 2
+              },
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "abovenbelow:ice_spike",
+                  "Properties": {
+                    "thickness": "middle",
+                    "vertical_direction": "down",
+                    "waterlogged": "false"
+                  }
+                }
+              }
+            },
+            {
+              "height": 1,
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "abovenbelow:ice_spike",
+                  "Properties": {
+                    "thickness": "frustum",
+                    "vertical_direction": "down",
+                    "waterlogged": "false"
+                  }
+                }
+              }
+            },
+            {
+              "height": 1,
+              "provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "abovenbelow:ice_spike",
+                  "Properties": {
+                    "thickness": "tip",
+                    "vertical_direction": "down",
+                    "waterlogged": "false"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "type": "minecraft:block_column"
+      },
+      "placement": []
+    }
+  }
+}

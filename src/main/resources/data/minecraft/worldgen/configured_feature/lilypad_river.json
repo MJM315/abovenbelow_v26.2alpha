@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 5,
+                "data": {
+                  "Name": "minecraft:lily_pad"
+                }
+              },
+              {
+                "weight": 2,
+                "data": {
+                  "Name": "abovenbelow:pink_water_lily"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "abovenbelow:white_water_lily"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 20,
+    "xz_spread": 15,
+    "y_spread": 3
+  }
+}

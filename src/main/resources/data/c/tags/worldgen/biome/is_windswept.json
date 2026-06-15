@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "abovenbelow:windswept_cherry_grove",
+    "abovenbelow:windswept_birch_forest",
+    "abovenbelow:windswept_swamp",
+    "abovenbelow:windswept_ice_spikes",
+    "abovenbelow:stony_spikes",
+    "abovenbelow:arid_savanna",
+    "abovenbelow:desert_boneyard"
+  ]
+}

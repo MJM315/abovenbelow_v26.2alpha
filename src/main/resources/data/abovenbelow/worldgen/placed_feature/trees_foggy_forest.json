@@ -1,0 +1,71 @@
+{
+  "feature": {
+    "config": {
+      "features": [
+        {
+          "chance": 0.0325,
+          "feature": {
+            "feature": "minecraft:fallen_aspen_tree",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.5,
+          "feature": {
+            "feature": "minecraft:oak_bees_0002_leaf_litter",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.0325,
+          "feature": "minecraft:fallen_oak_tree"
+        }
+      ],
+      "default": {
+        "feature": "abovenbelow:aspen",
+        "placement": []
+      }
+    },
+    "type": "minecraft:random_selector"
+  },
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": 5,
+            "weight": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "minecraft:cherry_sapling",
+          "Properties": {
+            "stage": "0"
+          }
+        }
+      }
+    }
+  ]
+}

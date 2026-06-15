@@ -1,0 +1,69 @@
+{
+  "fallback": "abovenbelow:hall_spread",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "location": "abovenbelow:stronghold/hall1_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+
+    {
+      "weight": 6,
+      "element": {
+        "location": "abovenbelow:stronghold/hall3_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/hall_vault_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/hall_trap_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/hall_painting_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "abovenbelow:stronghold/stair1_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/room1_spread",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "feature": {
+    "config": {
+      "features": [
+        {
+          "chance": 0.6,
+          "feature": {
+            "feature": "abovenbelow:tropical_tree",
+            "placement": []
+          }
+        }
+      ],
+      "default": {
+        "feature": "abovenbelow:tropical_bush",
+        "placement": []
+      }
+    },
+    "type": "minecraft:random_selector"
+  },
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 40
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "state": {
+          "Name": "minecraft:oak_sapling",
+          "Properties": {
+            "stage": "0"
+          }
+        },
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "blocks": [
+          "minecraft:grass_block",
+          "minecraft:podzol",
+          "minecraft:moss_block",
+          "minecraft:coarse_dirt",
+          "gravel",
+          "sand"
+        ]
+      }
+    }
+  ]
+}

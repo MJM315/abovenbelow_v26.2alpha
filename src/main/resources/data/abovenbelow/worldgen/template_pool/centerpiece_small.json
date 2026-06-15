@@ -1,0 +1,23 @@
+{
+  "fallback": "abovenbelow:centerpiece",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:stronghold/centerpiece1",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:stronghold/centerpiece2",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fallback": "abovenbelow:portal",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:stronghold/portal",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

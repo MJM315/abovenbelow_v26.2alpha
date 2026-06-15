@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "abovenbelow:block/inverted_nylium_bottom",
+    "side": "abovenbelow:block/inverted_nylium_side",
+    "top": "minecraft:block/end_stone"
+  }
+}

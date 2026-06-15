@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "minecraft:oak_bees_002",
+    "features": [
+      {
+        "chance": 0.0225,
+        "feature": {
+          "feature": "fallen_birch_tree",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.0225,
+        "feature": {
+          "feature": "fallen_oak_tree",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.2,
+        "feature": "minecraft:birch_bees_002"
+      },
+      {
+        "chance": 0.1,
+        "feature": "minecraft:fancy_oak_bees_002"
+      },
+      {
+        "chance": 0.1,
+        "feature": {
+          "feature": "abovenbelow:wisteria",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.1,
+        "feature": "minecraft:cherry_bees_005"
+      }
+    ]
+  }
+}

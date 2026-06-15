@@ -1,0 +1,77 @@
+{
+  "carvers": {},
+  "downfall": 0,
+  "effects": {
+    "particle": {
+      "options": {
+        "type": "abovenbelow:endermesa_particle"
+      },
+      "probability": 0.01
+    },
+    "fog_color": 12638463,
+    "ambient_sound": "minecraft:ambient.warped_forest.loop",
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.credits"
+    },
+    "additions_sound": {
+      "sound": "minecraft:ambient.warped_forest.additions",
+      "tick_chance": 0.04
+    },
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2,
+      "sound": "minecraft:ambient.warped_forest.mood",
+      "tick_delay": 600
+    },
+    "sky_color": 7907327,
+    "water_color": 4159204,
+    "grass_color": 0,
+    "foliage_color": 0,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [
+      "minecraft:end_gateway_return"
+    ],
+    [],
+    [],
+    [],
+    [
+      "abovenbelow:end_terracotta"
+    ],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {
+    "minecraft:phantom": {
+      "energy_budget": 0.1,
+      "charge": 0.3
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "maxCount": 8,
+        "minCount": 5,
+        "type": "minecraft:endermite",
+        "weight": 10
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.9
+}

@@ -1,0 +1,67 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": {
+          "config": {
+            "state": {
+              "Name": "orange_terracotta"
+            },
+            "target": {
+              "Name": "orange_terracotta"
+            },
+            "radius": 12
+          },
+          "type": "minecraft:netherrack_replace_blobs"
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "config": {
+            "state": {
+              "Name": "yellow_terracotta"
+            },
+            "target": {
+              "Name": "yellow_terracotta"
+            },
+            "radius": 12
+          },
+          "type": "minecraft:netherrack_replace_blobs"
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "config": {
+            "state": {
+              "Name": "cyan_terracotta"
+            },
+            "target": {
+              "Name": "red_terracotta"
+            },
+            "radius": 12
+          },
+          "type": "minecraft:netherrack_replace_blobs"
+        },
+        "placement": []
+      },
+      {
+        "feature": {
+          "config": {
+            "state": {
+              "Name": "white_terracotta"
+            },
+            "target": {
+              "Name": "terracotta"
+            },
+            "radius": 12
+          },
+          "type": "minecraft:netherrack_replace_blobs"
+        },
+        "placement": []
+      }
+    ]
+  }
+}

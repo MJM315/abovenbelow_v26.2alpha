@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": [
+      "minecraft:prismarine_shard"
+    ],
+    "#": [
+      "sand"
+    ]
+  },
+  "pattern": [
+    " X",
+    "X#X",
+    " X"
+  ],
+  "result": {
+    "id": "abovenbelow:aquamarine_sand",
+    "count": 1
+  }
+}
