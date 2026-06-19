@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "abovenbelow:block/ancient_sculk_active"
+  }
+}

@@ -5,43 +5,7 @@
     "features": [
       {
         "chance": 0.0225,
-        "feature": {
-          "feature": "fallen_birch_tree",
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "chance": 0.0225,
-        "feature": {
-          "feature": "fallen_oak_tree",
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
+        "feature": "minecraft:fallen_birch_tree"
       },
       {
         "chance": 0.2,

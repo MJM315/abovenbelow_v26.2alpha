@@ -1,0 +1,12 @@
+{
+  "type": "cache_2d",
+  "argument": {
+    "type": "abs",
+    "argument": {
+      "type": "noise",
+      "noise": "abovenbelow:small_island_noise_thin",
+      "xz_scale": 0.09,
+      "y_scale": 0
+    }
+  }
+}

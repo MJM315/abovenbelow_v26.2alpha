@@ -1,0 +1,108 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "spline",
+    "spline": {
+      "coordinate": "abovenbelow:end/density",
+      "points": [
+        {
+          "derivative": 0,
+          "location": 0,
+          "value": 0
+        },
+        {
+          "derivative": 0,
+          "location": 0.9,
+          "value": 0
+        },
+        {
+          "derivative": 0,
+          "location": 1.9,
+          "value": {
+            "coordinate": "abovenbelow:end/height",
+            "points": [
+              {
+                "derivative": 0,
+                "location": 1.8,
+                "value": 0
+              },
+              {
+                "derivative": 0,
+                "location": 2.1,
+                "value": {
+                  "coordinate": "abovenbelow:end/jaggedness",
+                  "points": [
+                    {
+                      "derivative": 0,
+                      "location": 0,
+                      "value": 1
+                    },
+                    {
+                      "derivative": 0,
+                      "location": 0.3,
+                      "value": 0.7
+                    },
+                    {
+                      "derivative": 0,
+                      "location": 0.7,
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "derivative": 0,
+                "location": 2.4,
+                "value": {
+                  "coordinate": "abovenbelow:end/jaggedness",
+                  "points": [
+                    {
+                      "derivative": 0,
+                      "location": 0,
+                      "value": 1
+                    },
+                    {
+                      "derivative": 0,
+                      "location": 0.3,
+                      "value": 0.7
+                    },
+                    {
+                      "derivative": 0,
+                      "location": 0.7,
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              {
+                "derivative": 0,
+                "location": 2.7,
+                "value": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": "abovenbelow:end/fracture",
+      "argument2": {
+        "type": "minecraft:noise",
+        "noise": "minecraft:surface",
+        "xz_scale": 1,
+        "y_scale": 1
+      }
+    },
+    "argument2": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 290,
+      "to_y": 314,
+      "from_value": 1,
+      "to_value": 0
+    }
+  }
+}

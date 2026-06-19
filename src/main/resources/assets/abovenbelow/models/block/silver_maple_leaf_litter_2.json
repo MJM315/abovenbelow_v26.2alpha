@@ -1,0 +1,26 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "flowerbed": "abovenbelow:block/silver_maple_leaf_litter",
+    "stem": "abovenbelow:block/silver_maple_leaf_litter_stem",
+    "particle": "#flowerbed"
+  },
+  "elements": [
+    {
+      "from": [0, 1, 8],
+      "to": [8, 1, 16],
+      "faces": {
+        "up": {"uv": [0, 8, 8, 16], "texture": "#flowerbed", "tintindex": 1},
+        "down": {"uv": [0, 16, 8, 8], "texture": "#flowerbed", "tintindex": 1}
+      }
+    },
+    {
+      "from": [0, 1, 8],
+      "to": [8, 1, 16],
+      "faces": {
+        "up": {"uv": [0, 8, 8, 16], "texture": "#flowerbed","tintindex": 1},
+        "down": {"uv": [0, 16, 8, 8], "texture": "#flowerbed","tintindex": 1}
+      }
+    }
+  ]
+}

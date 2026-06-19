@@ -4,7 +4,7 @@
       "default": {
         "max_delay": 24000,
         "min_delay": 12000,
-        "sound": "minecraft:music.overworld.grove"
+        "sound": "minecraft:music.overworld.cherry_grove"
       }
     },
     "minecraft:visual/sky_color": "#81a0ff"
@@ -17,8 +17,8 @@
   "downfall": 0.8,
   "effects": {
     "water_color": "#3f76e4",
-    "grass_color": 3080188,
-    "foliage_color": 2096127
+    "grass_color": 3080100,
+    "foliage_color": 2097095
   },
   "features": [
     [],
@@ -77,8 +77,10 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_pumpkin",
-      "abovenbelow:frosted_pine_placed"
+      "minecraft:patch_tall_grass_2",
+      "minecraft:patch_grass_plain",
+      "abovenbelow:trees_white_wisteria",
+      "abovenbelow:white_petals"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -178,5 +180,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.2
+  "temperature": 0
 }

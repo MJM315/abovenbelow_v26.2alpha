@@ -1,9 +1,9 @@
 {
-  "feature": "abovenbelow:crystal_grass",
+  "feature": "abovenbelow:tailgrass",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 80
+      "count": 70
     },
     {
       "type": "minecraft:in_square"
@@ -55,7 +55,7 @@
           0
         ],
         "blocks": [
-          "abovenbelow:crystal_moss",
+          "abovenbelow:red_algal_end_stone",
           "minecraft:end_stone"
         ]
       }

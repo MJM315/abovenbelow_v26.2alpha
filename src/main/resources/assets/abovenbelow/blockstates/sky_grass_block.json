@@ -1,0 +1,86 @@
+{
+
+  "variants": {
+    "snowy=false": [
+{
+  "model": "abovenbelow:block/sky_grass_block"
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 90
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 180
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 270
+},
+{
+"model": "abovenbelow:block/sky_grass_block"
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 90
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 180
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 270
+},
+{
+"model": "abovenbelow:block/sky_grass_block"
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 90
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 180
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 270
+},
+{
+"model": "abovenbelow:block/sky_grass_block"
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 90
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 180
+},
+{
+"model": "abovenbelow:block/sky_grass_block",
+"y": 270
+},
+{
+"model": "abovenbelow:block/sky_grass_block_flower"
+},
+{
+"model": "abovenbelow:block/sky_grass_block_flower",
+"y": 90
+},
+{
+"model": "abovenbelow:block/sky_grass_block_flower",
+"y": 180
+},
+{
+"model": "abovenbelow:block/sky_grass_block_flower",
+"y": 270
+}
+    ],
+    "snowy=true": {
+      "model": "abovenbelow:block/sky_grass_snow"
+    }
+  }
+
+}

@@ -4,28 +4,12 @@
     "default": "minecraft:spruce_on_snow",
     "features": [
       {
-        "chance": 0.0325,
-        "feature": {
-          "feature": "fallen_spruce_tree",
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
         "chance": 0.33333334,
         "feature": "minecraft:pine_on_snow"
+      },
+      {
+        "chance": 0.03,
+        "feature": "minecraft:fallen_spruce_tree"
       }
     ]
   }

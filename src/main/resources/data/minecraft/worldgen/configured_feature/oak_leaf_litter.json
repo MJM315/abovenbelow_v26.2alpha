@@ -15,7 +15,7 @@
                 },
                 {
                   "type": "minecraft:beehive",
-                  "probability": 0.002
+                  "probability": 0
                 },
                 {
                   "type": "minecraft:place_on_ground",
@@ -387,7 +387,7 @@
                 },
                 {
                   "type": "minecraft:beehive",
-                  "probability": 0.002
+                  "probability": 0
                 },
                 {
                   "type": "minecraft:place_on_ground",
@@ -756,7 +756,7 @@
                 },
                 {
                   "type": "minecraft:beehive",
-                  "probability": 0.002
+                  "probability": 0
                 },
                 {
                   "type": "minecraft:place_on_ground",

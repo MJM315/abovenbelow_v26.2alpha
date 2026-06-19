@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 5
+      "count": 20
     },
     {
       "type": "minecraft:in_square"
@@ -40,6 +40,13 @@
           "abovenbelow:sky_mycelium",
           "abovenbelow:sky_soil"
         ]
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_block_tag",
+        "tag": "minecraft:air"
       }
     },
     {

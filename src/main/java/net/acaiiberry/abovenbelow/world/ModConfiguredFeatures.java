@@ -6,6 +6,7 @@ import net.acaiiberry.abovenbelow.Abovenbelow;
 import net.acaiiberry.abovenbelow.block.ModBlocks;
 import net.acaiiberry.abovenbelow.block.custom.*;
 import net.acaiiberry.abovenbelow.world.tree.foliage.*;
+import net.acaiiberry.abovenbelow.world.tree.treedecorator.FloweringVineTreeDecorator;
 import net.acaiiberry.abovenbelow.world.tree.treedecorator.MegaPapayaTreeDecorator;
 import net.acaiiberry.abovenbelow.world.tree.treedecorator.PapayaTreeDecorator;
 import net.acaiiberry.abovenbelow.world.tree.trunks.*;
@@ -39,6 +40,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.*;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.CherryTrunkPlacer;
@@ -86,6 +88,8 @@ public class ModConfiguredFeatures {
 
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> MINISPIRAL_TREE_KEY = registerKey("minispiral_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MEGA_BLOCK_BONEMEAL_KEY = registerKey("megablock_bonemeal");
+
 
 
 
@@ -172,6 +176,12 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHADOW_FERN_KEY = registerKey("shadow_fern_patch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKY_GRASS_BONEMEAL_KEY = registerKey("sky_grass_bonemeal");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SKYBLOOM_BONEMEAL_KEY = registerKey("skybloom_bonemeal");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HUGE_OBSIDIAN_MUSHROOM_SMALL_KEY = registerKey("huge_obsidian_mushroom_small");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HUGE_OBSIDIAN_MUSHROOM_MEDIUM_KEY = registerKey("huge_obsidian_mushroom_medium");
+
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HUGE_OBSIDIAN_MUSHROOM_LARGE_KEY = registerKey("huge_obsidian_mushroom_large");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HUGE_OBSIDIAN_MUSHROOM_KEY = registerKey("huge_obsidian_mushroom");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VIOLET_KEY = registerKey("violet_patch");
@@ -282,6 +292,8 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> SANGRITE_STONE_KEY = registerKey("sangrite_stone");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FROZEN_GRASS_KEY = registerKey("frozen_grass");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_SPIKE_SMALL_KEY = registerKey("ice_spike_small");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ICE_SPIKE_CEILING_SMALL_KEY = registerKey("ice_spike_ceiling_small");
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> LEAF_LITTER_EXTRA_KEY = registerKey("leaf_litter_extra");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_MUSHROOM_KEY = registerKey("obsidian_mushroom");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHORUS_BUDS_KEY = registerKey("chorus_buds");
@@ -634,6 +646,13 @@ public class ModConfiguredFeatures {
         register(context, ORE_SANGRITE_KEY, Feature.ORE, new OreConfiguration(sangriteReplaceables, 12));
         register(context, ORE_ANCIENT_SCULK_KEY, Feature.ORE, new OreConfiguration(ancientSculkReplaceables, 12));
 
+        register(context, ICE_SPIKE_CEILING_SMALL_KEY, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of
+                (
+                        BlockColumnConfiguration.layer(UniformInt.of(1,1),BlockStateProvider.simple(ModBlocks.ICE_SPIKE.defaultBlockState().setValue(PointedSangriteBlock.THICKNESS, DripstoneThickness.BASE).setValue(PointedSangriteBlock.TIP_DIRECTION,Direction.DOWN))),
+                        BlockColumnConfiguration.layer(UniformInt.of(0,3),BlockStateProvider.simple(ModBlocks.ICE_SPIKE.defaultBlockState().setValue(PointedSangriteBlock.THICKNESS, DripstoneThickness.MIDDLE).setValue(PointedSangriteBlock.TIP_DIRECTION,Direction.DOWN))),
+                        BlockColumnConfiguration.layer(UniformInt.of(1,1),BlockStateProvider.simple(ModBlocks.ICE_SPIKE.defaultBlockState().setValue(PointedSangriteBlock.THICKNESS, DripstoneThickness.FRUSTUM).setValue(PointedSangriteBlock.TIP_DIRECTION,Direction.DOWN))),
+                        BlockColumnConfiguration.layer(UniformInt.of(1,1),BlockStateProvider.simple(ModBlocks.ICE_SPIKE.defaultBlockState().setValue(PointedSangriteBlock.THICKNESS, DripstoneThickness.TIP).setValue(PointedSangriteBlock.TIP_DIRECTION,Direction.DOWN)))), Direction.DOWN, BlockPredicate.ONLY_IN_AIR_PREDICATE, true));
+
         register(context, ICE_SPIKE_SMALL_KEY, Feature.BLOCK_COLUMN, new BlockColumnConfiguration(List.of
                 (
                         BlockColumnConfiguration.layer(UniformInt.of(1,1),BlockStateProvider.simple(ModBlocks.ICE_SPIKE.defaultBlockState().setValue(PointedSangriteBlock.THICKNESS, DripstoneThickness.BASE).setValue(PointedSangriteBlock.TIP_DIRECTION,Direction.UP))),
@@ -967,6 +986,11 @@ public class ModConfiguredFeatures {
         register(context, DARKSHROOM_KEY, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.DARKSHROOM)));
         register(context, OBSIDIAN_MUSHROOM_KEY, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM)));
         register(context, END_STONE_SPIKES_KEY, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.END_STONE_SPIKES)));
+        register(context, MEGA_BLOCK_BONEMEAL_KEY, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.of
+                (new Weighted<>(ModBlocks.MEGABLOCK_DANDELION.defaultBlockState(),4),
+                        new Weighted<>(ModBlocks.MEGABLOCK_ROSE.defaultBlockState().setValue(DoublePlantBlock.HALF,LOWER),1)
+
+                )),false));
         register(context, AMETHYST_BUDS_END_KEY, Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(AmethystClusterBlock.FACING,Direction.UP),10),
                         new Weighted<>(Blocks.LARGE_AMETHYST_BUD.defaultBlockState().setValue(AmethystClusterBlock.FACING,Direction.UP),10),
@@ -1071,15 +1095,36 @@ public class ModConfiguredFeatures {
                 .add(ModBlocks.BUBBLEGUM_SHRUB.defaultBlockState(), 3)
                 .add(Blocks.NETHER_SPROUTS.defaultBlockState(), 1)
                 .add(ModBlocks.COILED_GRASS.defaultBlockState(), 1)), 3, 1));
-        register(context, HUGE_OBSIDIAN_MUSHROOM_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+        register(context, HUGE_OBSIDIAN_MUSHROOM_SMALL_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM.defaultBlockState()),
-                new ObsidianMushroomTrunkPlacer(7, 0, 3),
+                new StraightTrunkPlacer(4, 0, 8),
+
+                BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_BLOCK.defaultBlockState()),
+                new HangingBlobFoliagePlacer(ConstantInt.of(3), ConstantInt.of(3),5),
+
+
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM)).decorators(Collections.singletonList(new AttachedToLeavesDecorator(0.1f,1,1, BlockStateProvider.simple(ModBlocks.OBSIDIAN_SHROOMLIGHT),1,List.of(Direction.DOWN)))).build());
+        register(context, HUGE_OBSIDIAN_MUSHROOM_MEDIUM_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM.defaultBlockState()),
+                new HugeJungleTrunkPlacer(6, 0, 20),
 
                 BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_BLOCK.defaultBlockState()),
                 new HangingBlobFoliagePlacer(ConstantInt.of(4), ConstantInt.of(3),5),
 
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM)).build());
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM)).decorators(Collections.singletonList(new AttachedToLeavesDecorator(0.1f,1,1, BlockStateProvider.simple(ModBlocks.OBSIDIAN_SHROOMLIGHT),1,List.of(Direction.DOWN)))).build());
+        register(context, HUGE_OBSIDIAN_MUSHROOM_LARGE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM.defaultBlockState()),
+                new ObsidianMushroomTrunkPlacer(14, 0, 2),
+
+                BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_BLOCK.defaultBlockState()),
+                new HangingBlobFoliagePlacer(ConstantInt.of(4), ConstantInt.of(3),5),
+
+
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.OBSIDIAN_MUSHROOM_STEM)).decorators(Collections.singletonList(new AttachedToLeavesDecorator(0.1f,1,1, BlockStateProvider.simple(ModBlocks.OBSIDIAN_SHROOMLIGHT),1,List.of(Direction.DOWN)))).build());
+
+        register(context,HUGE_OBSIDIAN_MUSHROOM_KEY,Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(holdergetter.getOrThrow(ModConfiguredFeatures.HUGE_OBSIDIAN_MUSHROOM_SMALL_KEY)), 0.33333334F),new WeightedPlacedFeature(PlacementUtils.inlinePlaced(holdergetter.getOrThrow(ModConfiguredFeatures.HUGE_OBSIDIAN_MUSHROOM_MEDIUM_KEY)), 0.33333334F)), PlacementUtils.inlinePlaced(holdergetter.getOrThrow(ModConfiguredFeatures.HUGE_OBSIDIAN_MUSHROOM_LARGE_KEY))));
+
 
         register(context, ICE_SPIKE_MEDIUM_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.ICE.defaultBlockState()),
@@ -1440,7 +1485,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.PURPLE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new HangingBlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0),3),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1464,7 +1509,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.PURPLE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0),ConstantInt.of(4), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1488,7 +1533,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.PURPLE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0),ConstantInt.of(5), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,4,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.PURPLE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1514,7 +1559,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.BLUE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new HangingBlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0),3),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1538,7 +1583,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.BLUE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0),ConstantInt.of(4), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1562,7 +1607,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.BLUE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0),ConstantInt.of(5), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1588,7 +1633,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.WHITE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new HangingBlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0),3),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1612,7 +1657,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.WHITE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0),ConstantInt.of(4), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1636,7 +1681,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.WHITE_WISTERIA_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0),ConstantInt.of(5), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(Blocks.DIRT)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.WHITE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1662,7 +1707,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.SKYBERRY_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new HangingBlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0),3),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1686,7 +1731,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.SKYBERRY_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0),ConstantInt.of(4), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),
@@ -1710,7 +1755,7 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(ModBlocks.SKYBERRY_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, 7)),
                 new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(5), 0.5f,0.5f,0.4f,0.2f),
 
-                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
+                new TwoLayersFeatureSize(1, 0, 2)).belowTrunkProvider(BlockStateProvider.simple(ModBlocks.SKY_SOIL)).decorators(ImmutableList.of(new FloweringVineTreeDecorator(0.2f),new PlaceOnGroundDecorator(146,6,2,new WeightedStateProvider(WeightedList.of
                 (new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,1),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,2),3),
                         new Weighted<>(ModBlocks.BLUE_PETALS.defaultBlockState().setValue(StoneBlock.AMOUNT,3),3),

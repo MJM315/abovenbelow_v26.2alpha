@@ -6,84 +6,98 @@
 package net.acaiiberry.abovenbelow.block.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.*;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.state.property.Property;
-import net.minecraft.util.BlockMirror;
-import net.minecraft.util.BlockRotation;
-import net.minecraft.util.Util;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
+import java.util.function.Function;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.function.BiFunction;
+public class StoneBlock extends VegetationBlock implements BonemealableBlock, SegmentableBlock {
+    public static final MapCodec<StoneBlock> CODEC = simpleCodec(StoneBlock::new);
+    public static final EnumProperty<Direction> FACING;
+    public static final IntegerProperty AMOUNT;
+    private final Function<BlockState, VoxelShape> shapes;
 
-public class StoneBlock extends PlantBlock {
-    public static final MapCodec<StoneBlock> CODEC = createCodec(StoneBlock::new);
-    public static final int field_31272 = 2;
-    public static final int field_31273 = 1;
-    public static final int field_31274 = 4;
-    public static final DirectionProperty FACING;
-    private static final VoxelShape SMALL_SHAPE = HangingSlimeMoldBlock.createCuboidShape((double)3.0F, (double)0.0F, (double)3.0F, (double)12.0F, (double)7.0F, (double)12.0F);
-    private static final VoxelShape LARGE_SHAPE = HangingSlimeMoldBlock.createCuboidShape((double)1.0F, (double)0.0F, (double)1.0F, (double)15.0F, (double)7.0F, (double)15.0F);
-    public static final IntProperty STONES;
-    private static final BiFunction<Direction, Integer, VoxelShape> FACING_AND_AMOUNT_TO_SHAPE;
-
-    public MapCodec<StoneBlock> getCodec() {
+    public MapCodec<StoneBlock> codec() {
         return CODEC;
     }
 
-    public StoneBlock(AbstractBlock.Settings settings) {
-        super(settings);
-        this.setDefaultState((BlockState)((BlockState)((BlockState)this.stateManager.getDefaultState()).with(FACING, Direction.NORTH)).with(STONES, 1));
+    public StoneBlock(final BlockBehaviour.Properties properties) {
+        super(properties);
+        this.registerDefaultState((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue(AMOUNT, 1));
+        this.shapes = this.makeShapes();
     }
-    public BlockState rotate(BlockState state, BlockRotation rotation) {
-        return (BlockState)state.with(FACING, rotation.rotate((Direction)state.get(FACING)));
-    }
-
-    public BlockState mirror(BlockState state, BlockMirror mirror) {
-        return state.rotate(mirror.getRotation((Direction)state.get(FACING)));
-    }
-    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
-        return !floor.isOf(this);
+    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+        BlockPos blockPos = pos.below();
+        BlockState blockState = level.getBlockState(blockPos);
+        return  (blockState.isCollisionShapeFullBlock(level, blockPos))&&(!blockState.is(this));
     }
 
-    protected boolean canReplace(BlockState state, ItemPlacementContext context) {
-        return !context.shouldCancelInteraction() && context.getStack().isOf(this.asItem()) && (Integer)state.get(STONES) < 4 ? true : super.canReplace(state, context);
-    }
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return (VoxelShape)FACING_AND_AMOUNT_TO_SHAPE.apply((Direction)state.get(FACING), (Integer)state.get(STONES));
-    }
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        BlockState blockState = ctx.getWorld().getBlockState(ctx.getBlockPos());
-        return blockState.isOf(this) ? (BlockState)blockState.with(STONES, Math.min(4, (Integer)blockState.get(STONES) + 1)) : (BlockState)this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().getOpposite());
+    private Function<BlockState, VoxelShape> makeShapes() {
+        return this.getShapeForEachState(this.getShapeCalculator(FACING, AMOUNT));
     }
 
+    public BlockState rotate(final BlockState state, final Rotation rotation) {
+        return (BlockState)state.setValue(FACING, rotation.rotate((Direction)state.getValue(FACING)));
+    }
 
+    public BlockState mirror(final BlockState state, final Mirror mirror) {
+        return state.rotate(mirror.getRotation((Direction)state.getValue(FACING)));
+    }
 
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(new Property[]{FACING,STONES});
+    public boolean canBeReplaced(final BlockState state, final BlockPlaceContext context) {
+        return this.canBeReplaced(state, context, AMOUNT) ? true : super.canBeReplaced(state, context);
+    }
+
+    public VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return (VoxelShape)this.shapes.apply(state);
+    }
+
+    public double getShapeHeight() {
+        return (double)3.0F;
+    }
+
+    public IntegerProperty getSegmentAmountProperty() {
+        return AMOUNT;
+    }
+
+    public BlockState getStateForPlacement(final BlockPlaceContext context) {
+        return this.getStateForPlacement(context, this, AMOUNT, FACING);
+    }
+
+    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(new Property[]{FACING, AMOUNT});
+    }
+
+    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+        return false;
+    }
+
+    public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+        return false;
+    }
+
+    public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+
     }
 
     static {
-        FACING = Properties.HORIZONTAL_FACING;
-        STONES = Properties.FLOWER_AMOUNT;
-        FACING_AND_AMOUNT_TO_SHAPE = Util.memoize((facing, flowerAmount) -> {
-            VoxelShape[] voxelShapes = new VoxelShape[]{HangingSlimeMoldBlock.createCuboidShape((double)8.0F, (double)0.0F, (double)8.0F, (double)16.0F, (double)4.0F, (double)16.0F), HangingSlimeMoldBlock.createCuboidShape((double)8.0F, (double)0.0F, (double)0.0F, (double)16.0F, (double)4.0F, (double)8.0F), HangingSlimeMoldBlock.createCuboidShape((double)0.0F, (double)0.0F, (double)0.0F, (double)8.0F, (double)4.0F, (double)8.0F), HangingSlimeMoldBlock.createCuboidShape((double)0.0F, (double)0.0F, (double)8.0F, (double)8.0F, (double)4.0F, (double)16.0F)};
-            VoxelShape voxelShape = VoxelShapes.empty();
-
-            for(int i = 0; i < flowerAmount; ++i) {
-                int j = Math.floorMod(i - facing.getHorizontal(), 4);
-                voxelShape = VoxelShapes.union(voxelShape, voxelShapes[j]);
-            }
-
-            return voxelShape.asCuboid();
-        });
+        FACING = BlockStateProperties.HORIZONTAL_FACING;
+        AMOUNT = BlockStateProperties.FLOWER_AMOUNT;
     }
 }

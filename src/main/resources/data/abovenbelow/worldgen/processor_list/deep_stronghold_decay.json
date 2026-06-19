@@ -3,17 +3,3074 @@
     {
       "processor_type": "minecraft:rule",
       "rules": [
+
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "tall",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "tall",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "none",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "none",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "tall",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "tall",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "tall",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "tall",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "tall",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "tall",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "tall",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "tall",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "none",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "none",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "none",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "none",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "tall",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "tall",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "tall",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "tall",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "none",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "none",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "none",
+                "up": "false",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "none",
+              "up": "false",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "tall",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "tall",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "none",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "none",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "none",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "none",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "none",
+                "up": "false",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "none",
+              "up": "false",
+              "west": "none"
+            }
+          }
+        },
+
+
+
+
+
+
+
+
+
+
+
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "tall",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "tall",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "none",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "none",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "tall",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "tall",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "tall",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "tall",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "tall",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "tall",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "tall",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "tall",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "none",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "none",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "none",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "none",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "tall",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "tall",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "tall",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "tall",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "tall",
+                "south": "none",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "tall",
+              "south": "none",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "none",
+                "up": "true",
+                "west": "tall"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "none",
+              "up": "true",
+              "west": "tall"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "tall",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "tall",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "tall",
+                "south": "none",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "tall",
+              "south": "none",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "tall",
+                "north": "none",
+                "south": "none",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "tall",
+              "north": "none",
+              "south": "none",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "stone_brick_wall",
+              "Properties": {
+                "east": "none",
+                "north": "none",
+                "south": "none",
+                "up": "true",
+                "west": "none"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_wall",
+            "Properties": {
+              "east": "none",
+              "north": "none",
+              "south": "none",
+              "up": "true",
+              "west": "none"
+            }
+          }
+        },
+
+
+
+
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:smooth_stone_slab",
+              "Properties": {
+                "type": "bottom"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_slab",
+            "Properties": {
+              "type": "bottom"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:smooth_stone_slab",
+              "Properties": {
+                "type": "top"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_slab",
+            "Properties": {
+              "type": "top"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_slab",
+              "Properties": {
+                "type": "bottom"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_slab",
+            "Properties": {
+              "type": "bottom"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_slab",
+              "Properties": {
+                "type": "top"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_slab",
+            "Properties": {
+              "type": "top"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_brick_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_brick_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "bottom",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "bottom",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "outer_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "outer_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "outer_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "outer_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "inner_right"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "inner_right"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "inner_left"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "inner_left"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "west",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "west",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "east",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "east",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "south",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "south",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:stone_stairs",
+              "Properties": {
+                "facing": "north",
+                "half": "top",
+                "shape": "straight"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate_stairs",
+            "Properties": {
+              "facing": "north",
+              "half": "top",
+              "shape": "straight"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "west"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "west"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "east"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "east"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "south"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "south"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "north"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "north"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:lantern",
+              "Properties": {
+                "hanging": "false"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:soul_lantern",
+            "Properties": {
+              "hanging": "false"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:blockstate_match",
+            "block_state": {
+              "Name": "minecraft:lantern",
+              "Properties": {
+                "hanging": "true"
+              }
+            }
+          },
+          "output_state": {
+            "Name": "minecraft:soul_lantern",
+            "Properties": {
+              "hanging": "true"
+            }
+          }
+        },
         {
           "input_predicate": {
-            "block": "minecraft:stone_bricks",
+            "block": "minecraft:chiseled_stone_bricks",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.05
+            "probability": 1
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:cracked_stone_bricks"
+            "Name": "minecraft:chiseled_deepslate"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:smooth_stone",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:polished_deepslate"
           }
         },
         {
@@ -26,7 +3083,7 @@
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:mossy_stone_bricks"
+            "Name": "minecraft:polished_deepslate"
           }
         },
         {
@@ -39,7 +3096,33 @@
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:infested_stone_bricks"
+            "Name": "minecraft:cobbled_deepslate"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:infested_deepslate"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate"
           }
         },
         {
@@ -52,7 +3135,7 @@
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:infested_mossy_stone_bricks"
+            "Name": "minecraft:cracked_deepslate_bricks"
           }
         },
         {
@@ -65,7 +3148,33 @@
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "minecraft:infested_cracked_stone_bricks"
+            "Name": "minecraft:deepslate"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.05
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:infested_deepslate"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 1
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:deepslate_bricks"
           }
         }
       ]

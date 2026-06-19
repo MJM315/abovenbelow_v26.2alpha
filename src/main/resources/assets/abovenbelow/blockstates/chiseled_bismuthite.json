@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "abovenbelow:block/chiseled_bismuthite",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "abovenbelow:block/chiseled_bismuthite",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "abovenbelow:block/chiseled_bismuthite"
+    },
+    "facing=west": {
+      "model": "abovenbelow:block/chiseled_bismuthite",
+      "y": 90
+    }
+  }
+}

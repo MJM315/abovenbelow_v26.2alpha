@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=west": {
+      "model": "abovenbelow:block/glowing_cave_fungus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "abovenbelow:block/glowing_cave_fungus"
+    },
+    "facing=north": {
+      "model": "abovenbelow:block/glowing_cave_fungus",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "abovenbelow:block/glowing_cave_fungus",
+      "y": 270
+    }
+  }
+}

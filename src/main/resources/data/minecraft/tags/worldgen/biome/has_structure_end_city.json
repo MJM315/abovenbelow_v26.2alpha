@@ -1,5 +1,12 @@
 {
+  "replace": false,
   "values": [
-    "abovenbelow:fancy_stronghold"
+    "abovenbelow:magentra_field",
+    "abovenbelow:crystalline_plains",
+    "abovenbelow:condensate",
+    "abovenbelow:inverted_jungle",
+    "abovenbelow:endermesa",
+    "abovenbelow:frostflame_highlands",
+    "abovenbelow:frostflame_midlands"
   ]
 }

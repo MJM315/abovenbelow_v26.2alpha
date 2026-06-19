@@ -1,33 +1,9 @@
 {
-  "feature": {
-    "config": {
-      "features": [
-        {
-          "chance": 0.3,
-          "feature": {
-            "feature": "abovenbelow:minispiral_tree",
-            "placement": []
-          }
-        },
-        {
-          "chance": 0.3,
-          "feature": {
-            "feature": "abovenbelow:antispiral_bush",
-            "placement": []
-          }
-        }
-      ],
-      "default": {
-        "feature": "abovenbelow:antispiral_tree",
-        "placement": []
-      }
-    },
-    "type": "minecraft:random_selector"
-  },
+  "feature": "abovenbelow:magentra",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 180
+      "count": 30
     },
     {
       "type": "minecraft:in_square"
@@ -37,7 +13,7 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 256
+          "absolute": 320
         },
         "min_inclusive": {
           "above_bottom": 0
@@ -54,7 +30,7 @@
       "max_steps": 12,
       "target_condition": {
         "type": "minecraft:matching_blocks",
-        "blocks": "abovenbelow:periwinkle_nylium"
+        "blocks": "abovenbelow:red_algal_end_stone"
       }
     },
     {

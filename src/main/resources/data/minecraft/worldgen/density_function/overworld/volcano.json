@@ -1,0 +1,134 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "minecraft:overworld/erosion_old",
+      "points": [
+        {
+          "location": -1,
+          "derivative": 0,
+          "value": 1.7
+        },
+        {
+          "location": -0.45,
+          "derivative": 0,
+          "value": 1.55
+        },
+        {
+          "location": 0,
+          "derivative": 0,
+          "value": 1.3
+        }
+      ]
+    }
+  },
+  "argument2": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "minecraft:overworld/vegetation",
+      "points": [
+        {
+          "location": -1,
+          "derivative": 0,
+          "value": 0.68
+        },
+        {
+          "location": -0.95,
+          "derivative": 0,
+          "value": 0.8
+        },
+        {
+          "location": -0.91,
+          "derivative": 0,
+          "value": 1.3
+        },
+        {
+          "location": -0.9,
+          "derivative": 0,
+          "value": 1.3
+        },
+        {
+          "location": -0.86,
+          "derivative": 0,
+          "value": 0.9
+        },
+        {
+          "location": -0.82,
+          "derivative": 0,
+          "value": 0.4
+        },
+        {
+          "location": -0.8,
+          "derivative": 0,
+          "value": 0.3
+        },
+        {
+          "location": -0.76,
+          "derivative": 0,
+          "value": 0.1
+        },
+        {
+          "location": -0.7,
+          "derivative": 0,
+          "value": -0.4
+        },
+        {
+          "location": -0.67,
+          "derivative": 0,
+          "value": -1
+        },
+        {
+          "location": 0.67,
+          "derivative": 0,
+          "value": -1
+        },
+        {
+          "location": 0.7,
+          "derivative": 0,
+          "value": -0.4
+        },
+        {
+          "location": 0.76,
+          "derivative": 0,
+          "value": 0.1
+        },
+        {
+          "location": 0.8,
+          "derivative": 0,
+          "value": 0.3
+        },
+        {
+          "location": 0.82,
+          "derivative": 0,
+          "value": 0.4
+        },
+        {
+          "location": 0.86,
+          "derivative": 0,
+          "value": 0.9
+        },
+        {
+          "location": 0.9,
+          "derivative": 0,
+          "value": 1.3
+        },
+        {
+          "location": 0.91,
+          "derivative": 0,
+          "value": 1.3
+        },
+        {
+          "location": 0.95,
+          "derivative": 0,
+          "value": 0.8
+        },
+        {
+          "location": 1,
+          "derivative": 0,
+          "value": 0.68
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "abovenbelow:block/sky_sandstone_slab"
+    },
+    "type=double": {
+      "model": "abovenbelow:block/sky_sandstone"
+    },
+    "type=top": {
+      "model": "abovenbelow:block/sky_sandstone_slab_top"
+    }
+  }
+}

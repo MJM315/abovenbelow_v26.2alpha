@@ -1,14 +1,10 @@
 {
-  "feature": {
-    "config": {
-      "features": [
-        "minecraft:flower_meadow",
-        "minecraft:forest_flowers"
-      ]
-    },
-    "type": "minecraft:simple_random_selector"
-  },
+  "feature": "minecraft:flower_flower_forest",
   "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 10
+    },
     {
       "type": "minecraft:in_square"
     },

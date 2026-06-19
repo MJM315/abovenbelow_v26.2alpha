@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "minecraft:overworld/continents",
+        "points": [
+          {
+            "location": -1.021,
+            "derivative": 0,
+            "value": {
+              "coordinate": "overworld/vegetation",
+              "points": [
+                {
+                  "location": 0.25,
+                  "derivative": 0,
+                  "value": 0
+                },
+                {
+                  "location": 0.251,
+                  "derivative": 0,
+                  "value": -0.5
+                },
+                {
+                  "location": 0.65,
+                  "derivative": 0,
+                  "value": -0.5
+                },
+                {
+                  "location": 0.651,
+                  "derivative": 0,
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "location": -1.02,
+            "derivative": 0,
+            "value": 0
+          }
+        ]
+      }
+    }
+  }
+}

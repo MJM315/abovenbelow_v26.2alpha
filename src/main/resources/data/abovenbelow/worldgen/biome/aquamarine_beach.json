@@ -1,32 +1,18 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
-    ]
+  "attributes": {
+    "minecraft:visual/sky_color": "#42d9ff"
   },
-  "downfall": 0.9,
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.4,
   "effects": {
-    "fog_color": 12638463,
-    "grass_color": 5434367,
-    "foliage_color": 5436415,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.jungle"
-    },
-    "music_volume": 1,
-    "sky_color": 7842047,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4",
+    "grass_color": 8187596,
+    "foliage_color": 5108735,
+    "dry_foliage_color": 3837324
   },
   "features": [
     [],
@@ -81,14 +67,15 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:flower_warm",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
+      "minecraft:patch_firefly_bush_near_water",
       "abovenbelow:prismarine_rock",
-      "abovenbelow:desert_bush_mod",
-      "minecraft:succulent_patch_extra",
-      "abovenbelow:papaya_mod"
+      "abovenbelow:papaya_extra"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -108,46 +95,10 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:sheep",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:cow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:chicken",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:parrot",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 40
-      },
-      {
-        "type": "minecraft:panda",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 1
+        "type": "minecraft:turtle",
+        "maxCount": 5,
+        "minCount": 2,
+        "weight": 5
       }
     ],
     "misc": [],
@@ -209,15 +160,8 @@
         "weight": 10
       }
     ],
-    "water_ambient": [
-      {
-        "type": "minecraft:tropical_fish",
-        "weight": 1,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
+    "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.25
+  "temperature": 0.8
 }

@@ -1,0 +1,38 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"5": "abovenbelow:block/megablock_sapling",
+		"particle": "abovenbelow:block/megablock_sapling"
+	},
+	"elements": [
+		{
+			"from": [4, 0, 0],
+			"to": [4, 32, 32],
+			"shade": false,
+			"rotation": {"x": 0, "y": 46, "z": 0, "origin": [-4, 8, 12], "rescale": true},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"east": {"uv": [1, 5, 15, 16], "texture": "#5", "tintindex": 1},
+				"south": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"west": {"uv": [1, 5, 15, 16], "texture": "#5", "tintindex": 1},
+				"up": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"down": {"uv": [0, 0, 0, 0], "texture": "#5"}
+			}
+		},
+		{
+			"from": [12, 0, 0],
+			"to": [12, 32, 32],
+			"shade": false,
+			"rotation": {"angle": -44, "axis": "y", "origin": [20, 8, 12], "rescale": true},
+			"faces": {
+				"north": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"east": {"uv": [15, 5, 1, 16], "texture": "#5", "tintindex": 1},
+				"south": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"west": {"uv": [1, 5, 15, 16], "texture": "#5", "tintindex": 1},
+				"up": {"uv": [0, 0, 0, 0], "texture": "#5"},
+				"down": {"uv": [0, 0, 0, 0], "texture": "#5"}
+			}
+		}
+	]
+}

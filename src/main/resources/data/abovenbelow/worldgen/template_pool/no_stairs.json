@@ -29,18 +29,9 @@
       }
     },
     {
-      "weight": 2,
+      "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/stair1",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "abovenbelow:stronghold/stair2",
+        "location": "abovenbelow:stronghold/hall_vault",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -49,13 +40,21 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/room1",
+        "location": "abovenbelow:stronghold/hall_trap",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
     },
-
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/hall_painting",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
     {
       "weight": 1,
       "element": {
@@ -68,7 +67,25 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/end1",
+        "location": "abovenbelow:stronghold/crossroads2",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/crossroads3",
+        "processors": "abovenbelow:stronghold_decay",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "abovenbelow:stronghold/mega_crossroads",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

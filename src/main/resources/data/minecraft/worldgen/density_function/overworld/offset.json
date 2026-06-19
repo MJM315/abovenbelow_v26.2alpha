@@ -1,0 +1,1756 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:blend_offset"
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 1,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:cache_once",
+              "argument": {
+                "type": "minecraft:blend_alpha"
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": -0.4939500262260437,
+          "argument2": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "minecraft:overworld/continents",
+              "points": [
+                {
+                  "derivative": 0.1,
+                  "location": -1.35,
+                  "value": 0.744
+                },
+                {
+                  "derivative": 0,
+                  "location": -1.2,
+                  "value": 0.144
+                },
+                {
+                  "derivative": 0,
+                  "location": -1.1,
+                  "value": 0.044
+                },
+                {
+                  "derivative": 0,
+                  "location": -1.02,
+                  "value": -0.2222
+                },
+                {
+                  "derivative": 1,
+                  "location": -0.970,
+                  "value": -0.2222
+                },
+                {
+                  "derivative": 1,
+                  "location": -0.800,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0.4,
+                        "location": -0.343,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.38940096,
+                              "location": -1,
+                              "value": 0.0280186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": -0.7,
+                              "value": 0.1000006
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 0,
+                              "value": 0.2000006
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 1,
+                              "value": 0.6000006
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.4,
+                        "location": -0.318,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.37788022,
+                              "location": -1,
+                              "value": -0.8222
+                            },
+                            {
+                              "derivative": 0.37788022,
+                              "location": 1,
+                              "value": -0.7222
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 1,
+                  "location": -0.738,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0.4,
+                        "location": -0.343,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.38940096,
+                              "location": -1,
+                              "value": 0.0280186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": -0.7,
+                              "value": 0.1000006
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 0,
+                              "value": 0.2000006
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 1,
+                              "value": 0.6000006
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0.4,
+                        "location": -0.318,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.37788022,
+                              "location": -1,
+                              "value": -0.8222
+                            },
+                            {
+                              "derivative": 0.37788022,
+                              "location": 1,
+                              "value": -0.7222
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0.4,
+                  "location": -0.568,
+                  "value": -0.7222
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.51,
+                  "value": -0.7222
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.44,
+                  "value": -0.52
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.2,
+                  "value": -0.12
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.17,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0,
+                        "location": -0.85,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.38940096,
+                              "location": -1,
+                              "value": -0.08880186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 1,
+                              "value": 1.2000006
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.37788022,
+                              "location": -1,
+                              "value": -0.115760356
+                            },
+                            {
+                              "derivative": 0.37788022,
+                              "location": 1,
+                              "value": 0.7400001
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.75,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.65,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.5954547,
+                              "value": 2.9802322e-8
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 0.6054547,
+                              "value": 2.9802322e-8
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 1,
+                              "value": 0.300000024
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.35,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.25
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.06000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.001
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.003
+                            },
+                            {
+                              "derivative": 0.1,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.060000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.2,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.15
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 1,
+                              "value": 0.02
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.2
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0.06,
+                              "location": 0.4,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 1,
+                              "value": 0
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.15,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0,
+                        "location": -0.85,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.38940096,
+                              "location": -1,
+                              "value": -0.08880186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 1,
+                              "value": 1.2000006
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.37788022,
+                              "location": -1,
+                              "value": -0.115760356
+                            },
+                            {
+                              "derivative": 0.37788022,
+                              "location": 1,
+                              "value": 1.0400001
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.75,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.65,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.5954547,
+                              "value": 2.9802322e-8
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 0.6054547,
+                              "value": 2.9802322e-8
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 1,
+                              "value": 0.300000024
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.35,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.3
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.08000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.15
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0.1,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.06000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.2,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.15
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 1,
+                              "value": 0
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.02
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0.06,
+                              "location": 0.4,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 1,
+                              "value": 0
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0,
+                  "location": -0.1,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0,
+                        "location": -0.85,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.38940096,
+                              "location": -1,
+                              "value": -0.08880186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 0,
+                              "value": 0.5880186
+                            },
+                            {
+                              "derivative": 0.38940096,
+                              "location": 1,
+                              "value": 1.39000006
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.37788022,
+                              "location": -1,
+                              "value": -0.115760356
+                            },
+                            {
+                              "derivative": 0.37788022,
+                              "location": 1,
+                              "value": 1.0400001
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.75,
+                              "value": -0.2222
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.65,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.5954547,
+                              "value": 2.9802322e-8
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 0.6054547,
+                              "value": 0.1
+                            },
+                            {
+                              "derivative": 0.2534563,
+                              "location": 1,
+                              "value": 0.70000024
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.35,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.25
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.07000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0.01,
+                              "location": -0.4,
+                              "value": 0.001
+                            },
+                            {
+                              "derivative": 0.01,
+                              "location": 0,
+                              "value": 0.003
+                            },
+                            {
+                              "derivative": 0.094000004,
+                              "location": 0.4,
+                              "value": 0.05
+                            },
+                            {
+                              "derivative": 0.007000001,
+                              "location": 1,
+                              "value": 0.80000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.2,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.02
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0.12,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0,
+                  "location": 0.25,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0,
+                        "location": -0.85,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.24792626
+                            },
+                            {
+                              "derivative": 0.5760369,
+                              "location": 0,
+                              "value": 0.7639631
+                            },
+                            {
+                              "derivative": 0.5760369,
+                              "location": 0.5,
+                              "value": 1.239631
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0.7,
+                              "value": 2.0
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 1,
+                              "value": 2.8
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.2
+                            },
+                            {
+                              "derivative": 0.43317974,
+                              "location": 0,
+                              "value": 0.5682026
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0.7,
+                              "value": 1.9
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 1,
+                              "value": 2.4
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.2
+                            },
+                            {
+                              "derivative": 0.3917051,
+                              "location": 0,
+                              "value": 0.50829495
+                            },
+                            {
+                              "derivative": 0.3917051,
+                              "location": 1,
+                              "value": 1.30000005
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.35,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.25
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.35
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.35
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.35
+                            },
+                            {
+                              "derivative": 0.049000014,
+                              "location": 1,
+                              "value": 0.42000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.25,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.2
+                            },
+                            {
+                              "derivative": 0.5,
+                              "location": -0.5,
+                              "value": 0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.3
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.1,
+                              "value": 0.3
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.6
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.3,
+                              "value": 0.6
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 0.9
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.9,
+                              "value": 0.9
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0.07,
+                              "location": -0.4,
+                              "value": 0.0069999998
+                            },
+                            {
+                              "derivative": 0.07,
+                              "location": 0,
+                              "value": 0.021
+                            },
+                            {
+                              "derivative": 0.658,
+                              "location": 0.4,
+                              "value": 0.35
+                            },
+                            {
+                              "derivative": 0.049000014,
+                              "location": 1,
+                              "value": 0.42000002
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.2,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.45,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": {
+                                "coordinate": "minecraft:overworld/ridges_folded",
+                                "points": [
+                                  {
+                                    "derivative": 0.5,
+                                    "location": -1,
+                                    "value": -0.1
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": -0.4,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": 0,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0.04,
+                                    "location": 0.4,
+                                    "value": 0.03
+                                  },
+                                  {
+                                    "derivative": 0.049,
+                                    "location": 1,
+                                    "value": 0.1
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.17
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.55,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": {
+                                "coordinate": "minecraft:overworld/ridges_folded",
+                                "points": [
+                                  {
+                                    "derivative": 0.5,
+                                    "location": -1,
+                                    "value": -0.1
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": -0.4,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": 0,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0.04,
+                                    "location": 0.4,
+                                    "value": 0.03
+                                  },
+                                  {
+                                    "derivative": 0.049,
+                                    "location": 1,
+                                    "value": 0.1
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.17
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.58,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.1
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.02
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": -0.03
+                            },
+                            {
+                              "derivative": 0.12,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "derivative": 0,
+                  "location": 1,
+                  "value": {
+                    "coordinate": "minecraft:overworld/erosion",
+                    "points": [
+                      {
+                        "derivative": 0,
+                        "location": -0.85,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.24792626
+                            },
+                            {
+                              "derivative": 0.5760369,
+                              "location": 0,
+                              "value": 0.8239631
+                            },
+                            {
+                              "derivative": 0.5760369,
+                              "location": 0.5,
+                              "value": 1.4239631
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0.7,
+                              "value": 2.5
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 1,
+                              "value": 3.13
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.2
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0,
+                              "value": 0.7391705
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0.7,
+                              "value": 2
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 1,
+                              "value": 2.7
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": 0.2
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 0,
+                              "value": 0.6
+                            },
+                            {
+                              "derivative": 0.4608295,
+                              "location": 1,
+                              "value": 2.3
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.25,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.2
+                            },
+                            {
+                              "derivative": 0.5,
+                              "location": -0.5,
+                              "value": -0.2
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.4
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.1,
+                              "value": 0.4
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.8
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.3,
+                              "value": 1.5
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.4,
+                              "value": 1.6
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0.9,
+                              "value": 1.6
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": -0.1,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0.099999994,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.099999994,
+                              "location": 0,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.94,
+                              "location": 0.4,
+                              "value": 0.5
+                            },
+                            {
+                              "derivative": 0.070000015,
+                              "location": 1,
+                              "value": 0.9
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.2,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.4
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.4,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 0.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.45,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": {
+                                "coordinate": "minecraft:overworld/ridges_folded",
+                                "points": [
+                                  {
+                                    "derivative": 0.5,
+                                    "location": -1,
+                                    "value": -0.05
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": -0.4,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": 0,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0.04,
+                                    "location": 0.4,
+                                    "value": 0.03
+                                  },
+                                  {
+                                    "derivative": 0.049,
+                                    "location": 1,
+                                    "value": 0.1
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.17
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.55,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": {
+                                "coordinate": "minecraft:overworld/ridges_folded",
+                                "points": [
+                                  {
+                                    "derivative": 0.5,
+                                    "location": -1,
+                                    "value": -0.05
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": -0.4,
+                                    "value": 0.2
+                                  },
+                                  {
+                                    "derivative": 0,
+                                    "location": 0,
+                                    "value": 0.01
+                                  },
+                                  {
+                                    "derivative": 0.04,
+                                    "location": 0.4,
+                                    "value": 0.03
+                                  },
+                                  {
+                                    "derivative": 0.049,
+                                    "location": 1,
+                                    "value": 0.2
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.17
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.58,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.5,
+                              "location": -1,
+                              "value": -0.05
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": 0.01
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0.21
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.03
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 1.1
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "derivative": 0,
+                        "location": 0.7,
+                        "value": {
+                          "coordinate": "minecraft:overworld/ridges_folded",
+                          "points": [
+                            {
+                              "derivative": 0.015,
+                              "location": -1,
+                              "value": -0.12
+                            },
+                            {
+                              "derivative": 0,
+                              "location": -0.4,
+                              "value": -0.02
+                            },
+                            {
+                              "derivative": 0,
+                              "location": 0,
+                              "value": 0
+                            },
+                            {
+                              "derivative": 0.04,
+                              "location": 0.4,
+                              "value": 0.4
+                            },
+                            {
+                              "derivative": 0.049,
+                              "location": 1,
+                              "value": 1.41
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:cache_once",
+          "argument": {
+            "type": "minecraft:blend_alpha"
+          }
+        }
+      }
+    }
+  }
+}

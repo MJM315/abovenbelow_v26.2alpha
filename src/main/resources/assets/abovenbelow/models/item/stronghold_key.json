@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "abovenbelow:block/daffodil"
+    "layer0": "abovenbelow:item/stronghold_key"
   }
 }

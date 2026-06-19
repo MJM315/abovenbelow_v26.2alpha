@@ -3,11 +3,29 @@
     "config": {
       "features": [
         {
-          "chance": 0.5,
+          "chance": 0.0925,
           "feature": {
-            "feature": "minecraft:oak_bees_005",
+            "feature": "minecraft:fallen_silver_maple_tree",
             "placement": []
           }
+        },
+        {
+          "chance": 0.0325,
+          "feature": {
+            "feature": "minecraft:fallen_aspen_tree",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.5,
+          "feature": {
+            "feature": "minecraft:oak_bees_0002_leaf_litter",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.0325,
+          "feature": "minecraft:fallen_oak_tree"
         }
       ],
       "default": {

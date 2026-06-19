@@ -1,13 +1,25 @@
 {
   "attributes": {
+    "minecraft:visual/sky_fog_end_distance": 90,
+    "minecraft:visual/fog_end_distance": 90,
+    "minecraft:visual/cloud_fog_end_distance": 90,
     "minecraft:audio/background_music": {
       "default": {
         "max_delay": 24000,
         "min_delay": 12000,
-        "sound": "minecraft:music.overworld.grove"
+        "sound": "minecraft:music.overworld.forest"
       }
     },
-    "minecraft:visual/sky_color": "#81a0ff"
+    "minecraft:visual/sky_color": "#c9c9c9",
+    "minecraft:visual/fog_color": 10724259,
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:cloud"
+        },
+        "probability": 0.003
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",
@@ -17,8 +29,8 @@
   "downfall": 0.8,
   "effects": {
     "water_color": "#3f76e4",
-    "grass_color": 3080188,
-    "foliage_color": 2096127
+    "grass_color": 9284997,
+    "foliage_color": 7898475
   },
   "features": [
     [],
@@ -27,7 +39,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "minecraft:forest_rock"
     ],
     [
       "minecraft:monster_room",
@@ -64,21 +77,25 @@
       "minecraft:underwater_magma",
       "minecraft:disk_sand",
       "minecraft:disk_clay",
-      "minecraft:disk_gravel",
-      "minecraft:ore_emerald"
+      "minecraft:disk_gravel"
     ],
-    [
-      "minecraft:ore_infested"
-    ],
+    [],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava",
-      "minecraft:spring_lava_frozen"
+      "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
+      "minecraft:forest_flowers",
+      "abovenbelow:trees_foggy_forest",
+      "minecraft:patch_bush",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_forest",
+      "minecraft:brown_mushroom_normal",
+      "minecraft:red_mushroom_normal",
       "minecraft:patch_pumpkin",
-      "abovenbelow:frosted_pine_placed"
+      "minecraft:patch_sugar_cane",
+      "minecraft:patch_firefly_bush_near_water"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -98,22 +115,34 @@
     "axolotls": [],
     "creature": [
       {
-        "type": "minecraft:wolf",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 1
+        "type": "minecraft:sheep",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 12
       },
       {
-        "type": "minecraft:rabbit",
-        "maxCount": 3,
-        "minCount": 2,
+        "type": "minecraft:pig",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:chicken",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:cow",
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 8
       },
       {
-        "type": "minecraft:fox",
+        "type": "minecraft:wolf",
         "maxCount": 4,
-        "minCount": 2,
-        "weight": 4
+        "minCount": 4,
+        "weight": 5
       }
     ],
     "misc": [],
@@ -178,5 +207,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.2
+  "temperature": 0.2
 }

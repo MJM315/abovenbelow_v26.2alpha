@@ -1,30 +1,27 @@
 {
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.warped_forest.loop",
+      "additions": {
+        "sound": "minecraft:block.dry_grass.ambient",
+        "tick_chance": 0.003
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:falling_dust",
+          "block_state": "minecraft:end_stone"
+        },
+        "probability": 0.007
+      }
+    ]
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "fog_color": 10518688,
-    "ambient_sound": "minecraft:ambient.warped_forest.loop",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "additions_sound": {
-      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
-      "tick_chance": 0.006
-    },
-    "sky_color": 0,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "particle": {
-      "options": {
-        "type": "minecraft:falling_dust",
-        "block_state": "minecraft:end_stone"
-      },
-      "probability": 0.007
-    }
+    "water_color": "#3f76e4"
   },
-  "carvers": {},
   "features": [
     [],
     [],
@@ -54,12 +51,6 @@
         "maxCount": 4,
         "minCount": 4,
         "weight": 10
-      },
-      {
-        "type": "abovenbelow:end_creeper",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 3
       }
     ],
     "underground_water_creature": [],

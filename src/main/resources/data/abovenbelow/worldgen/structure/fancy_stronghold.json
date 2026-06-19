@@ -1,25 +1,107 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "minecraft:desert",
-  "step": "surface_structures",
-  "terrain_adaptation": "none",
+  "biomes": "#minecraft:has_structure/stronghold",
+  "step": "underground_structures",
+  "pool_aliases": [
+    {
+      "type": "minecraft:random_group",
+      "groups": [
+        {
+          "weight": 1,
+          "data": [
+          ]
+        },
+        {
+          "weight": 1,
+          "data": [
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:centerpiece",
+              "target": "abovenbelow:centerpiece_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:centerpiece_small",
+              "target": "abovenbelow:centerpiece_small_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:crossroads",
+              "target": "abovenbelow:crossroads_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:hall",
+              "target": "abovenbelow:hall_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:hall_fallback",
+              "target": "abovenbelow:hall_fallback_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:hall_secret",
+              "target": "abovenbelow:hall_secret_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:hall_spread",
+              "target": "abovenbelow:hall_spread_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:library_secret",
+              "target": "abovenbelow:library_secret_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:no_stairs",
+              "target": "abovenbelow:no_stairs_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:no_stairs_spread",
+              "target": "abovenbelow:no_stairs_spread_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:portal_connector",
+              "target": "abovenbelow:portal_connector_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:portal",
+              "target": "abovenbelow:portal_deep"
+            },
+            {
+              "type": "minecraft:direct",
+              "alias": "abovenbelow:vent",
+              "target": "abovenbelow:vent_deep"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "liquid_settings": "ignore_waterlogging",
+  "terrain_adaptation": "encapsulate",
   "spawn_overrides": {},
-  "start_pool": "abovenbelow:desert_sky_island_start",
-  "size": 7,
+  "start_pool": "abovenbelow:stronghold_start",
+  "size": 19,
   "start_height": {
     "type": "minecraft:uniform",
     "min_inclusive": {
-      "absolute": 150
+      "absolute": -60
     },
     "max_inclusive": {
-      "absolute": 250
+      "absolute": -45
     }
-},
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "max_distance_from_center": 110,
+  },
+  "max_distance_from_center": 116,
   "dimension_padding": {
-      "bottom": 0,
-      "top": 40
-    },
-  "use_expansion_hack": false
+    "bottom": 2,
+    "top": 470
+  },
+  "use_expansion_hack": true
 }

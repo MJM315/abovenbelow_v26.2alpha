@@ -2,13 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "#": "minecraft:brown_mushroom"
+    "X": [
+      "grass_block"
+    ],
+    "#": [
+      "sand"
+    ]
   },
   "pattern": [
-    "##",
-    "##"
+    "X",
+    "#"
   ],
   "result": {
-    "id": "abovenbelow:tree_fungus_brown"
+    "id": "abovenbelow:grassy_sand",
+    "count": 1
   }
 }

@@ -1,0 +1,88 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "spline",
+        "spline": {
+          "coordinate": "minecraft:overworld/continents",
+          "points": [
+            {
+              "derivative": 0,
+              "location": -0.16,
+              "value": 0
+            },
+            {
+              "derivative": 0,
+              "location": -0.12,
+              "value": 0.6
+            }
+          ]
+        }
+      },
+      "argument2": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "minecraft:overworld/ridges_folded",
+          "points": [
+            {
+              "location": -0.8,
+              "derivative": 0,
+              "value": 0
+            },
+            {
+              "location": -0.7,
+              "derivative": 0,
+              "value": {
+                "coordinate": "minecraft:overworld/vegetation",
+                "points": [
+                  {
+                    "location": 0.28,
+                    "derivative": 0,
+                    "value": 0
+                  },
+                  {
+                    "location": 0.3,
+                    "derivative": 0,
+                    "value": {
+                      "coordinate": "minecraft:overworld/erosion",
+                      "points": [
+                        {
+                          "location": 0,
+                          "derivative": 0,
+                          "value": 0
+                        },
+                        {
+                          "location": 0.9,
+                          "derivative": 0,
+                          "value": 0
+                        },
+                        {
+                          "location": 1,
+                          "derivative": 0,
+                          "value": 1
+                        },
+                        {
+                          "location": 1.1,
+                          "derivative": 0,
+                          "value": 1.5
+                        },
+                        {
+                          "location": 1.25,
+                          "derivative": 0,
+                          "value": 2
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

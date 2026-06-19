@@ -1,37 +1,39 @@
 {
-  "carvers": {
-    "air": "minecraft:nether_cave"
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.nether_wastes.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "minecraft:ambient.nether_wastes.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2,
+        "sound": "minecraft:ambient.nether_wastes.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.nether_wastes"
+      }
+    },
+    "minecraft:visual/fog_color": "#b68fff",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "abovenbelow:antispiral_leaves"
+        },
+        "probability": 0.008
+      }
+    ]
   },
+  "carvers": "minecraft:nether_cave",
   "downfall": 0,
   "effects": {
-    "additions_sound": {
-      "sound": "minecraft:ambient.nether_wastes.additions",
-      "tick_chance": 0.0511
-    },
-    "ambient_sound": "minecraft:ambient.warped_forest.loop",
-    "fog_color": 3674872,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.warped_forest.mood",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.nether.nether_wastes"
-    },
-    "music_volume": 1,
-    "particle": {
-      "options": {
-        "type": "abovenbelow:antispiral_leaves"
-      },
-      "probability": 0.00828
-    },
-    "sky_color": 7254527,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -47,6 +49,8 @@
       "minecraft:patch_soul_fire",
       "minecraft:glowstone_extra",
       "minecraft:glowstone",
+      "minecraft:brown_mushroom_nether",
+      "minecraft:red_mushroom_nether",
       "minecraft:ore_magma",
       "minecraft:spring_closed",
       "minecraft:ore_gravel_nether",
@@ -64,16 +68,11 @@
       "minecraft:nether_sprouts",
       "abovenbelow:antispiral_tree",
       "abovenbelow:coiled_grass",
-      "minecraft:periwinkle_shrub"
+      "abovenbelow:periwinkle_shrub"
     ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {
-    "minecraft:enderman": {
-      "charge": 1,
-      "energy_budget": 0.12
-    }
-  },
+  "spawn_costs": {},
   "spawners": {
     "ambient": [],
     "axolotls": [],
@@ -88,10 +87,34 @@
     "misc": [],
     "monster": [
       {
+        "type": "minecraft:ghast",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 50
+      },
+      {
+        "type": "minecraft:zombified_piglin",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      },
+      {
+        "type": "minecraft:magma_cube",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 2
+      },
+      {
         "type": "minecraft:enderman",
         "maxCount": 4,
         "minCount": 4,
         "weight": 1
+      },
+      {
+        "type": "minecraft:piglin",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 15
       }
     ],
     "underground_water_creature": [],

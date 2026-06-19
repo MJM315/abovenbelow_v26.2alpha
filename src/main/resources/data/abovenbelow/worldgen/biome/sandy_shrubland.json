@@ -1,25 +1,18 @@
 {
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
+  "attributes": {
+    "minecraft:gameplay/snow_golem_melts": true,
+    "minecraft:visual/sky_color": "#6eb1ff"
   },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "downfall": 0,
   "effects": {
-    "fog_color": 11780310,
-    "grass_color": 8949795,
-    "foliage_color": 10657317,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 8692680,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4",
+    "grass_color": 10196780,
+    "foliage_color": 8618815
   },
   "features": [
     [],
@@ -74,17 +67,16 @@
     ],
     [
       "minecraft:glow_lichen",
-      "minecraft:patch_tall_grass",
-      "abovenbelow:bush_arid_savanna",
-      "minecraft:flower_warm",
-      "minecraft:patch_grass_savanna",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_badlands",
+      "minecraft:patch_dry_grass_desert",
+      "minecraft:patch_dead_bush_2",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_sugar_cane",
+      "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_pumpkin",
       "minecraft:patch_cactus_desert",
-      "abovenbelow:desert_bush_mod",
-      "abovenbelow:desert_bush_extra"
+      "abovenbelow:bush_arid_savanna"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -158,10 +150,16 @@
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 90
       },
       {
         "type": "minecraft:zombie_villager",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:zombie_horse",
         "maxCount": 1,
         "minCount": 1,
         "weight": 5
@@ -208,5 +206,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 2.5
+  "temperature": 2
 }

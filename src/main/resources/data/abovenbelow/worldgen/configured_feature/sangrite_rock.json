@@ -1,8 +1,11 @@
 {
-  "type": "abovenbelow:desert_rock",
+  "type": "minecraft:block_blob",
   "config": {
     "state": {
       "Name": "abovenbelow:sangrite"
+    },
+    "can_place_on": {
+      "type": "minecraft:solid"
     }
   }
 }

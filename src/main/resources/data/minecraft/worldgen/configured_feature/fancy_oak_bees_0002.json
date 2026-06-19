@@ -3,11 +3,51 @@
   "config": {
     "features": [
       {
-        "chance": 0.5,
+        "chance": 0.1,
+        "feature": {
+          "feature": "abovenbelow:huge_oak_tree",
+          "placement": [
+            {
+              "type": "minecraft:block_predicate_filter",
+              "predicate": {
+                "type": "minecraft:would_survive",
+                "state": {
+                  "Name": "minecraft:oak_sapling",
+                  "Properties": {
+                    "stage": "0"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "chance": 0.4,
         "feature": {
           "feature": {
             "type": "minecraft:tree",
             "config": {
+              "below_trunk_provider": {
+                "type": "minecraft:rule_based_state_provider",
+                "rules": [
+                  {
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "predicate": {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:cannot_replace_below_tree_trunk"
+                      }
+                    },
+                    "then": {
+                      "type": "minecraft:simple_state_provider",
+                      "state": {
+                        "Name": "minecraft:dirt"
+                      }
+                    }
+                  }
+                ]
+              },
               "decorators": [
                 {
                   "type": "minecraft:leave_vine",
@@ -18,12 +58,6 @@
                   "probability": 0.002
                 }
               ],
-              "dirt_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:dirt"
-                }
-              },
               "foliage_placer": {
                 "type": "minecraft:cherry_foliage_placer",
                 "corner_hole_chance": 0.25,
@@ -45,7 +79,6 @@
                   }
                 }
               },
-              "force_dirt": false,
               "ignore_vines": true,
               "minimum_size": {
                 "type": "minecraft:two_layers_feature_size",
@@ -54,7 +87,7 @@
                 "upper_size": 1
               },
               "trunk_placer": {
-                "type": "minecraft:mega_swamp_trunk_placer",
+                "type": "abovenbelow:mega_swamp_trunk_placer",
                 "base_height": 12,
                 "height_rand_a": 16,
                 "height_rand_b": 0
@@ -78,6 +111,26 @@
       "feature": {
         "type": "minecraft:tree",
         "config": {
+          "below_trunk_provider": {
+            "type": "minecraft:rule_based_state_provider",
+            "rules": [
+              {
+                "if_true": {
+                  "type": "minecraft:not",
+                  "predicate": {
+                    "type": "minecraft:matching_block_tag",
+                    "tag": "minecraft:cannot_replace_below_tree_trunk"
+                  }
+                },
+                "then": {
+                  "type": "minecraft:simple_state_provider",
+                  "state": {
+                    "Name": "minecraft:dirt"
+                  }
+                }
+              }
+            ]
+          },
           "decorators": [
             {
               "type": "minecraft:leave_vine",
@@ -88,12 +141,6 @@
               "probability": 0.002
             }
           ],
-          "dirt_provider": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft:dirt"
-            }
-          },
           "foliage_placer": {
             "type": "minecraft:cherry_foliage_placer",
             "corner_hole_chance": 0.25,
@@ -115,7 +162,6 @@
               }
             }
           },
-          "force_dirt": false,
           "ignore_vines": true,
           "minimum_size": {
             "type": "minecraft:two_layers_feature_size",
@@ -124,7 +170,7 @@
             "upper_size": 1
           },
           "trunk_placer": {
-            "type": "minecraft:silver_maple_trunk_placer",
+            "type": "abovenbelow:silver_maple_trunk_placer",
             "base_height": 12,
             "height_rand_a": 16,
             "height_rand_b": 0

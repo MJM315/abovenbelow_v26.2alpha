@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "abovenbelow:block/sundahlia_top"
+    "layer0": "abovenbelow:block/crystal_fern_top"
   }
 }

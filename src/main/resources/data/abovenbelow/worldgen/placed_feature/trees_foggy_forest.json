@@ -5,24 +5,28 @@
         {
           "chance": 0.0325,
           "feature": {
-            "feature": "minecraft:fallen_aspen_tree",
+            "feature": "minecraft:fallen_oak_tree",
             "placement": []
           }
         },
         {
-          "chance": 0.5,
+          "chance": 0.3,
           "feature": {
-            "feature": "minecraft:oak_bees_0002_leaf_litter",
+            "feature": "minecraft:super_birch_bees_0002",
             "placement": []
           }
         },
         {
           "chance": 0.0325,
-          "feature": "minecraft:fallen_oak_tree"
+          "feature": "minecraft:fallen_birch_tree"
+        },
+        {
+          "chance": 0.03,
+          "feature": "minecraft:dark_oak_leaf_litter"
         }
       ],
       "default": {
-        "feature": "abovenbelow:aspen",
+        "feature": "minecraft:fancy_oak_bees_0002_leaf_litter",
         "placement": []
       }
     },
@@ -35,8 +39,12 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 5,
+            "data": 30,
             "weight": 6
+          },
+          {
+            "weight": 1,
+            "data": 1
           }
         ]
       }

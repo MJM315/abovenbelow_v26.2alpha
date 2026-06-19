@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/pointed_dripstone",
+  "textures": {
+    "cross": "abovenbelow:block/pointed_sangrite_down_tip_merge"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "abovenbelow:block/sky_sandstone_top",
+    "side": "abovenbelow:block/cut_sky_sandstone_side",
+    "top": "abovenbelow:block/sky_sandstone_top"
+  }
+}

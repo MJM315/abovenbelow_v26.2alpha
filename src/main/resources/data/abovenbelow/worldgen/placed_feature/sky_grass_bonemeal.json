@@ -1,5 +1,5 @@
 {
-  "feature": "minecraft:single_piece_of_grass",
+  "feature": "abovenbelow:sky_grass_patch",
   "placement": [
     {
       "type": "minecraft:block_predicate_filter",

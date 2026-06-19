@@ -1,0 +1,32 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:boneyard/fossil1",
+        "processors": "abovenbelow:fossil_bury",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:boneyard/fossil2",
+        "processors": "abovenbelow:fossil_bury",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "abovenbelow:boneyard/fossil3",
+        "processors": "abovenbelow:fossil_bury",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

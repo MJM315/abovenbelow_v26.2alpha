@@ -3,7 +3,7 @@
     "config": {
       "features": [
         {
-          "chance": 0.3,
+          "chance": 0.2,
           "feature": {
             "feature": "abovenbelow:meadow_tall_flowers",
             "placement": []
@@ -24,7 +24,7 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 6,
+            "data": 30,
             "weight": 6
           }
         ]

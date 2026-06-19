@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=west": {
+      "model": "abovenbelow:block/tree_fungus_brown",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "abovenbelow:block/tree_fungus_brown"
+    },
+    "facing=north": {
+      "model": "abovenbelow:block/tree_fungus_brown",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "abovenbelow:block/tree_fungus_brown",
+      "y": 270
+    }
+  }
+}

@@ -1,37 +1,28 @@
 {
-  "fallback": "minecraft:empty",
+  "fallback": "abovenbelow:stronghold_spawner",
   "elements": [
     {
       "weight": 6,
       "element": {
-        "location": "abovenbelow:stronghold/hall1",
+        "location": "abovenbelow:stronghold/silverfish",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
-        "location": "abovenbelow:stronghold/hall2",
+        "location": "abovenbelow:stronghold/skeleton",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
-        "location": "abovenbelow:stronghold/hall3",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "abovenbelow:stronghold/room1",
+        "location": "abovenbelow:stronghold/zombie",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

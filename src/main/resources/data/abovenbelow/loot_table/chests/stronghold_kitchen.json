@@ -2,11 +2,15 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 2
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
+          "name": "minecraft:carrot",
           "weight": 5,
           "conditions": [],
           "functions": [
@@ -22,7 +26,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:paper",
+          "name": "minecraft:potato",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -38,7 +42,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flint",
+          "name": "minecraft:melon_seeds",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -54,7 +58,39 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_ingot",
+          "name": "minecraft:pumpkin_seeds",
+          "weight": 10,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wheat_seeds",
+          "weight": 10,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beetroot",
           "weight": 5,
           "conditions": [],
           "functions": [
@@ -70,7 +106,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_nugget",
+          "name": "minecraft:chicken",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -86,7 +122,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_nugget",
+          "name": "minecraft:mutton",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -102,7 +138,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "minecraft:porkchop",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -118,7 +154,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:arrow",
+          "name": "minecraft:beef",
           "weight": 7,
           "conditions": [],
           "functions": [
@@ -134,8 +170,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_ingot",
-          "weight": 1,
+          "name": "minecraft:rabbit",
+          "weight": 10,
           "conditions": [],
           "functions": [
             {
@@ -150,8 +186,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ender_pearl",
-          "weight": 2,
+          "name": "minecraft:bowl",
+          "weight": 10,
           "conditions": [],
           "functions": [
             {
@@ -182,8 +218,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
-          "weight": 2,
+          "name": "minecraft:red_mushroom",
+          "weight": 10,
           "conditions": [],
           "functions": [
             {
@@ -198,8 +234,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond",
-          "weight": 1,
+          "name": "minecraft:brown_mushroom",
+          "weight": 10,
           "conditions": [],
           "functions": [
             {
@@ -214,7 +250,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "minecraft:melon_slice",
           "weight": 3,
           "conditions": [],
           "functions": [
@@ -246,7 +282,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
+          "name": "minecraft:pumpkin",
           "weight": 5,
           "conditions": [],
           "functions": [
@@ -262,8 +298,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:coal",
-          "weight": 5,
+          "name": "minecraft:cod",
+          "weight": 10,
           "conditions": [],
           "functions": [
             {
@@ -294,7 +330,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:potato",
+          "name": "minecraft:salmon",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -310,7 +346,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:string",
+          "name": "minecraft:wheat",
           "weight": 10,
           "conditions": [],
           "functions": [
@@ -326,8 +362,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 5,
+          "name": "minecraft:sugar",
+          "weight": 9,
           "conditions": [],
           "functions": [
             {
@@ -336,6 +372,86 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:honey_bottle",
+          "weight": 4,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_stew",
+          "weight": 1,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mushroom_stew",
+          "weight": 1,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie",
+          "weight": 1,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:milk_bucket",
+          "weight": 2,
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
               }
             }
           ]

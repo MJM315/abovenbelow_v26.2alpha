@@ -17,8 +17,8 @@
   "downfall": 0.8,
   "effects": {
     "water_color": "#3f76e4",
-    "grass_color": 13079331,
-    "foliage_color": 16746496
+    "grass_color": 12371747,
+    "foliage_color": 16514816
   },
   "features": [
     [],
@@ -84,7 +84,6 @@
       "minecraft:patch_firefly_bush_near_water",
       "abovenbelow:maple_placed",
       "abovenbelow:patch_pumpkin_extra",
-
       "abovenbelow:silver_maple_leaf_litter",
       "abovenbelow:trees_oak_and_aspen",
       "abovenbelow:autumn_flowers"

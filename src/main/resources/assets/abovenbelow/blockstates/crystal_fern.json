@@ -1,10 +1,10 @@
 {
   "variants": {
     "half=lower": {
-      "model": "abovenbelow:block/sundahlia_bottom"
+      "model": "abovenbelow:block/crystal_fern_bottom"
     },
     "half=upper": {
-      "model": "abovenbelow:block/sundahlia_top"
+      "model": "abovenbelow:block/crystal_fern_top"
     }
   }
 }

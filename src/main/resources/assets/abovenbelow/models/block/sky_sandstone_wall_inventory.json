@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "abovenbelow:block/sky_sandstone_side"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/crimson_hydrangea_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/crimson_hydrangea_top"
+    }
+  }
+}

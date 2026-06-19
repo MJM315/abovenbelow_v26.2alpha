@@ -3,18 +3,19 @@
   "category": "equipment",
   "key": {
     "X": [
-      "grass_block"
+      "minecraft:prismarine_shard"
     ],
     "#": [
       "sand"
     ]
   },
   "pattern": [
-    "X",
-    "#"
+    "-X-",
+    "X#X",
+    "-X-"
   ],
   "result": {
-    "id": "abovenbelow:grassy_sand",
+    "id": "abovenbelow:aquamarine_sand",
     "count": 1
   }
 }

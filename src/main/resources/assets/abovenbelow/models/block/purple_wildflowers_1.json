@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/flowerbed_1",
+  "textures": {
+    "flowerbed": "abovenbelow:block/purple_wildflowers",
+    "stem": "abovenbelow:block/purple_wildflowers_stem"
+  }
+}

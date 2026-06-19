@@ -1,9 +1,9 @@
 {
-  "feature": "abovenbelow:sky_grass_tall",
+  "feature": "abovenbelow:crystal_grass",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 40
+      "count": 80
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 512
+          "absolute": 320
         },
         "min_inclusive": {
-          "above_bottom": 180
+          "above_bottom": 64
         }
       }
     },
@@ -55,9 +55,8 @@
           0
         ],
         "blocks": [
-          "abovenbelow:sky_grass_block",
-          "abovenbelow:sky_mycelium",
-          "abovenbelow:sky_soil"
+          "abovenbelow:crystal_moss",
+          "minecraft:end_stone"
         ]
       }
     },

@@ -1,37 +1,22 @@
 {
-  "temperature_modifier": "frozen",
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
-    ]
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:visual/sky_color": "#78a7ff"
   },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "downfall": 0.4,
   "effects": {
-    "fog_color": 12638463,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.dripstone_caves"
-    },
-    "music_volume": 1,
-    "sky_color": 7907327,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "particle": {
-      "options": {
-        "type": "minecraft:snowflake"
-      },
-      "probability": 0.001
-    }
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -40,8 +25,7 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode",
-      "minecraft:large_dripstone"
+      "minecraft:amethyst_geode"
     ],
     [
       "minecraft:monster_room",
@@ -81,6 +65,8 @@
       "minecraft:disk_gravel"
     ],
     [
+      "abovenbelow:ice_cave_ceiling",
+      "abovenbelow:ice_cave_floor"
     ],
     [
       "minecraft:spring_water",
@@ -89,11 +75,12 @@
     [
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
+      "minecraft:trees_plains",
+      "minecraft:flower_plains",
+      "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "minecraft:patch_pumpkin",
-      "abovenbelow:ice_cave_ceiling",
-      "abovenbelow:ice_cave_floor"
+      "minecraft:patch_pumpkin"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -167,12 +154,6 @@
         "maxCount": 4,
         "minCount": 4,
         "weight": 95
-      },
-      {
-        "type": "minecraft:stray",
-        "weight": 150,
-        "minCount": 4,
-        "maxCount": 4
       }
     ],
     "underground_water_creature": [
@@ -186,5 +167,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -2
+  "temperature": 0
 }

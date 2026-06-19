@@ -6,11 +6,15 @@
 package net.acaiiberry.abovenbelow.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.references.BlockIds;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -18,28 +22,28 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.Fallable;
-import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.SandBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
-import static net.minecraft.world.level.block.state.BlockBehaviour.simpleCodec;
+public class SnowyFallingBlock extends ColoredFallingBlock implements Fallable {
+    public static final MapCodec<SnowyFallingBlock> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(ColorRGBA.CODEC.fieldOf("falling_dust_color").forGetter((b) -> b.dustColor), propertiesCodec()).apply(i, SnowyFallingBlock::new));
 
-public class SnowyBlock extends FallingBlock implements Fallable {
-    public static final MapCodec<SnowyBlock> CODEC = simpleCodec(SnowyBlock::new);
+
     public static final BooleanProperty SNOWY;
 
-    protected MapCodec<? extends SnowyBlock> codec() {
-        return CODEC;
-    }
 
-    public SnowyBlock(final BlockBehaviour.Properties properties) {
-        super(properties);
-        this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(SNOWY, false));
+
+    public SnowyFallingBlock(final ColorRGBA dustColor, final Properties properties) {
+        super(dustColor, properties);
+
+
     }
 
     protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos, final Direction directionToNeighbour, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random) {
@@ -60,7 +64,6 @@ public class SnowyBlock extends FallingBlock implements Fallable {
 
     }
 
-    public abstract int getDustColor(BlockState blockState, BlockGetter level, BlockPos pos);
 
     protected static boolean isSnowySetting(final BlockState aboveState) {
         return aboveState.is(BlockTags.SNOW);

@@ -40,7 +40,7 @@
     "trunk_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "abovenbelow:aspen_log",
+        "Name": "abovenbelow:maple_log",
         "Properties": {
           "axis": "y"
         }

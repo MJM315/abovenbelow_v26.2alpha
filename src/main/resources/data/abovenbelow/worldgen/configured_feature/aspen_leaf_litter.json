@@ -1,8 +1,4 @@
 {
-  "type": "minecraft:flower",
-  "config": {
-    "feature": {
-      "feature": {
         "type": "minecraft:simple_block",
         "config": {
           "to_place": {
@@ -10,160 +6,160 @@
             "entries": [
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "north",
-                    "flower_amount": "1"
+                    "segment_amount": "1"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "east",
-                    "flower_amount": "1"
+                    "segment_amount": "1"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "south",
-                    "flower_amount": "1"
+                    "segment_amount": "1"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "west",
-                    "flower_amount": "1"
+                    "segment_amount": "1"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "north",
-                    "flower_amount": "2"
+                    "segment_amount": "2"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "east",
-                    "flower_amount": "2"
+                    "segment_amount": "2"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "south",
-                    "flower_amount": "2"
+                    "segment_amount": "2"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "west",
-                    "flower_amount": "2"
+                    "segment_amount": "2"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "north",
-                    "flower_amount": "3"
+                    "segment_amount": "3"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "east",
-                    "flower_amount": "3"
+                    "segment_amount": "3"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "south",
-                    "flower_amount": "3"
+                    "segment_amount": "3"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "west",
-                    "flower_amount": "3"
+                    "segment_amount": "3"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "north",
-                    "flower_amount": "4"
+                    "segment_amount": "4"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "east",
-                    "flower_amount": "4"
+                    "segment_amount": "4"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "south",
-                    "flower_amount": "4"
+                    "segment_amount": "4"
                   }
                 },
                 "weight": 1
               },
               {
                 "data": {
-                  "Name": "abovenbelow:aspen_leaf_litter",
+                  "Name": "minecraft:leaf_litter",
                   "Properties": {
                     "facing": "west",
-                    "flower_amount": "4"
+                    "segment_amount": "4"
                   }
                 },
                 "weight": 1
@@ -171,19 +167,4 @@
             ]
           }
         }
-      },
-      "placement": [
-        {
-          "type": "minecraft:block_predicate_filter",
-          "predicate": {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:air"
-          }
-        }
-      ]
-    },
-    "tries": 50,
-    "xz_spread": 8,
-    "y_spread": 2
-  }
-}
+      }

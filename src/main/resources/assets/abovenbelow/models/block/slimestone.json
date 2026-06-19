@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/stone",
+    "side": "abovenbelow:block/slimestone_side",
+    "top": "abovenbelow:block/slimestone_top"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/slime_mold_tall_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/slime_mold_tall_top"
+    }
+  }
+}

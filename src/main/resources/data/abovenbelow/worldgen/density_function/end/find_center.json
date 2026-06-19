@@ -1,0 +1,101 @@
+{
+  "type": "minecraft:mul",
+  "argument1": 200,
+  "argument2": {
+    "type": "add",
+    "argument1": {
+      "type": "add",
+      "argument1": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "abovenbelow:center1",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "abovenbelow:center1",
+              "xz_scale": 0.95,
+              "y_scale": 0.0
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "abovenbelow:center2",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "abovenbelow:center2",
+              "xz_scale": 0.95,
+              "y_scale": 0.0
+            }
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "add",
+      "argument1": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "abovenbelow:center3",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "abovenbelow:center3",
+              "xz_scale": 0.95,
+              "y_scale": 0.0
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:abs",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "abovenbelow:center4",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1,
+            "argument2": {
+              "type": "minecraft:noise",
+              "noise": "abovenbelow:center4",
+              "xz_scale": 0.95,
+              "y_scale": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

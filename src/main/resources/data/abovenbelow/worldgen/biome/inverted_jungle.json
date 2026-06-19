@@ -1,23 +1,14 @@
 {
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.warped_forest.loop"
+    }
+  },
+  "carvers": [],
   "downfall": 0.5,
   "effects": {
-    "fog_color": 10518688,
-    "ambient_sound": "minecraft:ambient.warped_forest.loop",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "additions_sound": {
-      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
-      "tick_chance": 0.01
-    },
-    "sky_color": 0,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
-  "carvers": {},
   "features": [
     [],
     [],
@@ -36,8 +27,8 @@
       "abovenbelow:enderberry_extra",
       "abovenbelow:end_flowers_extra",
       "abovenbelow:inverted_blossom",
-      "abovenbelow:inverted_grass"
-
+      "abovenbelow:inverted_grass",
+      "minecraft:chorus_plant"
     ]
   ],
   "has_precipitation": false,

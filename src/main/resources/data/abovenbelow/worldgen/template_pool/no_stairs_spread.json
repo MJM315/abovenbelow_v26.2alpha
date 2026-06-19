@@ -1,28 +1,10 @@
 {
-  "fallback": "abovenbelow:hall_fallback",
+  "fallback": "abovenbelow:hall_spread",
   "elements": [
     {
       "weight": 6,
       "element": {
-        "location": "abovenbelow:stronghold/hall1",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "abovenbelow:stronghold/hall2",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "abovenbelow:stronghold/hall3",
+        "location": "abovenbelow:stronghold/hall1_spread",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -31,7 +13,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/hall_vault",
+        "location": "abovenbelow:stronghold/hall_vault_spread",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -40,7 +22,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/hall_trap",
+        "location": "abovenbelow:stronghold/hall_trap_spread",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -49,7 +31,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/hall_painting",
+        "location": "abovenbelow:stronghold/hall_painting_spread",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -58,25 +40,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "abovenbelow:stronghold/crossroads1",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "abovenbelow:stronghold/crossroads2",
-        "processors": "abovenbelow:stronghold_decay",
-        "projection": "rigid",
-        "element_type": "minecraft:single_pool_element"
-      }
-    },
-    {
-      "weight": 1,
-      "element": {
-        "location": "abovenbelow:stronghold/crossroads3",
+        "location": "abovenbelow:stronghold/room1_spread",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

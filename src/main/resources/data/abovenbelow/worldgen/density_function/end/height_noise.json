@@ -1,0 +1,6 @@
+{
+  "type": "noise",
+  "noise": "abovenbelow:island_noise",
+  "xz_scale": 0.04,
+  "y_scale": 0
+}

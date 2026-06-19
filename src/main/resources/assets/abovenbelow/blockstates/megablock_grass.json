@@ -1,0 +1,26 @@
+{
+
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "abovenbelow:block/megablock_grass"
+      },
+      {
+        "model": "abovenbelow:block/megablock_grass",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/megablock_grass",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/megablock_grass",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "abovenbelow:block/megablock_grass_snow"
+    }
+  }
+
+}

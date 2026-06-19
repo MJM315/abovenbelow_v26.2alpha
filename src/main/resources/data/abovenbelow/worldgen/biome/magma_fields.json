@@ -1,37 +1,39 @@
 {
-  "carvers": {
-    "air": "minecraft:nether_cave"
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:block.vault.ambient",
+        "tick_chance": 0.06
+      },
+      "loop": "minecraft:ambient.basalt_deltas.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2,
+        "sound": "minecraft:ambient.basalt_deltas.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.basalt_deltas"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:falling_lava"
+        },
+        "probability": 0.118093334
+      }
+    ],
+    "minecraft:visual/fog_color": "#ff7b00"
   },
+  "carvers": "minecraft:nether_cave",
   "downfall": 0,
   "effects": {
-    "additions_sound": {
-      "sound": "minecraft:block.vault.ambient",
-      "tick_chance": 0.1
-    },
-    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
-    "fog_color": 16711680,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.basalt_deltas.mood",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.nether.basalt_deltas"
-    },
-    "music_volume": 1,
-    "particle": {
-      "options": {
-        "type": "minecraft:falling_lava"
-      },
-      "probability": 0.118093334
-    },
-    "sky_color": 7254527,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -44,6 +46,7 @@
     [],
     [],
     [
+      "minecraft:basalt_blobs",
       "minecraft:blackstone_blobs",
       "minecraft:spring_delta",
       "minecraft:patch_fire",
@@ -59,7 +62,6 @@
       "minecraft:ore_ancient_debris_large",
       "minecraft:ore_debris_small",
       "abovenbelow:patch_glowing_cane_extra",
-      "minecraft:molten_pebbles_extra",
       "abovenbelow:molten_coral_patch",
       "abovenbelow:mega_molten_coral"
     ]
@@ -81,26 +83,20 @@
     "monster": [
       {
         "type": "minecraft:ghast",
-        "maxCount": 2,
+        "maxCount": 1,
         "minCount": 1,
-        "weight": 100
+        "weight": 40
       },
       {
         "type": "minecraft:magma_cube",
-        "maxCount": 8,
+        "maxCount": 5,
         "minCount": 2,
         "weight": 100
-      },
-      {
-        "type": "minecraft:blaze",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 60
       }
     ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 100
+  "temperature": 3
 }

@@ -1,7 +1,7 @@
 {   "parent": "block/block",
   "textures": {
-    "particle": "minecraft:block/sand",
-    "texture": "minecraft:block/sand"
+    "particle": "minecraft:block/clay",
+    "texture": "minecraft:block/clay"
   },
   "elements": [
     {   "from": [ 0, 0, 0 ],

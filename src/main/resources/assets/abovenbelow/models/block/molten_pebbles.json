@@ -1,0 +1,20 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "all": "block/magma",
+    "particle": "#all"
+  },
+  "elements": [
+    {   "from": [ 3, 0, 2 ],
+      "to": [ 7, 7, 6 ],
+      "faces": {
+        "down":  { "uv": [  0, 0,  4, 4 ], "texture": "#all", "cullface": "down" },
+        "up":    { "uv": [  0, 0,  4, 4 ], "texture": "#all" },
+        "north": { "uv": [ 1, 4, 5, 11 ], "texture": "#all" },
+        "south": { "uv": [ 1, 4, 5, 11 ], "texture": "#all" },
+        "west":  { "uv": [ 1, 4, 5, 11 ], "texture": "#all" },
+        "east":  { "uv": [ 1, 4, 5, 11 ], "texture": "#all" }
+      }
+    }
+  ]
+}

@@ -1,160 +1,18 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_1"
+  "model": {
+    "type": "minecraft:model",
+    "model": "abovenbelow:block/grassy_sand",
+    "tints": [
+      {
+        "type": "minecraft:grass",
+        "downfall": 1.0,
+        "temperature": 0.5
       },
-      "when": {
-        "facing": "north",
-        "flower_amount": "1|2|3|4"
+      {
+        "type": "minecraft:grass",
+        "downfall": 1.0,
+        "temperature": 0.5
       }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_1",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "flower_amount": "1|2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_1",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "flower_amount": "1|2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_1",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "flower_amount": "1|2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_2"
-      },
-      "when": {
-        "facing": "north",
-        "flower_amount": "2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_2",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "flower_amount": "2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_2",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "flower_amount": "2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_2",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "flower_amount": "2|3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_3"
-      },
-      "when": {
-        "facing": "north",
-        "flower_amount": "3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_3",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "flower_amount": "3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_3",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "flower_amount": "3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_3",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "flower_amount": "3|4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_4"
-      },
-      "when": {
-        "facing": "north",
-        "flower_amount": "4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_4",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "flower_amount": "4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_4",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "flower_amount": "4"
-      }
-    },
-    {
-      "apply": {
-        "model": "abovenbelow:block/weeds_4",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "flower_amount": "4"
-      }
-    }
-  ]
+    ]
+  }
 }

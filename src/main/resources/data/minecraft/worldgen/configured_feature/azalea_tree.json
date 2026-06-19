@@ -8,18 +8,18 @@
           "feature": {
             "type": "minecraft:tree",
             "config": {
+              "below_trunk_provider": {
+                "type": "minecraft:simple_state_provider",
+                "state": {
+                  "Name": "minecraft:rooted_dirt"
+                }
+              },
               "decorators": [
                 {
                   "type": "minecraft:leave_vine",
                   "probability": 0.4
                 }
               ],
-              "dirt_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:rooted_dirt"
-                }
-              },
               "foliage_placer": {
                 "type": "minecraft:cherry_foliage_placer",
                 "corner_hole_chance": 0.25,
@@ -57,7 +57,6 @@
                   }
                 ]
               },
-              "force_dirt": true,
               "ignore_vines": false,
               "minimum_size": {
                 "type": "minecraft:two_layers_feature_size",
@@ -66,7 +65,7 @@
                 "upper_size": 1
               },
               "trunk_placer": {
-                "type": "minecraft:mega_swamp_trunk_placer",
+                "type": "abovenbelow:mega_swamp_trunk_placer",
                 "base_height": 12,
                 "height_rand_a": 2,
                 "height_rand_b": 10
@@ -90,18 +89,18 @@
       "feature": {
         "type": "minecraft:tree",
         "config": {
+          "below_trunk_provider": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:rooted_dirt"
+            }
+          },
           "decorators": [
             {
               "type": "minecraft:leave_vine",
               "probability": 0.2
             }
           ],
-          "dirt_provider": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft:rooted_dirt"
-            }
-          },
           "foliage_placer": {
             "type": "minecraft:random_spread_foliage_placer",
             "foliage_height": 2,
@@ -136,7 +135,6 @@
               }
             ]
           },
-          "force_dirt": true,
           "ignore_vines": false,
           "minimum_size": {
             "type": "minecraft:two_layers_feature_size",

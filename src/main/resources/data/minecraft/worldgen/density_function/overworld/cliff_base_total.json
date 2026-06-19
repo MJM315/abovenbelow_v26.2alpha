@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "minecraft:overworld/cliff_base",
+  "min_inclusive": 0.00001,
+  "max_exclusive": 100000,
+  "when_in_range": "minecraft:overworld/cliff_base",
+  "when_out_of_range": 0
+}

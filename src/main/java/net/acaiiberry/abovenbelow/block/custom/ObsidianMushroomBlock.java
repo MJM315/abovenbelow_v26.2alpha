@@ -6,52 +6,134 @@
 package net.acaiiberry.abovenbelow.block.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.acaiiberry.abovenbelow.block.ModBlocks;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.sounds.AmbientDesertBlockSoundsPlayer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.HugeMushroomFeatureConfiguration;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class TallFrozenGrassBlock extends TallDryGrassBlock {
-    public static final MapCodec<TallDryGrassBlock> CODEC = simpleCodec(TallDryGrassBlock::new);
-    private static final VoxelShape SHAPE = Block.column((double)14.0F, (double)0.0F, (double)16.0F);
+public class ObsidianMushroomBlock extends VegetationBlock implements BonemealableBlock {
+    public static final MapCodec<ObsidianMushroomBlock> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(ResourceKey.codec(Registries.CONFIGURED_FEATURE).fieldOf("feature").forGetter((b) -> b.feature), propertiesCodec()).apply(i, ObsidianMushroomBlock::new));
+    private static final VoxelShape SHAPE = Block.column((double)6.0F, (double)0.0F, (double)6.0F);
+    private final ResourceKey<ConfiguredFeature<?, ?>> feature;
 
-    public MapCodec<TallDryGrassBlock> codec() {
+    public MapCodec<ObsidianMushroomBlock> codec() {
         return CODEC;
     }
 
-    public TallFrozenGrassBlock(final Properties properties) {
+    public ObsidianMushroomBlock(final ResourceKey<ConfiguredFeature<?, ?>> feature, final BlockBehaviour.Properties properties) {
         super(properties);
+        this.feature = feature;
     }
 
     protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
         return SHAPE;
     }
 
-    protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-        return state.is(BlockTags.SUPPORTS_DRY_VEGETATION)||state.is(BlockTags.ICE)||state.is(Blocks.SNOW_BLOCK);
+    protected void randomTick(final BlockState state, final ServerLevel level, BlockPos pos, final RandomSource random) {
+        if (random.nextInt(25) == 0) {
+            int max = 5;
+            int r = 4;
+
+            for(BlockPos blockPos : BlockPos.betweenClosed(pos.offset(-4, -1, -4), pos.offset(4, 1, 4))) {
+                if (level.getBlockState(blockPos).is(this)) {
+                    --max;
+                    if (max <= 0) {
+                        return;
+                    }
+                }
+            }
+
+            BlockPos offset = pos.offset(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
+
+            for(int i = 0; i < 4; ++i) {
+                if (level.isEmptyBlock(offset) && state.canSurvive(level, offset)) {
+                    pos = offset;
+                }
+
+                offset = pos.offset(random.nextInt(3) - 1, random.nextInt(2) - random.nextInt(2), random.nextInt(3) - 1);
+            }
+
+            if (level.isEmptyBlock(offset) && state.canSurvive(level, offset)) {
+                level.setBlock(offset, state, 2);
+            }
+        }
+
     }
 
-    public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
-        AmbientDesertBlockSoundsPlayer.playAmbientDeadBushSounds(level, pos, random);
+    protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
+        return state.isSolidRender();
     }
+
+    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+        BlockPos belowPos = pos.below();
+        BlockState below = level.getBlockState(belowPos);
+
+            return this.mayPlaceOn(below, level, belowPos);
+
+    }
+
+    public boolean growMushroom(final ServerLevel level, final BlockPos pos, final BlockState state, final RandomSource random) {
+        Optional<? extends Holder<ConfiguredFeature<?, ?>>> feature = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(this.feature);
+        if (feature.isEmpty()) {
+            return false;
+        } else {
+            level.removeBlock(pos, false);
+            if (((ConfiguredFeature)((Holder)feature.get()).value()).place(level, level.getChunkSource().getGenerator(), random, pos)) {
+                return true;
+            } else {
+                level.setBlock(pos, state, 3);
+                return false;
+            }
+        }
+    }
+
     public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
-        return BonemealableBlock.hasSpreadableNeighbourPos(level, pos, ModBlocks.SHORT_FROZEN_GRASS.defaultBlockState()) && level.getBlockState(pos.above()).isAir() && level.isInsideBuildHeight(pos.above());
+        if (level instanceof ServerLevel serverLevel) {
+            Optional<? extends Holder<ConfiguredFeature<?, ?>>> featureHolder = serverLevel.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(this.feature);
+            if (featureHolder.isPresent()) {
+                ConfiguredFeature<?, ?> configuredFeature = (ConfiguredFeature)((Holder)featureHolder.get()).value();
+                if (configuredFeature.feature() instanceof AbstractHugeMushroomFeature) {
+                    FeatureConfiguration var8 = configuredFeature.config();
+                    if (var8 instanceof HugeMushroomFeatureConfiguration) {
+                        HugeMushroomFeatureConfiguration config = (HugeMushroomFeatureConfiguration)var8;
+                        int minHeight = 4 + config.foliageRadius();
+                        return level.isInsideBuildHeight(pos.above(minHeight));
+                    }
+                }
+
+                return false;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
     }
 
     public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
-        return true;
+        return (double)random.nextFloat() < 0.4;
     }
 
     public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
-        BonemealableBlock.findSpreadableNeighbourPos(level, pos, ModBlocks.SHORT_FROZEN_GRASS.defaultBlockState()).ifPresent((blockPos) -> level.setBlockAndUpdate(blockPos, ModBlocks.SHORT_FROZEN_GRASS.defaultBlockState()));
+        this.growMushroom(level, pos, state, random);
     }
 }

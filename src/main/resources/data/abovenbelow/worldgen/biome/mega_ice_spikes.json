@@ -1,31 +1,32 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
-    ]
+  "attributes": {
+    "minecraft:visual/sky_color": "#ffffff",
+    "minecraft:visual/sky_fog_end_distance": 60,
+    "minecraft:visual/fog_end_distance": 60,
+    "minecraft:visual/cloud_fog_end_distance": 60,
+    "minecraft:visual/sky_light_color": 13107198,
+
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "abovenbelow:blizzard"
+        },
+        "probability": 0.01
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop"
+    }
   },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "creature_spawn_probability": 0.07,
   "downfall": 0.5,
   "effects": {
-    "fog_color": 14935011,
-    "ambient_sound": "minecraft:ambient.soul_sand_valley.additions",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 16579836,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "particle": {
-      "options": {
-        "type": "abovenbelow:blizzard"
-      },
-      "probability": 0.01
-    }
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -89,8 +90,9 @@
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_firefly_bush_near_water"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -190,5 +192,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -4
+  "temperature": -2
 }

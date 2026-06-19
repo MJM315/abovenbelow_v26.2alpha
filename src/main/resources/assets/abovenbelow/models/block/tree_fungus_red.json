@@ -2,11 +2,11 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "block/brown_mushroom_block",
+		"1": "abovenbelow:block/tree_fungus_red",
 		"2": "block/mushroom_stem",
 		"3": "block/mushroom_block_inside",
-		"particle": "block/brown_mushroom_block"
-	},
+		"particle": "abovenbelow:block/tree_fungus_red"
+    },
 	"elements": [
 		{
 			"from": [0, 3, 0],

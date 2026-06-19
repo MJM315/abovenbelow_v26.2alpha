@@ -1,11 +1,11 @@
 {
-  "fallback": "abovenbelow:hall_fallback",
+  "fallback": "abovenbelow:hall_fallback_deep",
   "elements": [
     {
       "weight": 60,
       "element": {
         "location": "abovenbelow:stronghold/hall1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -14,7 +14,7 @@
       "weight": 40,
       "element": {
         "location": "abovenbelow:stronghold/hall2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -23,7 +23,7 @@
       "weight": 40,
       "element": {
         "location": "abovenbelow:stronghold/hall3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -32,7 +32,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/hall_vault",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -41,7 +41,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/hall_trap",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -50,7 +50,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/hall_painting",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -59,7 +59,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/stair1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -68,7 +68,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/stair2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -77,7 +77,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/room1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -87,7 +87,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/crossroads1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -96,7 +96,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/crossroads2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -105,7 +105,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/crossroads3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -114,7 +114,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/mega_crossroads",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -123,7 +123,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/end1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -132,7 +132,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/medium_room1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -141,7 +141,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/medium_room2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -150,7 +150,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/medium_room3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -159,7 +159,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/medium_room4",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -168,7 +168,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/medium_room5",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -177,7 +177,7 @@
       "weight": 5,
       "element": {
         "location": "abovenbelow:stronghold/library_old",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -186,7 +186,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/small_room1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -195,7 +195,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/small_room2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -204,7 +204,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/small_room3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -213,7 +213,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/small_room4",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -222,7 +222,7 @@
       "weight": 15,
       "element": {
         "location": "abovenbelow:stronghold/brewery",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -231,7 +231,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/kitchen",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -240,7 +240,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/dungeon",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -249,7 +249,7 @@
       "weight": 20,
       "element": {
         "location": "abovenbelow:stronghold/library",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -258,7 +258,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/mega_library",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -267,7 +267,7 @@
       "weight": 10,
       "element": {
         "location": "abovenbelow:stronghold/boss",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }

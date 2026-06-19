@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "abovenbelow:item/stronghold_key"
+    "layer0": "abovenbelow:item/ominous_stronghold_key"
   }
 }

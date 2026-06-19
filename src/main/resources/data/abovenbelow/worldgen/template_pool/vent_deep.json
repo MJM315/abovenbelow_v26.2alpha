@@ -1,11 +1,11 @@
 {
-  "fallback": "abovenbelow:vent",
+  "fallback": "abovenbelow:vent_deep",
   "elements": [
     {
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/vent",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -14,7 +14,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/vent2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -23,7 +23,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/vent3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }

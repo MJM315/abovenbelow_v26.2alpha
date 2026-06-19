@@ -1,35 +1,39 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
+  "attributes": {
+    "minecraft:visual/sky_fog_end_distance": 80,
+    "minecraft:visual/fog_end_distance": 80,
+    "minecraft:visual/cloud_fog_end_distance": 80,
+    "minecraft:visual/fog_color": 7237230,
+
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.jagged_peaks"
+      }
+    },
+    "minecraft:gameplay/increased_fire_burnout": true,
+    "minecraft:visual/sky_color": "#5e5e5e",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "white_ash"
+        },
+        "probability": 0.02
+      }
     ]
   },
-  "downfall": 0.9,
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0,
   "effects": {
-    "fog_color": 4342338,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.jagged_peaks"
-    },
-    "sky_color": 5395026,
-    "water_color": 8750469,
-    "water_fog_color": 6381921,
-    "particle": {
-      "options": {
-        "type": "minecraft:white_ash"
-      },
-      "probability": 0.1
-    }
+    "water_color": "#8c93a1",
+    "grass_color": 9211020,
+    "foliage_color": 6184542,
+    "dry_foliage_color": 2961197
   },
   "features": [
     [],
@@ -82,17 +86,19 @@
       "minecraft:ore_infested"
     ],
     [
+      "minecraft:spring_water",
       "minecraft:spring_lava",
       "minecraft:spring_lava_frozen"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "abovenbelow:lake_lava_extra"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [

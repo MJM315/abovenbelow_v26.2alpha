@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/sundahlia_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/sundahlia_top"
+    }
+  }
+}

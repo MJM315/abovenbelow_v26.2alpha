@@ -1,40 +1,38 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
-    ]
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.desert"
+      }
+    },
+    "minecraft:gameplay/snow_golem_melts": true,
+    "minecraft:visual/sky_color": "#6f703e",
+    "minecraft:visual/sky_fog_end_distance": 42,
+    "minecraft:visual/fog_end_distance": 42,
+    "minecraft:visual/cloud_fog_end_distance": 42,
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "abovenbelow:sandstorm"
+        },
+        "probability": 0.01
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.soul_sand_valley.loop"
+    },
+    "minecraft:visual/fog_color": 6906656
   },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "downfall": 0,
   "effects": {
-    "fog_color": 6182710,
-    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "additions_sound": {
-      "sound": "minecraft:ambient.soul_sand_valley.additions",
-      "tick_chance": 0.005
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.desert"
-    },
-    "sky_color": 2436129,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
-    "particle": {
-      "options": {
-        "type": "abovenbelow:sandstorm"
-      },
-      "probability": 0.01
-    }
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -89,16 +87,20 @@
     [],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava",
-      "abovenbelow:bones"
+      "minecraft:spring_lava"
     ],
     [
       "minecraft:glow_lichen",
       "minecraft:flower_default",
       "minecraft:patch_grass_badlands",
+      "minecraft:patch_dry_grass_desert",
       "minecraft:patch_dead_bush_2",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "minecraft:patch_sugar_cane_desert",
+      "minecraft:patch_pumpkin",
+      "minecraft:patch_cactus_desert",
+      "abovenbelow:bones"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -112,11 +114,24 @@
         "type": "minecraft:bat",
         "maxCount": 8,
         "minCount": 8,
-        "weight": 20
+        "weight": 10
       }
     ],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "minecraft:rabbit",
+        "maxCount": 3,
+        "minCount": 2,
+        "weight": 12
+      },
+      {
+        "type": "minecraft:camel",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -139,9 +154,9 @@
       },
       {
         "type": "minecraft:skeleton",
-        "maxCount": 8,
+        "maxCount": 4,
         "minCount": 4,
-        "weight": 200
+        "weight": 50
       },
       {
         "type": "minecraft:creeper",
@@ -172,6 +187,12 @@
         "maxCount": 4,
         "minCount": 4,
         "weight": 80
+      },
+      {
+        "type": "minecraft:parched",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 50
       }
     ],
     "underground_water_creature": [
@@ -185,5 +206,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 3
+  "temperature": 2
 }

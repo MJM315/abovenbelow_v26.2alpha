@@ -1,0 +1,22 @@
+{
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "abovenbelow:megablock_dandelion"
+                },
+                "weight": 4
+              },
+              {
+                "data": {
+                  "Name": "abovenbelow:megablock_rose"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      }

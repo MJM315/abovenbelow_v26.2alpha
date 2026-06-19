@@ -1,49 +1,47 @@
+//
+// Source code recreated from a .class file by IntelliJ IDEA
+// (powered by FernFlower decompiler)
+//
+
 package net.minecraft.block;
 
 import com.mojang.serialization.MapCodec;
-import net.acaiiberry.anb.block.ModBlocks;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
+import net.acaiiberry.abovenbelow.block.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class SkyPlantBlock extends PlantBlockSkygrass implements Fertilizable {
-	public static final MapCodec<SkyPlantBlock> CODEC = createCodec(SkyPlantBlock::new);
-	protected static final float field_31261 = 6.0F;
-	protected static final VoxelShape SHAPE = Block.createCuboidShape(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
+public class SkyPlantBlock extends PlantBlockSkygrass implements BonemealableBlock {
+    private static final VoxelShape SHAPE = Block.column((double)12.0F, (double)0.0F, (double)10.0F);
 
-	@Override
-	public MapCodec<SkyPlantBlock> getCodec() {
-		return CODEC;
-	}
 
-	public SkyPlantBlock(Settings settings) {
-		super(settings);
-	}
+    public SkyPlantBlock(final BlockBehaviour.Properties properties) {
+        super(properties);
+    }
 
-	@Override
-	protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-		return SHAPE;
-	}
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return SHAPE;
+    }
 
-	@Override
-	public boolean isFertilizable(WorldView world, BlockPos pos, BlockState state) {
-		return true;
-	}
 
-	@Override
-	public boolean canGrow(World world, Random random, BlockPos pos, BlockState state) {
-		return true;
-	}
 
-	@Override
-	public void grow(ServerWorld world, Random random, BlockPos pos, BlockState state) {
-		TallSkyPlantBlock tallPlantBlock = (TallSkyPlantBlock)(state.isOf(Blocks.FERN) ? Blocks.LARGE_FERN : ModBlocks.SKY_GRASS_TALL);
-		if (tallPlantBlock.getDefaultState().canPlaceAt(world, pos) && world.isAir(pos.up())) {
-			TallSkyPlantBlock.placeAt(world, tallPlantBlock.getDefaultState(), pos, 2);
-		}
-	}
+    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+        return level.getBlockState(pos.above()).isAir() && level.isInsideBuildHeight(pos.above());
+    }
+
+    public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+        return true;
+    }
+
+    public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
+        level.setBlockAndUpdate(pos, ModBlocks.SKY_GRASS_TALL.defaultBlockState());
+    }
 }

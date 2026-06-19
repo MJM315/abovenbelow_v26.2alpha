@@ -1,0 +1,71 @@
+{
+
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "abovenbelow:block/red_grassy_sand"
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand"
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand"
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand_flower"
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand_flower",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand_flower",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/red_grassy_sand_flower",
+        "y": 270
+      }
+    ],
+    "snowy=true": {
+      "model": "abovenbelow:block/red_grassy_sand_snow"
+    }
+  }
+
+}

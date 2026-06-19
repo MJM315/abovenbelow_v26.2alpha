@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
     "bottom": "minecraft:block/end_stone",
-    "side": "abovenbelow:block/crystal_moss_side",
-    "top": "abovenbelow:block/crystal_moss_top"
+    "side": "abovenbelow:block/red_algal_end_stone_side",
+    "top": "abovenbelow:block/red_algal_end_stone_top"
   }
 }

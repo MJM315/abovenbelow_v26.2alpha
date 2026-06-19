@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "abovenbelow:block/aquamarine_sandstone_bottom",
+    "side": "abovenbelow:block/aquamarine_sandstone_side",
+    "top": "abovenbelow:block/aquamarine_sandstone_top"
+  }
+}

@@ -1,9 +1,9 @@
 {
   "ambientocclusion": true,
   "textures": {
-    "particle": "minecraft:block/dandelion",
-    "texture": "minecraft:block/dandelion",
-    "texture2": "abovenbelow:block/dandelion_leaves"
+    "particle": "minecraft:block/golden_dandelion",
+    "texture": "minecraft:block/golden_dandelion",
+    "texture2": "abovenbelow:block/golden_dandelion_leaves"
   },
   "elements": [
     {   "from": [ 0.8, 0, 8 ],

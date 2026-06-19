@@ -1,28 +1,30 @@
 {
   "type": "minecraft:tree",
   "config": {
-    "decorators": [
-      {
-        "type": "minecraft:alter_ground",
-        "provider": {
-          "type": "minecraft:simple_state_provider",
-          "state": {
-            "Name": "minecraft:podzol",
-            "Properties": {
-              "snowy": "false"
+    "below_trunk_provider": {
+      "type": "minecraft:rule_based_state_provider",
+      "rules": [
+        {
+          "if_true": {
+            "type": "minecraft:not",
+            "predicate": {
+              "type": "minecraft:matching_block_tag",
+              "tag": "minecraft:cannot_replace_below_tree_trunk"
+            }
+          },
+          "then": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dirt"
             }
           }
         }
-      }
-    ],
-    "dirt_provider": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "minecraft:dirt"
-      }
+      ]
     },
+    "decorators": [
+    ],
     "foliage_placer": {
-      "type": "minecraft:fancy_spruce_foliage",
+      "type": "abovenbelow:huge_spruce_foliage_placer",
       "height": 4,
       "offset": 0,
       "radius": 3,
@@ -42,7 +44,6 @@
         }
       }
     },
-    "force_dirt": false,
     "ignore_vines": false,
     "minimum_size": {
       "type": "minecraft:two_layers_feature_size",
@@ -51,7 +52,7 @@
       "upper_size": 2
     },
     "trunk_placer": {
-      "type": "minecraft:giant_fancy_pine_trunk_placer",
+      "type": "abovenbelow:giant_fancy_pine_trunk_placer",
       "base_height": 15,
       "height_rand_a": 0,
       "height_rand_b": 12

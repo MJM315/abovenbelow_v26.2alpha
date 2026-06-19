@@ -1,50 +1,57 @@
 package net.minecraft.block;
 
 import com.mojang.serialization.MapCodec;
-import net.acaiiberry.anb.block.ModBlocks;
-import net.minecraft.entity.ai.pathing.NavigationType;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldView;
+import net.acaiiberry.abovenbelow.block.ModBlocks;
+import net.acaiiberry.abovenbelow.block.custom.ShadowPlantBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
-public abstract class PlantBlockSkygrass extends Block {
-    protected PlantBlockSkygrass(AbstractBlock.Settings settings) {
-        super(settings);
+public class PlantBlockSkygrass extends VegetationBlock implements BonemealableBlock {
+    public static final MapCodec<PlantBlockSkygrass> CODEC = simpleCodec(PlantBlockSkygrass::new);
+    protected static final float field_31261 = 6.0F;
+
+    public MapCodec<PlantBlockSkygrass> codec() {
+        return CODEC;
     }
 
-    @Override
-    protected abstract MapCodec<? extends PlantBlockSkygrass> getCodec();
+    public PlantBlockSkygrass(final BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+    public boolean isValidBonemealTarget(final LevelReader level, final BlockPos pos, final BlockState state) {
+        return level.getBlockState(pos.above()).isAir() && level.isInsideBuildHeight(pos.above());
+    }
+    protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
 
-    protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
-        return floor.isOf(ModBlocks.SKY_GRASS_BLOCK) || floor.isOf(ModBlocks.SKY_SOIL) || floor.isOf(ModBlocks.SKY_MYCELIUM);
-
+        return (state.is(ModBlocks.SKY_GRASS_BLOCK)||state.is(ModBlocks.SKY_SOIL)||state.is(ModBlocks.SKY_MYCELIUM));
     }
 
-    @Override
-    protected BlockState getStateForNeighborUpdate(
-            BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos
-    ) {
-        return !state.canPlaceAt(world, pos)
-                ? Blocks.AIR.getDefaultState()
-                : super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+    public boolean isBonemealSuccess(final Level level, final RandomSource random, final BlockPos pos, final BlockState state) {
+        return false;
     }
 
-    @Override
-    protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        BlockPos blockPos = pos.down();
-        return this.canPlantOnTop(world.getBlockState(blockPos), world, blockPos);
+    public void performBonemeal(final ServerLevel level, final RandomSource random, final BlockPos pos, final BlockState state) {
     }
 
-    @Override
-    protected boolean isTransparent(BlockState state, BlockView world, BlockPos pos) {
-        return state.getFluidState().isEmpty();
-    }
 
-    @Override
-    protected boolean canPathfindThrough(BlockState state, NavigationType type) {
-        return type == NavigationType.AIR && !this.collidable ? true : super.canPathfindThrough(state, type);
-    }
 }

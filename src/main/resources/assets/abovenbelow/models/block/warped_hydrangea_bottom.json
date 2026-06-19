@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/tinted_cross",
+  "textures": {
+    "cross": "abovenbelow:block/warped_hydrangea_bottom"
+  }
+}

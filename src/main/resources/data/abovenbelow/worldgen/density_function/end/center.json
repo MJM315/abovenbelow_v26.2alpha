@@ -1,0 +1,48 @@
+{
+  "type": "spline",
+  "spline": {
+    "coordinate": {
+      "type": "minecraft:end_islands"
+    },
+    "points": [
+      {
+        "derivative": 0,
+        "location": -0.1,
+        "value": {
+          "coordinate": "abovenbelow:end/find_center",
+          "points": [
+            {
+              "derivative": 0,
+              "location": 0.3,
+              "value": 0.3
+            },
+            {
+              "derivative": 0,
+              "location": 2,
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "derivative": 0,
+        "location": 0.5,
+        "value": {
+          "coordinate": "abovenbelow:end/find_center",
+          "points": [
+            {
+              "derivative": 0,
+              "location": 0,
+              "value": 0
+            },
+            {
+              "derivative": 0,
+              "location": 2,
+              "value": 3
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "abovenbelow:end/rarity",
+      "points": [
+        {
+          "location": 0,
+          "derivative": 0,
+          "value": 0
+        },
+        {
+          "location": 0,
+          "derivative": 0,
+          "value": 0
+        },
+        {
+          "location": 0.3,
+          "derivative": 0,
+          "value": 1
+        }
+      ]
+    }
+
+
+
+  },
+  "argument2": {
+    "type": "minecraft:cache_once",
+    "argument": {
+      "type": "minecraft:add",
+      "argument1": 0,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_value": 0,
+          "from_y": 0,
+          "to_value": 1,
+          "to_y": 30
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 0,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 0,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:y_clamped_gradient",
+                  "from_y": 250,
+                  "to_y": 290,
+                  "from_value": 1,
+                  "to_value": 0.9
+                },
+                "argument2": {
+                  "type": "minecraft:y_clamped_gradient",
+                  "from_y": 300,
+                  "to_y": 310,
+                  "from_value": 1,
+                  "to_value": 0
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:add",
+                  "argument1": 0,
+                  "argument2": {
+                    "type": "minecraft:spline",
+                    "spline": {
+                      "coordinate": "abovenbelow:end/jaggedness",
+                      "points": [
+                        {
+                          "location": 0.6,
+                          "derivative": 0,
+                          "value": 0
+                        },
+                        {
+                          "location": 1,
+                          "derivative": 0,
+                          "value": 1
+                        }
+                      ]
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:add",
+                  "argument1": -0.3,
+                  "argument2":"abovenbelow:end/shatter_noise"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

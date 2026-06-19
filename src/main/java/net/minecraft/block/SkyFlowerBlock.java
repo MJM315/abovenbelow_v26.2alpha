@@ -1,52 +1,68 @@
+//
+// Source code recreated from a .class file by IntelliJ IDEA
+// (powered by FernFlower decompiler)
+//
+
 package net.minecraft.block;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
-import net.minecraft.component.type.SuspiciousStewEffectsComponent;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
 
-public class SkyFlowerBlock extends PlantBlockSkygrass implements SuspiciousStewIngredient {
-    protected static final MapCodec<SuspiciousStewEffectsComponent> STEW_EFFECT_CODEC = SuspiciousStewEffectsComponent.CODEC.fieldOf("suspicious_stew_effects");
-    public static final MapCodec<SkyFlowerBlock> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(STEW_EFFECT_CODEC.forGetter(SkyFlowerBlock::getStewEffects), createSettingsCodec()).apply(instance, SkyFlowerBlock::new)
-    );
-    protected static final float field_31094 = 3.0F;
-    protected static final VoxelShape SHAPE = Block.createCuboidShape(5.0, 0.0, 5.0, 11.0, 10.0, 11.0);
-    private final SuspiciousStewEffectsComponent stewEffects;
+import net.acaiiberry.abovenbelow.block.custom.TallSlimePlantBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.component.SuspiciousStewEffects;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.SuspiciousEffectHolder;
+import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
-    @Override
-    public MapCodec<? extends SkyFlowerBlock> getCodec() {
-        return CODEC;
+public class SkyFlowerBlock extends PlantBlockSkygrass implements SuspiciousEffectHolder {
+    protected static final MapCodec<SuspiciousStewEffects> EFFECTS_FIELD;
+    public static final MapCodec<SkyFlowerBlock> CODEC;
+    private static final VoxelShape SHAPE;
+    private final SuspiciousStewEffects suspiciousStewEffects;
+
+
+
+    public SkyFlowerBlock(final Holder<MobEffect> suspiciousStewEffect, final float effectSeconds, final BlockBehaviour.Properties properties) {
+        this(makeEffectList(suspiciousStewEffect, effectSeconds), properties);
     }
 
-    public SkyFlowerBlock(RegistryEntry<StatusEffect> stewEffect, float effectLengthInSeconds, AbstractBlock.Settings settings) {
-        this(createStewEffectList(stewEffect, effectLengthInSeconds), settings);
+    public SkyFlowerBlock(final SuspiciousStewEffects suspiciousStewEffects, final BlockBehaviour.Properties properties) {
+        super(properties);
+        this.suspiciousStewEffects = suspiciousStewEffects;
     }
 
-    public SkyFlowerBlock(SuspiciousStewEffectsComponent stewEffects, AbstractBlock.Settings settings) {
-        super(settings);
-        this.stewEffects = stewEffects;
+    protected static SuspiciousStewEffects makeEffectList(final Holder<MobEffect> suspiciousStewEffect, final float effectSeconds) {
+        return new SuspiciousStewEffects(List.of(new SuspiciousStewEffects.Entry(suspiciousStewEffect, Mth.floor(effectSeconds * 20.0F))));
     }
 
-    protected static SuspiciousStewEffectsComponent createStewEffectList(RegistryEntry<StatusEffect> effect, float effectLengthInSeconds) {
-        return new SuspiciousStewEffectsComponent(List.of(new SuspiciousStewEffectsComponent.StewEffect(effect, MathHelper.floor(effectLengthInSeconds * 20.0F))));
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return SHAPE.move(state.getOffset(pos));
     }
 
-    @Override
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        Vec3d vec3d = state.getModelOffset(world, pos);
-        return SHAPE.offset(vec3d.x, vec3d.y, vec3d.z);
+    public SuspiciousStewEffects getSuspiciousEffects() {
+        return this.suspiciousStewEffects;
     }
 
-    @Override
-    public SuspiciousStewEffectsComponent getStewEffects() {
-        return this.stewEffects;
+    public @Nullable MobEffectInstance getBeeInteractionEffect() {
+        return null;
+    }
+
+    static {
+        EFFECTS_FIELD = SuspiciousStewEffects.CODEC.fieldOf("suspicious_stew_effects");
+        CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(EFFECTS_FIELD.forGetter(SkyFlowerBlock::getSuspiciousEffects), propertiesCodec()).apply(i, SkyFlowerBlock::new));
+        SHAPE = Block.column((double)6.0F, (double)0.0F, (double)10.0F);
     }
 }

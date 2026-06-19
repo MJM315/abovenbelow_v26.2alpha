@@ -1,16 +1,24 @@
 {
-  "feature": "abovenbelow:silver_maple_leaf_litter",
+  "feature": "abovenbelow:garden_amethyst",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 3
+      "count": 40
     },
     {
       "type": "minecraft:in_square"
     },
     {
-      "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE_WG"
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 512
+        },
+        "min_inclusive": {
+          "above_bottom": 120
+        }
+      }
     },
     {
       "type": "minecraft:biome"
@@ -44,13 +52,13 @@
             "tag": "minecraft:air"
           },
           {
-            "type": "minecraft:matching_blocks",
-            "blocks": "minecraft:grass_block",
+            "type": "minecraft:matching_block_tag",
             "offset": [
               0,
               -1,
               0
-            ]
+            ],
+            "tag": "minecraft:overworld_carver_replaceables"
           }
         ]
       }

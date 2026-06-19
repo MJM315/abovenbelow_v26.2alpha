@@ -1,5 +1,5 @@
 {
-  "fallback": "abovenbelow:centerpiece",
+  "fallback": "abovenbelow:centerpiece_deep",
   "elements": [
     {
       "weight": 3,
@@ -11,7 +11,7 @@
       "weight": 9,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -20,7 +20,7 @@
       "weight": 9,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -29,7 +29,7 @@
       "weight": 9,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -38,7 +38,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece_small1",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -47,7 +47,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece_small2",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -56,7 +56,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece_small3",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -65,7 +65,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece_small4",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
@@ -74,7 +74,7 @@
       "weight": 3,
       "element": {
         "location": "abovenbelow:stronghold/centerpiece_small5",
-        "processors": "abovenbelow:stronghold_decay",
+        "processors": "abovenbelow:deep_stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }

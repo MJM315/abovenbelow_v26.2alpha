@@ -6,9 +6,15 @@
             "entries": [
               {
                 "data": {
-                  "Name": "abovenbelow:toxic_bubbles"
+                  "Name": "abovenbelow:crystal_grass"
                 },
-                "weight": 2
+                "weight": 5
+              },
+              {
+                "data": {
+                  "Name": "abovenbelow:crystal_fern"
+                },
+                "weight": 1
               }
             ]
           }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "abovenbelow:item/slime_mold"
+    "model": "abovenbelow:item/hanging_slime_mold"
   }
 }

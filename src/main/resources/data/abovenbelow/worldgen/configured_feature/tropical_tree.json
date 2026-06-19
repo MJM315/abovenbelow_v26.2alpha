@@ -8,26 +8,6 @@
       },
       {
         "type": "minecraft:trunk_vine"
-      },
-      {
-        "type": "minecraft:alter_ground",
-        "provider": {
-          "type": "minecraft:weighted_state_provider",
-          "entries": [
-            {
-              "weight": 1,
-              "data": {
-                "Name": "moss_block"
-              }
-            },
-            {
-              "weight": 4,
-              "data": {
-                "Name": "minecraft:grass_block"
-              }
-            }
-          ]
-        }
       }
     ],
     "dirt_provider": {

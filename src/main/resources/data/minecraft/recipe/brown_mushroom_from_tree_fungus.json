@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "#": "abovenbelow:tree_fungus_red"
+    "#": "abovenbelow:tree_fungus_brown"
   },
   "pattern": [
     "#"
   ],
   "result": {
-    "id": "minecraft:red_mushroom",
+    "id": "minecraft:brown_mushroom",
     "count": 4
   }
 }

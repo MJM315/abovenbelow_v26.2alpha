@@ -4,7 +4,7 @@
     {
       "weight": 3,
       "element": {
-        "location": "abovenbelow:stronghold/hall1",
+        "location": "abovenbelow:stronghold/base1",
         "processors": "abovenbelow:stronghold_decay",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

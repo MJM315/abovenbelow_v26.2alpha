@@ -1,26 +1,17 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
-    ]
+  "attributes": {
+    "minecraft:visual/sky_color": "#ccdaff",
+    "minecraft:visual/sky_light_color": 13107198
   },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
   "creature_spawn_probability": 0.07,
   "downfall": 0.5,
   "effects": {
-    "fog_color": 12638463,
-    "ambient_sound": "minecraft:ambient.soul_sand_valley.additions",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "sky_color": 10911999,
-    "water_color": 4159204,
-    "water_fog_color": 329011
-
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -77,14 +68,16 @@
     ],
     [
       "minecraft:glow_lichen",
-      "abovenbelow:popsicle_trees",
-      "abovenbelow:small_popsicles",
+      "minecraft:trees_snowy",
       "minecraft:flower_default",
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_firefly_bush_near_water",
+      "abovenbelow:popsicle_trees",
+      "abovenbelow:small_popsicles"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -184,5 +177,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -2
+  "temperature": 0
 }

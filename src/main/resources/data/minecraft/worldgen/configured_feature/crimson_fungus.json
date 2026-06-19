@@ -3,7 +3,7 @@
   "config": {
     "features": [
       {
-        "chance": 0.25,
+        "chance": 0.05,
         "feature": {
           "feature": {
             "config": {
@@ -28,7 +28,7 @@
                     "then": {
                       "type": "minecraft:simple_state_provider",
                       "state": {
-                        "Name": "minecraft:dirt"
+                        "Name": "minecraft:netherrack"
                       }
                     }
                   }
@@ -37,167 +37,49 @@
               "trunk_provider": {
                 "type": "minecraft:simple_state_provider",
                 "state": {
-                  "Name": "minecraft:mushroom_stem",
-                  "Properties": {
-                    "down": "true",
-                    "east": "true",
-                    "north": "true",
-                    "south": "true",
-                    "up": "true",
-                    "west": "true"
-                  }
+                  "Name": "minecraft:crimson_stem"
                 }
               },
               "foliage_provider": {
                 "type": "minecraft:simple_state_provider",
                 "state": {
-                  "Name": "minecraft:red_mushroom_block",
-                  "Properties": {
-                    "down": "false",
-                    "east": "true",
-                    "north": "true",
-                    "south": "true",
-                    "up": "true",
-                    "west": "true"
-                  }
+                  "Name": "minecraft:nether_wart_block"
                 }
               },
               "trunk_placer": {
-                "type": "minecraft:cherry_trunk_placer",
-                "base_height": 2,
-                "branch_count": {
-                  "type": "minecraft:weighted_list",
-                  "distribution": [
-                    {
-                      "data": 1,
-                      "weight": 1
-                    },
-                    {
-                      "data": 2,
-                      "weight": 1
-                    },
-                    {
-                      "data": 3,
-                      "weight": 1
-                    }
-                  ]
-                },
-                "branch_end_offset_from_top": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 0,
-                  "min_inclusive": -1
-                },
-                "branch_horizontal_length": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 2,
-                  "min_inclusive": 2
-                },
-                "branch_start_offset_from_top": {
-                  "max_inclusive": -3,
-                  "min_inclusive": -4
-                },
-                "height_rand_a": 1,
-                "height_rand_b": 20
-              },
-              "foliage_placer": {
-                "type": "minecraft:blob_foliage_placer",
-                "radius": 3,
-                "offset": 1,
-                "height": 2
-              },
-              "decorators": []
-            },
-            "type": "minecraft:tree"
-          },
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "chance": 0.25,
-        "feature": {
-          "feature": {
-            "config": {
-              "ignore_vines": true,
-              "minimum_size": {
-                "type": "minecraft:two_layers_feature_size",
-                "limit": 1,
-                "lower_size": 1,
-                "upper_size": 2
-              },
-              "below_trunk_provider": {
-                "type": "minecraft:rule_based_state_provider",
-                "rules": [
-                  {
-                    "if_true": {
-                      "type": "minecraft:not",
-                      "predicate": {
-                        "type": "minecraft:matching_block_tag",
-                        "tag": "minecraft:cannot_replace_below_tree_trunk"
-                      }
-                    },
-                    "then": {
-                      "type": "minecraft:simple_state_provider",
-                      "state": {
-                        "Name": "minecraft:dirt"
-                      }
-                    }
-                  }
-                ]
-              },
-              "trunk_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:mushroom_stem",
-                  "Properties": {
-                    "down": "true",
-                    "east": "true",
-                    "north": "true",
-                    "south": "true",
-                    "up": "true",
-                    "west": "true"
-                  }
-                }
-              },
-              "foliage_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:red_mushroom_block",
-                  "Properties": {
-                    "down": "false",
-                    "east": "true",
-                    "north": "true",
-                    "south": "true",
-                    "up": "true",
-                    "west": "true"
-                  }
-                }
-              },
-              "trunk_placer": {
-                "type": "abovenbelow:silver_maple_trunk_placer",
+                "type": "abovenbelow:wisteria_trunk_placer",
                 "base_height": 20,
-                "height_rand_a": 2,
-                "height_rand_b": 8
+                "height_rand_a": 4,
+                "height_rand_b": 12
               },
               "foliage_placer": {
-                "type": "minecraft:blob_foliage_placer",
-                "radius": 3,
-                "offset": 2,
-                "height": 2
+                "type": "minecraft:cherry_foliage_placer",
+                "corner_hole_chance": 0.25,
+                "hanging_leaves_chance": 0.16666667,
+                "hanging_leaves_extension_chance": 0.33333334,
+                "height": 5,
+                "offset": 0,
+                "radius": 4,
+                "wide_bottom_layer_hole_chance": 0.25
               },
-              "decorators": []
+              "decorators": [
+                {
+                  "type": "minecraft:attached_to_leaves",
+                  "probability": 0.1,
+                  "exclusion_radius_xz": 1,
+                  "exclusion_radius_y": 1,
+                  "required_empty_blocks": 1,
+                  "block_provider": {
+                    "type": "minecraft:simple_state_provider",
+                    "state": {
+                      "Name": "minecraft:shroomlight"
+                    }
+                  },
+                  "directions": [
+                    "down"
+                  ]
+                }
+              ]
             },
             "type": "minecraft:tree"
           },
@@ -207,7 +89,7 @@
               "predicate": {
                 "type": "minecraft:would_survive",
                 "state": {
-                  "Name": "minecraft:oak_sapling",
+                  "Name": "minecraft:crimson_fungus",
                   "Properties": {
                     "stage": "0"
                   }
@@ -220,40 +102,86 @@
     ],
     "default": {
       "feature": {
-        "type": "minecraft:huge_red_mushroom",
+        "type": "minecraft:huge_fungus",
         "config": {
-          "cap_provider": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft:red_mushroom_block",
-              "Properties": {
-                "down": "false",
-                "east": "true",
-                "north": "true",
-                "south": "true",
-                "up": "true",
-                "west": "true"
-              }
+          "decor_state": {
+            "Name": "minecraft:shroomlight"
+          },
+          "hat_state": {
+            "Name": "minecraft:nether_wart_block"
+          },
+          "replaceable_blocks": {
+            "type": "minecraft:matching_blocks",
+            "blocks": [
+              "minecraft:oak_sapling",
+              "minecraft:spruce_sapling",
+              "minecraft:birch_sapling",
+              "minecraft:jungle_sapling",
+              "minecraft:acacia_sapling",
+              "minecraft:cherry_sapling",
+              "minecraft:dark_oak_sapling",
+              "minecraft:pale_oak_sapling",
+              "minecraft:mangrove_propagule",
+              "minecraft:dandelion",
+              "minecraft:torchflower",
+              "minecraft:poppy",
+              "minecraft:blue_orchid",
+              "minecraft:allium",
+              "minecraft:azure_bluet",
+              "minecraft:red_tulip",
+              "minecraft:orange_tulip",
+              "minecraft:white_tulip",
+              "minecraft:pink_tulip",
+              "minecraft:oxeye_daisy",
+              "minecraft:cornflower",
+              "minecraft:wither_rose",
+              "minecraft:lily_of_the_valley",
+              "minecraft:brown_mushroom",
+              "minecraft:red_mushroom",
+              "minecraft:wheat",
+              "minecraft:sugar_cane",
+              "minecraft:attached_pumpkin_stem",
+              "minecraft:attached_melon_stem",
+              "minecraft:pumpkin_stem",
+              "minecraft:melon_stem",
+              "minecraft:lily_pad",
+              "minecraft:nether_wart",
+              "minecraft:cocoa",
+              "minecraft:carrots",
+              "minecraft:potatoes",
+              "minecraft:chorus_plant",
+              "minecraft:chorus_flower",
+              "minecraft:torchflower_crop",
+              "minecraft:pitcher_crop",
+              "minecraft:beetroots",
+              "minecraft:sweet_berry_bush",
+              "minecraft:warped_fungus",
+              "minecraft:crimson_fungus",
+              "minecraft:weeping_vines",
+              "minecraft:weeping_vines_plant",
+              "minecraft:twisting_vines",
+              "minecraft:twisting_vines_plant",
+              "minecraft:cave_vines",
+              "minecraft:cave_vines_plant",
+              "minecraft:spore_blossom",
+              "minecraft:azalea",
+              "minecraft:flowering_azalea",
+              "minecraft:moss_carpet",
+              "minecraft:pink_petals",
+              "minecraft:wildflowers",
+              "minecraft:big_dripleaf",
+              "minecraft:big_dripleaf_stem",
+              "minecraft:small_dripleaf"
+            ]
+          },
+          "stem_state": {
+            "Name": "minecraft:crimson_stem",
+            "Properties": {
+              "axis": "y"
             }
           },
-          "foliage_radius": 3,
-          "stem_provider": {
-            "type": "minecraft:simple_state_provider",
-            "state": {
-              "Name": "minecraft:mushroom_stem",
-              "Properties": {
-                "down": "false",
-                "east": "true",
-                "north": "true",
-                "south": "true",
-                "up": "false",
-                "west": "true"
-              }
-            }
-          },
-          "can_place_on": {
-            "type": "minecraft:matching_block_tag",
-            "tag": "minecraft:huge_red_mushroom_can_place_on"
+          "valid_base_block": {
+            "Name": "minecraft:crimson_nylium"
           }
         }
       },

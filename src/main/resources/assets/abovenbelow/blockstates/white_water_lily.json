@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "abovenbelow:block/white_water_lily"
+      },
+      {
+        "model": "abovenbelow:block/white_water_lily",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/white_water_lily",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/white_water_lily",
+        "y": 270
+      }
+    ]
+  }
+}

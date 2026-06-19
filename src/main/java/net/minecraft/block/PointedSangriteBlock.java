@@ -7,305 +7,261 @@ package net.minecraft.block;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.mojang.serialization.MapCodec;
-import net.acaiiberry.anb.block.ModBlocks;
-import net.minecraft.block.enums.Thickness;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.FallingBlockEntity;
-import net.minecraft.entity.ai.pathing.NavigationType;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.projectile.ProjectileEntity;
-import net.minecraft.entity.projectile.TridentEntity;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.particle.ParticleEffect;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.registry.tag.FluidTags;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.*;
-import net.minecraft.util.function.BooleanBiFunction;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Direction.Axis;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.event.GameEvent;
-import net.minecraft.world.event.GameEvent.Emitter;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
-public class PointedSangriteBlock extends Block implements LandingBlock, Waterloggable {
-    public static final MapCodec<PointedSangriteBlock> CODEC = createCodec(PointedSangriteBlock::new);
-    public static final DirectionProperty VERTICAL_DIRECTION;
-    public static final EnumProperty<Thickness> THICKNESS;
-    public static final BooleanProperty WATERLOGGED;
-    private static final int field_31205 = 11;
-    private static final int field_31207 = 2;
-    private static final float field_31208 = 0.02F;
-    private static final float field_31209 = 0.12F;
-    private static final int field_31210 = 11;
-    private static final float WATER_DRIP_CHANCE = 0.17578125F;
-    private static final float LAVA_DRIP_CHANCE = 0.05859375F;
-    private static final double field_31213 = 0.6;
-    private static final float field_31214 = 1.0F;
-    private static final int field_31215 = 40;
-    private static final int field_31200 = 6;
-    private static final float field_31201 = 2.0F;
-    private static final int field_31202 = 2;
-    private static final float field_33566 = 5.0F;
-    private static final float field_33567 = 0.011377778F;
-    private static final int MAX_STALACTITE_GROWTH = 7;
-    private static final int STALACTITE_FLOOR_SEARCH_RANGE = 10;
-    private static final float field_31203 = 0.6875F;
-    private static final VoxelShape TIP_MERGE_SHAPE;
-    private static final VoxelShape UP_TIP_SHAPE;
-    private static final VoxelShape DOWN_TIP_SHAPE;
-    private static final VoxelShape BASE_SHAPE;
-    private static final VoxelShape FRUSTUM_SHAPE;
-    private static final VoxelShape MIDDLE_SHAPE;
-    private static final float field_31204 = 0.125F;
-    private static final VoxelShape DRIP_COLLISION_SHAPE;
+import net.acaiiberry.abovenbelow.block.ModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.gameevent.GameEvent.Context;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
-    public MapCodec<PointedSangriteBlock> getCodec() {
+public class PointedSangriteBlock extends PointedDripstoneBlock implements SimpleWaterloggedBlock, Fallable {
+    public static final MapCodec<PointedDripstoneBlock> CODEC = simpleCodec(PointedDripstoneBlock::new);
+    public static final EnumProperty<Direction> TIP_DIRECTION;
+    public static final EnumProperty<DripstoneThickness> THICKNESS;
+    public static final BooleanProperty WATERLOGGED;
+    private static final int MAX_SEARCH_LENGTH_WHEN_CHECKING_DRIP_TYPE = 11;
+    private static final int DELAY_BEFORE_FALLING = 2;
+    private static final float DRIP_PROBABILITY_PER_ANIMATE_TICK = 0.02F;
+    private static final float DRIP_PROBABILITY_PER_ANIMATE_TICK_IF_UNDER_LIQUID_SOURCE = 0.12F;
+    private static final int MAX_SEARCH_LENGTH_BETWEEN_STALACTITE_TIP_AND_CAULDRON = 11;
+    private static final float WATER_TRANSFER_PROBABILITY_PER_RANDOM_TICK = 0.17578125F;
+    private static final float LAVA_TRANSFER_PROBABILITY_PER_RANDOM_TICK = 0.05859375F;
+    private static final double MIN_TRIDENT_VELOCITY_TO_BREAK_DRIPSTONE = 0.6;
+    private static final float STALACTITE_DAMAGE_PER_FALL_DISTANCE_AND_SIZE = 1.0F;
+    private static final int STALACTITE_MAX_DAMAGE = 40;
+    private static final int MAX_STALACTITE_HEIGHT_FOR_DAMAGE_CALCULATION = 6;
+    private static final float STALAGMITE_FALL_DISTANCE_OFFSET = 2.5F;
+    private static final int STALAGMITE_FALL_DAMAGE_MODIFIER = 2;
+    private static final float AVERAGE_DAYS_PER_GROWTH = 5.0F;
+    private static final float GROWTH_PROBABILITY_PER_RANDOM_TICK = 0.011377778F;
+    private static final int MAX_GROWTH_LENGTH = 7;
+    private static final int MAX_STALAGMITE_SEARCH_RANGE_WHEN_GROWING = 10;
+    private static final VoxelShape SHAPE_TIP_MERGE;
+    private static final VoxelShape SHAPE_TIP_UP;
+    private static final VoxelShape SHAPE_TIP_DOWN;
+    private static final VoxelShape SHAPE_FRUSTUM;
+    private static final VoxelShape SHAPE_MIDDLE;
+    private static final VoxelShape SHAPE_BASE;
+    private static final double STALACTITE_DRIP_START_PIXEL;
+    private static final float MAX_HORIZONTAL_OFFSET;
+    private static final VoxelShape REQUIRED_SPACE_TO_DRIP_THROUGH_NON_SOLID_BLOCK;
+
+    public MapCodec<PointedDripstoneBlock> codec() {
         return CODEC;
     }
 
-    public PointedSangriteBlock(Settings settings) {
-        super(settings);
-        this.setDefaultState((BlockState)((BlockState)((BlockState)((BlockState)this.stateManager.getDefaultState()).with(VERTICAL_DIRECTION, Direction.UP)).with(THICKNESS, Thickness.TIP)).with(WATERLOGGED, false));
+    public PointedSangriteBlock(final BlockBehaviour.Properties properties) {
+        super(properties);
+        this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(TIP_DIRECTION, Direction.UP)).setValue(THICKNESS, DripstoneThickness.TIP)).setValue(WATERLOGGED, false));
     }
 
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(new Property[]{VERTICAL_DIRECTION, THICKNESS, WATERLOGGED});
+    protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(new Property[]{TIP_DIRECTION, THICKNESS, WATERLOGGED});
     }
 
-    protected boolean canPlaceAt(BlockState state, WorldView world, BlockPos pos) {
-        return canPlaceAtWithDirection(world, pos, (Direction)state.get(VERTICAL_DIRECTION));
+    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+        return isValidPointedDripstonePlacement(level, pos, (Direction)state.getValue(TIP_DIRECTION));
     }
 
-    protected BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        if ((Boolean)state.get(WATERLOGGED)) {
-            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+    protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos, final Direction directionToNeighbour, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random) {
+        if ((Boolean)state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        if (direction != Direction.UP && direction != Direction.DOWN) {
+        if (directionToNeighbour != Direction.UP && directionToNeighbour != Direction.DOWN) {
             return state;
         } else {
-            Direction direction2 = (Direction)state.get(VERTICAL_DIRECTION);
-            if (direction2 == Direction.DOWN && world.getBlockTickScheduler().isQueued(pos, this)) {
+            Direction tipDirection = (Direction)state.getValue(TIP_DIRECTION);
+            if (tipDirection == Direction.DOWN && ticks.getBlockTicks().hasScheduledTick(pos, this)) {
                 return state;
-            } else if (direction == direction2.getOpposite() && !this.canPlaceAt(state, world, pos)) {
-                if (direction2 == Direction.DOWN) {
-                    world.scheduleBlockTick(pos, this, 2);
+            } else if (directionToNeighbour == tipDirection.getOpposite() && !this.canSurvive(state, level, pos)) {
+                if (tipDirection == Direction.DOWN) {
+                    ticks.scheduleTick(pos, this, 2);
                 } else {
-                    world.scheduleBlockTick(pos, this, 1);
+                    ticks.scheduleTick(pos, this, 1);
                 }
 
                 return state;
             } else {
-                boolean bl = state.get(THICKNESS) == Thickness.TIP_MERGE;
-                Thickness thickness = getThickness(world, pos, direction2, bl);
-                return (BlockState)state.with(THICKNESS, thickness);
+                boolean mergeOpposingTips = state.getValue(THICKNESS) == DripstoneThickness.TIP_MERGE;
+                DripstoneThickness newThickness = calculateDripstoneThickness(level, pos, tipDirection, mergeOpposingTips);
+                return (BlockState)state.setValue(THICKNESS, newThickness);
             }
         }
     }
 
-    protected void onProjectileHit(World world, BlockState state, BlockHitResult hit, ProjectileEntity projectile) {
-        if (!world.isClient) {
-            BlockPos blockPos = hit.getBlockPos();
-            if (projectile.canModifyAt(world, blockPos) && projectile.canBreakBlocks(world) && projectile instanceof TridentEntity && projectile.getVelocity().length() > 0.6) {
-                world.breakBlock(blockPos, true);
-            }
-
-        }
-    }
-
-    public void onLandedUpon(World world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (state.get(VERTICAL_DIRECTION) == Direction.UP && state.get(THICKNESS) == Thickness.TIP) {
-            entity.handleFallDamage(fallDistance + 2.0F, 2.0F, world.getDamageSources().stalagmite());
-        } else {
-            super.onLandedUpon(world, state, pos, entity, fallDistance);
-        }
-
-    }
-
-    public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
-        if (canDrip(state)) {
-            float f = random.nextFloat();
-            if (!(f > 0.12F)) {
-                getFluid(world, pos, state).filter((fluid) -> f < 0.02F || isFluidLiquid(fluid.fluid)).ifPresent((fluid) -> createParticle(world, pos, state, fluid.fluid));
-            }
-        }
-    }
-
-    protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (isPointingUp(state) && !this.canPlaceAt(state, world, pos)) {
-            world.breakBlock(pos, true);
-        } else {
-            spawnFallingBlock(state, world, pos);
-        }
-
-    }
-
-    protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        dripTick(state, world, pos, random.nextFloat());
-        if (random.nextFloat() < 0.011377778F && isHeldByPointedDripstone(state, world, pos)) {
-            tryGrow(state, world, pos, random);
-        }
-
-    }
-
-    @VisibleForTesting
-    public static void dripTick(BlockState state, ServerWorld world, BlockPos pos, float dripChance) {
-        if (!(dripChance > 0.17578125F) || !(dripChance > 0.05859375F)) {
-            if (isHeldByPointedDripstone(state, world, pos)) {
-                Optional<DrippingFluid> optional = getFluid(world, pos, state);
-                if (!optional.isEmpty()) {
-                    Fluid fluid = ((DrippingFluid)optional.get()).fluid;
-                    float f;
-                    if (fluid == Fluids.WATER) {
-                        f = 0.17578125F;
-                    } else {
-                        if (fluid != Fluids.LAVA) {
-                            return;
-                        }
-
-                        f = 0.05859375F;
-                    }
-
-                    if (!(dripChance >= f)) {
-                        BlockPos blockPos = getTipPos(state, world, pos, 11, false);
-                        if (blockPos != null) {
-                            if (((DrippingFluid)optional.get()).sourceState.isOf(Blocks.MUD) && fluid == Fluids.WATER) {
-                                BlockState blockState = Blocks.CLAY.getDefaultState();
-                                world.setBlockState(((DrippingFluid)optional.get()).pos, blockState);
-                                Block.pushEntitiesUpBeforeBlockChange(((DrippingFluid)optional.get()).sourceState, blockState, world, ((DrippingFluid)optional.get()).pos);
-                                world.emitGameEvent(GameEvent.BLOCK_CHANGE, ((DrippingFluid)optional.get()).pos, Emitter.of(blockState));
-                                world.syncWorldEvent(1504, blockPos, 0);
-                            } else {
-                                BlockPos blockPos2 = getCauldronPos(world, blockPos, fluid);
-                                if (blockPos2 != null) {
-                                    world.syncWorldEvent(1504, blockPos, 0);
-                                    int i = blockPos.getY() - blockPos2.getY();
-                                    int j = 50 + i;
-                                    BlockState blockState2 = world.getBlockState(blockPos2);
-                                    world.scheduleBlockTick(blockPos2, blockState2.getBlock(), j);
-                                }
-                            }
-                        }
-                    }
+    protected void onProjectileHit(final Level level, final BlockState state, final BlockHitResult blockHit, final Projectile projectile) {
+        if (!level.isClientSide()) {
+            BlockPos blockPos = blockHit.getBlockPos();
+            if (level instanceof ServerLevel) {
+                ServerLevel serverLevel = (ServerLevel)level;
+                if (projectile.mayInteract(serverLevel, blockPos) && projectile.mayBreak(serverLevel) && projectile instanceof ThrownTrident && projectile.getDeltaMovement().length() > 0.6) {
+                    level.destroyBlock(blockPos, true);
                 }
             }
+
         }
     }
 
-    @Nullable
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        WorldAccess worldAccess = ctx.getWorld();
-        BlockPos blockPos = ctx.getBlockPos();
-        Direction direction = ctx.getVerticalPlayerLookDirection().getOpposite();
-        Direction direction2 = getDirectionToPlaceAt(worldAccess, blockPos, direction);
-        if (direction2 == null) {
+    public void fallOn(final Level level, final BlockState state, final BlockPos pos, final Entity entity, final double fallDistance) {
+        if (state.getValue(TIP_DIRECTION) == Direction.UP && state.getValue(THICKNESS) == DripstoneThickness.TIP) {
+            entity.causeFallDamage(fallDistance + (double)2.5F, 2.0F, level.damageSources().stalagmite());
+        } else {
+            super.fallOn(level, state, pos, entity, fallDistance);
+        }
+
+    }
+
+    public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
+        if (canDrip(state)) {
+            float randomValue = random.nextFloat();
+            if (!(randomValue > 0.12F)) {
+                getFluidAboveStalactite(level, pos, state).filter((fluidAbove) -> randomValue < 0.02F || canFillCauldron(fluidAbove.fluid)).ifPresent((fluidAbove) -> spawnDripParticle(level, pos, state, fluidAbove.fluid, fluidAbove.pos));
+            }
+        }
+    }
+
+    protected void tick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+        if (isStalagmite(state) && !this.canSurvive(state, level, pos)) {
+            level.destroyBlock(pos, true);
+        } else {
+            spawnFallingStalactite(state, level, pos);
+        }
+
+    }
+
+    protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
+        maybeTransferFluid(state, level, pos, random.nextFloat());
+        if (random.nextFloat() < 0.011377778F && isStalactiteStartPos(state, level, pos)) {
+            growStalactiteOrStalagmiteIfPossible(state, level, pos, random);
+        }
+
+    }
+    
+
+    public @Nullable BlockState getStateForPlacement(final BlockPlaceContext context) {
+        LevelAccessor level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction defaultTipDirection = context.getNearestLookingVerticalDirection().getOpposite();
+        Direction tipDirection = calculateTipDirection(level, pos, defaultTipDirection);
+        if (tipDirection == null) {
             return null;
         } else {
-            boolean bl = !ctx.shouldCancelInteraction();
-            Thickness thickness = getThickness(worldAccess, blockPos, direction2, bl);
-            return thickness == null ? null : (BlockState)((BlockState)((BlockState)this.getDefaultState().with(VERTICAL_DIRECTION, direction2)).with(THICKNESS, thickness)).with(WATERLOGGED, worldAccess.getFluidState(blockPos).getFluid() == Fluids.WATER);
+            boolean mergeOpposingTips = !context.isSecondaryUseActive();
+            DripstoneThickness thickness = calculateDripstoneThickness(level, pos, tipDirection, mergeOpposingTips);
+            return (BlockState)((BlockState)((BlockState)this.defaultBlockState().setValue(TIP_DIRECTION, tipDirection)).setValue(THICKNESS, thickness)).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
         }
     }
 
-    protected FluidState getFluidState(BlockState state) {
-        return (Boolean)state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+    protected FluidState getFluidState(final BlockState state) {
+        return (Boolean)state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
-    protected VoxelShape getCullingShape(BlockState state, BlockView world, BlockPos pos) {
-        return VoxelShapes.empty();
-    }
-
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        Thickness thickness = (Thickness)state.get(THICKNESS);
-        VoxelShape voxelShape;
-        if (thickness == Thickness.TIP_MERGE) {
-            voxelShape = TIP_MERGE_SHAPE;
-        } else if (thickness == Thickness.TIP) {
-            if (state.get(VERTICAL_DIRECTION) == Direction.DOWN) {
-                voxelShape = DOWN_TIP_SHAPE;
-            } else {
-                voxelShape = UP_TIP_SHAPE;
-            }
-        } else if (thickness == Thickness.FRUSTUM) {
-            voxelShape = BASE_SHAPE;
-        } else if (thickness == Thickness.MIDDLE) {
-            voxelShape = FRUSTUM_SHAPE;
-        } else {
-            voxelShape = MIDDLE_SHAPE;
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        VoxelShape var10000;
+        switch ((DripstoneThickness)state.getValue(THICKNESS)) {
+            case TIP_MERGE -> var10000 = SHAPE_TIP_MERGE;
+            case TIP -> var10000 = state.getValue(TIP_DIRECTION) == Direction.DOWN ? SHAPE_TIP_DOWN : SHAPE_TIP_UP;
+            case FRUSTUM -> var10000 = SHAPE_FRUSTUM;
+            case MIDDLE -> var10000 = SHAPE_MIDDLE;
+            case BASE -> var10000 = SHAPE_BASE;
+            default -> throw new MatchException((String)null, (Throwable)null);
         }
 
-        Vec3d vec3d = state.getModelOffset(world, pos);
-        return voxelShape.offset(vec3d.x, (double)0.0F, vec3d.z);
+        VoxelShape shape = var10000;
+        return shape.move(state.getOffset(pos));
     }
 
-    protected boolean isShapeFullCube(BlockState state, BlockView world, BlockPos pos) {
+    protected boolean isCollisionShapeFullBlock(final BlockState state, final BlockGetter level, final BlockPos pos) {
         return false;
     }
 
-    protected float getMaxHorizontalModelOffset() {
-        return 0.125F;
+    protected float getMaxHorizontalOffset() {
+        return MAX_HORIZONTAL_OFFSET;
     }
 
-    public void onDestroyedOnLanding(World world, BlockPos pos, FallingBlockEntity fallingBlockEntity) {
-        if (!fallingBlockEntity.isSilent()) {
-            world.syncWorldEvent(1045, pos, 0);
+    public void onBrokenAfterFall(final Level level, final BlockPos pos, final FallingBlockEntity entity) {
+        if (!entity.isSilent()) {
+            level.levelEvent(1045, pos, 0);
         }
 
     }
 
-    public DamageSource getDamageSource(Entity attacker) {
-        return attacker.getDamageSources().fallingStalactite(attacker);
+    public DamageSource getFallDamageSource(final Entity entity) {
+        return entity.damageSources().fallingStalactite(entity);
     }
 
-    private static void spawnFallingBlock(BlockState state, ServerWorld world, BlockPos pos) {
-        BlockPos.Mutable mutable = pos.mutableCopy();
+    private static void spawnFallingStalactite(final BlockState state, final ServerLevel level, final BlockPos pos) {
+        BlockPos.MutableBlockPos fallPos = pos.mutable();
 
-        for(BlockState blockState = state; isPointingDown(blockState); blockState = world.getBlockState(mutable)) {
-            FallingBlockEntity fallingBlockEntity = FallingBlockEntity.spawnFromBlock(world, mutable, blockState);
-            if (isTip(blockState, true)) {
-                int i = Math.max(1 + pos.getY() - mutable.getY(), 6);
-                float f = 1.0F * (float)i;
-                fallingBlockEntity.setHurtEntities(f, 40);
+        for(BlockState fallState = state; isStalactite(fallState); fallState = level.getBlockState(fallPos)) {
+            FallingBlockEntity entity = FallingBlockEntity.fall(level, fallPos, fallState);
+            if (isTip(fallState, true)) {
+                int size = Math.max(1 + pos.getY() - fallPos.getY(), 6);
+                float damagePerFallDistance = 1.0F * (float)size;
+                entity.setHurtsEntities(damagePerFallDistance, 40);
                 break;
             }
 
-            mutable.move(Direction.DOWN);
+            fallPos.move(Direction.DOWN);
         }
 
     }
 
     @VisibleForTesting
-    public static void tryGrow(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        BlockState blockState = world.getBlockState(pos.up(1));
-        BlockState blockState2 = world.getBlockState(pos.up(2));
-        if (canGrow(blockState, blockState2)) {
-            BlockPos blockPos = getTipPos(state, world, pos, 7, false);
-            if (blockPos != null) {
-                BlockState blockState3 = world.getBlockState(blockPos);
-                if (canDrip(blockState3) && canGrow(blockState3, world, blockPos)) {
+    public static void growStalactiteOrStalagmiteIfPossible(final BlockState stalactiteStartState, final ServerLevel level, final BlockPos stalactiteStartPos, final RandomSource random) {
+        BlockState rootState = level.getBlockState(stalactiteStartPos.above(1));
+        BlockState stateAbove = level.getBlockState(stalactiteStartPos.above(2));
+        if (canGrow(rootState, stateAbove)) {
+            BlockPos stalactiteTipPos = findTip(stalactiteStartState, level, stalactiteStartPos, 7, false);
+            if (stalactiteTipPos != null) {
+                BlockState stalactiteTipState = level.getBlockState(stalactiteTipPos);
+                if (canDrip(stalactiteTipState) && canTipGrow(stalactiteTipState, level, stalactiteTipPos)) {
                     if (random.nextBoolean()) {
-                        tryGrow(world, blockPos, Direction.DOWN);
+                        grow(level, stalactiteTipPos, Direction.DOWN);
                     } else {
-                        tryGrowStalagmite(world, blockPos);
+                        growStalagmiteBelow(level, stalactiteTipPos);
                     }
 
                 }
@@ -313,244 +269,227 @@ public class PointedSangriteBlock extends Block implements LandingBlock, Waterlo
         }
     }
 
-    private static void tryGrowStalagmite(ServerWorld world, BlockPos pos) {
-        BlockPos.Mutable mutable = pos.mutableCopy();
+    private static void growStalagmiteBelow(final ServerLevel level, final BlockPos posAboveStalagmite) {
+        BlockPos.MutableBlockPos pos = posAboveStalagmite.mutable();
 
         for(int i = 0; i < 10; ++i) {
-            mutable.move(Direction.DOWN);
-            BlockState blockState = world.getBlockState(mutable);
-            if (!blockState.getFluidState().isEmpty()) {
+            pos.move(Direction.DOWN);
+            BlockState state = level.getBlockState(pos);
+            if (!state.getFluidState().isEmpty()) {
                 return;
             }
 
-            if (isTip(blockState, Direction.UP) && canGrow(blockState, world, mutable)) {
-                tryGrow(world, mutable, Direction.UP);
+            if (isUnmergedTipWithDirection(state, Direction.UP) && canTipGrow(state, level, pos)) {
+                grow(level, pos, Direction.UP);
                 return;
             }
 
-            if (canPlaceAtWithDirection(world, mutable, Direction.UP) && !world.isWater(mutable.down())) {
-                tryGrow(world, mutable.down(), Direction.UP);
+            if (isValidPointedDripstonePlacement(level, pos, Direction.UP) && !level.isWaterAt(pos.below())) {
+                grow(level, pos.below(), Direction.UP);
                 return;
             }
 
-            if (!canDripThrough(world, mutable, blockState)) {
+            if (!canDripThrough(level, pos, state)) {
                 return;
             }
         }
 
     }
 
-    private static void tryGrow(ServerWorld world, BlockPos pos, Direction direction) {
-        BlockPos blockPos = pos.offset(direction);
-        BlockState blockState = world.getBlockState(blockPos);
-        if (isTip(blockState, direction.getOpposite())) {
-            growMerged(blockState, world, blockPos);
-        } else if (blockState.isAir() || blockState.isOf(Blocks.WATER)) {
-            place(world, blockPos, direction, Thickness.TIP);
+    private static void grow(final ServerLevel level, final BlockPos growFromPos, final Direction growToDirection) {
+        BlockPos targetPos = growFromPos.relative(growToDirection);
+        BlockState existingStateAtTargetPos = level.getBlockState(targetPos);
+        if (isUnmergedTipWithDirection(existingStateAtTargetPos, growToDirection.getOpposite())) {
+            createMergedTips(existingStateAtTargetPos, level, targetPos);
+        } else if (existingStateAtTargetPos.isAir() || existingStateAtTargetPos.is(Blocks.WATER)) {
+            createDripstone(level, targetPos, growToDirection, DripstoneThickness.TIP);
         }
 
     }
 
-    private static void place(WorldAccess world, BlockPos pos, Direction direction, Thickness thickness) {
-        BlockState blockState = (BlockState)((BlockState)((BlockState) ModBlocks.POINTED_SANGRITE.getDefaultState().with(VERTICAL_DIRECTION, direction)).with(THICKNESS, thickness)).with(WATERLOGGED, world.getFluidState(pos).getFluid() == Fluids.WATER);
-        world.setBlockState(pos, blockState, 3);
+    private static void createDripstone(final LevelAccessor level, final BlockPos pos, final Direction direction, final DripstoneThickness thickness) {
+        BlockState state = (BlockState)((BlockState)((BlockState)ModBlocks.POINTED_SANGRITE.defaultBlockState().setValue(TIP_DIRECTION, direction)).setValue(THICKNESS, thickness)).setValue(WATERLOGGED, level.getFluidState(pos).is(Fluids.WATER));
+        level.setBlock(pos, state, 3);
     }
 
-    private static void growMerged(BlockState state, WorldAccess world, BlockPos pos) {
-        BlockPos blockPos2;
-        BlockPos blockPos;
-        if (state.get(VERTICAL_DIRECTION) == Direction.UP) {
-            blockPos = pos;
-            blockPos2 = pos.up();
+    private static void createMergedTips(final BlockState tipState, final LevelAccessor level, final BlockPos tipPos) {
+        BlockPos stalactitePos;
+        BlockPos stalagmitePos;
+        if (tipState.getValue(TIP_DIRECTION) == Direction.UP) {
+            stalagmitePos = tipPos;
+            stalactitePos = tipPos.above();
         } else {
-            blockPos2 = pos;
-            blockPos = pos.down();
+            stalactitePos = tipPos;
+            stalagmitePos = tipPos.below();
         }
 
-        place(world, blockPos2, Direction.DOWN, Thickness.TIP_MERGE);
-        place(world, blockPos, Direction.UP, Thickness.TIP_MERGE);
+        createDripstone(level, stalactitePos, Direction.DOWN, DripstoneThickness.TIP_MERGE);
+        createDripstone(level, stalagmitePos, Direction.UP, DripstoneThickness.TIP_MERGE);
     }
 
-    public static void createParticle(World world, BlockPos pos, BlockState state) {
-        getFluid(world, pos, state).ifPresent((fluid) -> createParticle(world, pos, state, fluid.fluid));
+    public static void spawnDripParticle(final Level level, final BlockPos stalactiteTipPos, final BlockState stalactiteTipState) {
+        getFluidAboveStalactite(level, stalactiteTipPos, stalactiteTipState).ifPresent((fluidAbove) -> spawnDripParticle(level, stalactiteTipPos, stalactiteTipState, fluidAbove.fluid, fluidAbove.pos));
     }
 
-    private static void createParticle(World world, BlockPos pos, BlockState state, Fluid fluid) {
-        Vec3d vec3d = state.getModelOffset(world, pos);
-        double d = (double)0.0625F;
-        double e = (double)pos.getX() + (double)0.5F + vec3d.x;
-        double f = (double)((float)(pos.getY() + 1) - 0.6875F) - (double)0.0625F;
-        double g = (double)pos.getZ() + (double)0.5F + vec3d.z;
-        Fluid fluid2 = getDripFluid(world, fluid);
-        ParticleEffect particleEffect = fluid2.isIn(FluidTags.LAVA) ? ParticleTypes.DRIPPING_DRIPSTONE_LAVA : ParticleTypes.DRIPPING_DRIPSTONE_WATER;
-        world.addParticle(particleEffect, e, f, g, (double)0.0F, (double)0.0F, (double)0.0F);
+    private static void spawnDripParticle(final Level level, final BlockPos stalactiteTipPos, final BlockState stalactiteTipState, final Fluid fluidAbove, final BlockPos posAbove) {
+        Vec3 offset = stalactiteTipState.getOffset(stalactiteTipPos);
+        double PIXEL_SIZE = (double)0.0625F;
+        double x = (double)stalactiteTipPos.getX() + (double)0.5F + offset.x;
+        double y = (double)stalactiteTipPos.getY() + STALACTITE_DRIP_START_PIXEL - (double)0.0625F;
+        double z = (double)stalactiteTipPos.getZ() + (double)0.5F + offset.z;
+        ParticleOptions dripParticle = getDripParticle(level, fluidAbove, posAbove);
+        level.addParticle(dripParticle, x, y, z, (double)0.0F, (double)0.0F, (double)0.0F);
     }
 
-    @Nullable
-    private static BlockPos getTipPos(BlockState state, WorldAccess world, BlockPos pos, int range, boolean allowMerged) {
-        if (isTip(state, allowMerged)) {
-            return pos;
+    private static @Nullable BlockPos findTip(final BlockState dripstoneState, final LevelAccessor level, final BlockPos dripstonePos, final int maxSearchLength, final boolean includeMergedTip) {
+        if (isTip(dripstoneState, includeMergedTip)) {
+            return dripstonePos;
         } else {
-            Direction direction = (Direction)state.get(VERTICAL_DIRECTION);
-            BiPredicate<BlockPos, BlockState> biPredicate = (posx, statex) -> statex.isOf(Blocks.POINTED_DRIPSTONE) && statex.get(VERTICAL_DIRECTION) == direction;
-            return (BlockPos)searchInDirection(world, pos, direction.getDirection(), biPredicate, (statex) -> isTip(statex, allowMerged), range).orElse((BlockPos) null);
+            Direction searchDirection = (Direction)dripstoneState.getValue(TIP_DIRECTION);
+            BiPredicate<BlockPos, BlockState> pathPredicate = (pos, state) -> state.is(ModBlocks.POINTED_SANGRITE) && state.getValue(TIP_DIRECTION) == searchDirection;
+            return (BlockPos)findBlockVertical(level, dripstonePos, searchDirection.getAxisDirection(), pathPredicate, (dripstone) -> isTip(dripstone, includeMergedTip), maxSearchLength).orElse((BlockPos) null);
         }
     }
 
-    @Nullable
-    private static Direction getDirectionToPlaceAt(WorldView world, BlockPos pos, Direction direction) {
-        Direction direction2;
-        if (canPlaceAtWithDirection(world, pos, direction)) {
-            direction2 = direction;
+    private static @Nullable Direction calculateTipDirection(final LevelReader level, final BlockPos pos, final Direction defaultTipDirection) {
+        Direction tipDirection;
+        if (isValidPointedDripstonePlacement(level, pos, defaultTipDirection)) {
+            tipDirection = defaultTipDirection;
         } else {
-            if (!canPlaceAtWithDirection(world, pos, direction.getOpposite())) {
+            if (!isValidPointedDripstonePlacement(level, pos, defaultTipDirection.getOpposite())) {
                 return null;
             }
 
-            direction2 = direction.getOpposite();
+            tipDirection = defaultTipDirection.getOpposite();
         }
 
-        return direction2;
+        return tipDirection;
     }
 
-    private static Thickness getThickness(WorldView world, BlockPos pos, Direction direction, boolean tryMerge) {
-        Direction direction2 = direction.getOpposite();
-        BlockState blockState = world.getBlockState(pos.offset(direction));
-        if (isPointedDripstoneFacingDirection(blockState, direction2)) {
-            return !tryMerge && blockState.get(THICKNESS) != Thickness.TIP_MERGE ? Thickness.TIP : Thickness.TIP_MERGE;
-        } else if (!isPointedDripstoneFacingDirection(blockState, direction)) {
-            return Thickness.TIP;
+    private static DripstoneThickness calculateDripstoneThickness(final LevelReader level, final BlockPos pos, final Direction tipDirection, final boolean mergeOpposingTips) {
+        Direction baseDirection = tipDirection.getOpposite();
+        BlockState inFrontState = level.getBlockState(pos.relative(tipDirection));
+        if (isPointedDripstoneWithDirection(inFrontState, baseDirection)) {
+            return !mergeOpposingTips && inFrontState.getValue(THICKNESS) != DripstoneThickness.TIP_MERGE ? DripstoneThickness.TIP : DripstoneThickness.TIP_MERGE;
+        } else if (!isPointedDripstoneWithDirection(inFrontState, tipDirection)) {
+            return DripstoneThickness.TIP;
         } else {
-            Thickness thickness = (Thickness)blockState.get(THICKNESS);
-            if (thickness != Thickness.TIP && thickness != Thickness.TIP_MERGE) {
-                BlockState blockState2 = world.getBlockState(pos.offset(direction2));
-                return !isPointedDripstoneFacingDirection(blockState2, direction) ? Thickness.BASE : Thickness.MIDDLE;
+            DripstoneThickness inFrontThickness = (DripstoneThickness)inFrontState.getValue(THICKNESS);
+            if (inFrontThickness != DripstoneThickness.TIP && inFrontThickness != DripstoneThickness.TIP_MERGE) {
+                BlockState behindState = level.getBlockState(pos.relative(baseDirection));
+                return !isPointedDripstoneWithDirection(behindState, tipDirection) ? DripstoneThickness.BASE : DripstoneThickness.MIDDLE;
             } else {
-                return Thickness.FRUSTUM;
+                return DripstoneThickness.FRUSTUM;
             }
         }
     }
 
-    public static boolean canDrip(BlockState state) {
-        return isPointingDown(state) && state.get(THICKNESS) == Thickness.TIP && !(Boolean)state.get(WATERLOGGED);
+    public static boolean canDrip(final BlockState state) {
+        return isStalactite(state) && state.getValue(THICKNESS) == DripstoneThickness.TIP && !(Boolean)state.getValue(WATERLOGGED);
     }
 
-    private static boolean canGrow(BlockState state, ServerWorld world, BlockPos pos) {
-        Direction direction = (Direction)state.get(VERTICAL_DIRECTION);
-        BlockPos blockPos = pos.offset(direction);
-        BlockState blockState = world.getBlockState(blockPos);
-        if (!blockState.getFluidState().isEmpty()) {
+    private static boolean canTipGrow(final BlockState tipState, final ServerLevel level, final BlockPos tipPos) {
+        Direction growDirection = (Direction)tipState.getValue(TIP_DIRECTION);
+        BlockPos growPos = tipPos.relative(growDirection);
+        BlockState stateAtGrowPos = level.getBlockState(growPos);
+        if (!stateAtGrowPos.getFluidState().isEmpty()) {
             return false;
         } else {
-            return blockState.isAir() ? true : isTip(blockState, direction.getOpposite());
+            return stateAtGrowPos.isAir() ? true : isUnmergedTipWithDirection(stateAtGrowPos, growDirection.getOpposite());
         }
     }
 
-    private static Optional<BlockPos> getSupportingPos(World world, BlockPos pos, BlockState state, int range) {
-        Direction direction = (Direction)state.get(VERTICAL_DIRECTION);
-        BiPredicate<BlockPos, BlockState> biPredicate = (posx, statex) -> statex.isOf(ModBlocks.ICE_SPIKE) && statex.get(VERTICAL_DIRECTION) == direction;
-        return searchInDirection(world, pos, direction.getOpposite().getDirection(), biPredicate, (statex) -> !statex.isOf(ModBlocks.ICE_SPIKE), range);
+    private static Optional<BlockPos> findRootBlock(final Level level, final BlockPos pos, final BlockState dripStoneState, final int maxSearchLength) {
+        Direction tipDirection = (Direction)dripStoneState.getValue(TIP_DIRECTION);
+        BiPredicate<BlockPos, BlockState> pathPredicate = (pathPos, state) -> state.is(ModBlocks.POINTED_SANGRITE) && state.getValue(TIP_DIRECTION) == tipDirection;
+        return findBlockVertical(level, pos, tipDirection.getOpposite().getAxisDirection(), pathPredicate, (state) -> !state.is(ModBlocks.POINTED_SANGRITE), maxSearchLength);
     }
 
-    private static boolean canPlaceAtWithDirection(WorldView world, BlockPos pos, Direction direction) {
-        BlockPos blockPos = pos.offset(direction.getOpposite());
-        BlockState blockState = world.getBlockState(blockPos);
-        return blockState.isSideSolidFullSquare(world, blockPos, direction) || isPointedDripstoneFacingDirection(blockState, direction);
+    private static boolean isValidPointedDripstonePlacement(final LevelReader level, final BlockPos pos, final Direction tipDirection) {
+        BlockPos behindPos = pos.relative(tipDirection.getOpposite());
+        BlockState behindState = level.getBlockState(behindPos);
+        return behindState.isFaceSturdy(level, behindPos, tipDirection) || isPointedDripstoneWithDirection(behindState, tipDirection);
     }
 
-    private static boolean isTip(BlockState state, boolean allowMerged) {
-        if (!state.isOf(ModBlocks.ICE_SPIKE)) {
+    private static boolean isTip(final BlockState state, final boolean includeMergedTip) {
+        if (!state.is(ModBlocks.POINTED_SANGRITE)) {
             return false;
         } else {
-            Thickness thickness = (Thickness)state.get(THICKNESS);
-            return thickness == Thickness.TIP || allowMerged && thickness == Thickness.TIP_MERGE;
+            DripstoneThickness thickness = (DripstoneThickness)state.getValue(THICKNESS);
+            return thickness == DripstoneThickness.TIP || includeMergedTip && thickness == DripstoneThickness.TIP_MERGE;
         }
     }
 
-    private static boolean isTip(BlockState state, Direction direction) {
-        return isTip(state, false) && state.get(VERTICAL_DIRECTION) == direction;
+    private static boolean isUnmergedTipWithDirection(final BlockState state, final Direction tipDirection) {
+        return isTip(state, false) && state.getValue(TIP_DIRECTION) == tipDirection;
     }
 
-    private static boolean isPointingDown(BlockState state) {
-        return isPointedDripstoneFacingDirection(state, Direction.DOWN);
+    private static boolean isStalactite(final BlockState state) {
+        return isPointedDripstoneWithDirection(state, Direction.DOWN);
     }
 
-    private static boolean isPointingUp(BlockState state) {
-        return isPointedDripstoneFacingDirection(state, Direction.UP);
+    private static boolean isStalagmite(final BlockState state) {
+        return isPointedDripstoneWithDirection(state, Direction.UP);
     }
 
-    private static boolean isHeldByPointedDripstone(BlockState state, WorldView world, BlockPos pos) {
-        return isPointingDown(state) && !world.getBlockState(pos.up()).isOf(ModBlocks.ICE_SPIKE);
+    private static boolean isStalactiteStartPos(final BlockState state, final LevelReader level, final BlockPos pos) {
+        return isStalactite(state) && !level.getBlockState(pos.above()).is(ModBlocks.POINTED_SANGRITE);
     }
 
-    protected boolean canPathfindThrough(BlockState state, NavigationType type) {
+    protected boolean isPathfindable(final BlockState state, final PathComputationType type) {
         return false;
     }
 
-    private static boolean isPointedDripstoneFacingDirection(BlockState state, Direction direction) {
-        return state.isOf(ModBlocks.POINTED_SANGRITE) && state.get(VERTICAL_DIRECTION) == direction;
+    private static boolean isPointedDripstoneWithDirection(final BlockState blockState, final Direction tipDirection) {
+        return blockState.is(ModBlocks.POINTED_SANGRITE) && blockState.getValue(TIP_DIRECTION) == tipDirection;
     }
 
-    @Nullable
-    private static BlockPos getCauldronPos(World world, BlockPos pos, Fluid fluid) {
-        Predicate<BlockState> predicate = (state) -> state.getBlock() instanceof AbstractCauldronBlock && ((AbstractCauldronBlock)state.getBlock()).canBeFilledByDripstone(fluid);
-        BiPredicate<BlockPos, BlockState> biPredicate = (posx, state) -> canDripThrough(world, posx, state);
-        return (BlockPos)searchInDirection(world, pos, Direction.DOWN.getDirection(), biPredicate, predicate, 11).orElse((BlockPos) null);
-    }
 
-    @Nullable
-    public static BlockPos getDripPos(World world, BlockPos pos) {
-        BiPredicate<BlockPos, BlockState> biPredicate = (posx, state) -> canDripThrough(world, posx, state);
-        return (BlockPos)searchInDirection(world, pos, Direction.UP.getDirection(), biPredicate, PointedSangriteBlock::canDrip, 11).orElse((BlockPos) null);
-    }
 
-    public static Fluid getDripFluid(ServerWorld world, BlockPos pos) {
-        return (Fluid)getFluid(world, pos, world.getBlockState(pos)).map((fluid) -> fluid.fluid).filter(PointedSangriteBlock::isFluidLiquid).orElse(Fluids.EMPTY);
-    }
-
-    private static Optional<DrippingFluid> getFluid(World world, BlockPos pos, BlockState state) {
-        return !isPointingDown(state) ? Optional.empty() : getSupportingPos(world, pos, state, 11).map((posx) -> {
-            BlockPos blockPos = posx.up();
-            BlockState blockState = world.getBlockState(blockPos);
+    private static Optional<FluidInfo> getFluidAboveStalactite(final Level level, final BlockPos stalactitePos, final BlockState stalactiteState) {
+        return !isStalactite(stalactiteState) ? Optional.empty() : findRootBlock(level, stalactitePos, stalactiteState, 11).map((rootPos) -> {
+            BlockPos abovePos = rootPos.above();
+            BlockState aboveState = level.getBlockState(abovePos);
             Fluid fluid;
-            if (blockState.isOf(Blocks.MUD) && !world.getDimension().ultrawarm()) {
+            if (aboveState.is(Blocks.MUD) && !(Boolean)level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, abovePos)) {
                 fluid = Fluids.WATER;
             } else {
-                fluid = world.getFluidState(blockPos).getFluid();
+                fluid = level.getFluidState(abovePos).getType();
             }
 
-            return new DrippingFluid(blockPos, fluid, blockState);
+            return new FluidInfo(abovePos, fluid, aboveState);
         });
     }
 
-    private static boolean isFluidLiquid(Fluid fluid) {
-        return fluid == Fluids.LAVA || fluid == Fluids.WATER;
+    private static boolean canFillCauldron(final Fluid fluidAbove) {
+        return fluidAbove == Fluids.LAVA || fluidAbove == Fluids.WATER;
     }
 
-    private static boolean canGrow(BlockState dripstoneBlockState, BlockState waterState) {
-        return dripstoneBlockState.isOf(ModBlocks.SANGRITE) && waterState.isOf(Blocks.WATER) && waterState.getFluidState().isStill();
+    private static boolean canGrow(final BlockState rootState, final BlockState aboveState) {
+        FluidState fluidState = aboveState.getFluidState();
+        return rootState.is(Blocks.DRIPSTONE_BLOCK) && fluidState.is(Fluids.WATER) && fluidState.isSource();
     }
 
-    private static Fluid getDripFluid(World world, Fluid fluid) {
-        if (fluid.matchesType(Fluids.EMPTY)) {
-            return world.getDimension().ultrawarm() ? Fluids.LAVA : Fluids.WATER;
+    private static ParticleOptions getDripParticle(final Level level, final Fluid fluidAbove, final BlockPos posAbove) {
+        if (fluidAbove.isSame(Fluids.EMPTY)) {
+            return (ParticleOptions)level.environmentAttributes().getValue(EnvironmentAttributes.DEFAULT_DRIPSTONE_PARTICLE, posAbove);
         } else {
-            return fluid;
+            return fluidAbove.is(FluidTags.LAVA) ? ParticleTypes.DRIPPING_DRIPSTONE_LAVA : ParticleTypes.DRIPPING_DRIPSTONE_WATER;
         }
     }
 
-    private static Optional<BlockPos> searchInDirection(WorldAccess world, BlockPos pos, Direction.AxisDirection direction, BiPredicate<BlockPos, BlockState> continuePredicate, Predicate<BlockState> stopPredicate, int range) {
-        Direction direction2 = Direction.get(direction, Axis.Y);
-        BlockPos.Mutable mutable = pos.mutableCopy();
+    private static Optional<BlockPos> findBlockVertical(final LevelAccessor level, final BlockPos pos, final Direction.AxisDirection axisDirection, final BiPredicate<BlockPos, BlockState> pathPredicate, final Predicate<BlockState> targetPredicate, final int maxSteps) {
+        Direction direction = Direction.get(axisDirection, Axis.Y);
+        BlockPos.MutableBlockPos mutablePos = pos.mutable();
 
-        for(int i = 1; i < range; ++i) {
-            mutable.move(direction2);
-            BlockState blockState = world.getBlockState(mutable);
-            if (stopPredicate.test(blockState)) {
-                return Optional.of(mutable.toImmutable());
+        for(int i = 1; i < maxSteps; ++i) {
+            mutablePos.move(direction);
+            BlockState state = level.getBlockState(mutablePos);
+            if (targetPredicate.test(state)) {
+                return Optional.of(mutablePos.immutable());
             }
 
-            if (world.isOutOfHeightLimit(mutable.getY()) || !continuePredicate.test(mutable, blockState)) {
+            if (level.isOutsideBuildHeight(mutablePos.getY()) || !pathPredicate.test(mutablePos, state)) {
                 return Optional.empty();
             }
         }
@@ -558,32 +497,34 @@ public class PointedSangriteBlock extends Block implements LandingBlock, Waterlo
         return Optional.empty();
     }
 
-    private static boolean canDripThrough(BlockView world, BlockPos pos, BlockState state) {
+    private static boolean canDripThrough(final BlockGetter level, final BlockPos pos, final BlockState state) {
         if (state.isAir()) {
             return true;
-        } else if (state.isOpaqueFullCube(world, pos)) {
+        } else if (state.isSolidRender()) {
             return false;
         } else if (!state.getFluidState().isEmpty()) {
             return false;
         } else {
-            VoxelShape voxelShape = state.getCollisionShape(world, pos);
-            return !VoxelShapes.matchesAnywhere(DRIP_COLLISION_SHAPE, voxelShape, BooleanBiFunction.AND);
+            VoxelShape collisionShape = state.getCollisionShape(level, pos);
+            return !Shapes.joinIsNotEmpty(REQUIRED_SPACE_TO_DRIP_THROUGH_NON_SOLID_BLOCK, collisionShape, BooleanOp.AND);
         }
     }
 
     static {
-        VERTICAL_DIRECTION = Properties.VERTICAL_DIRECTION;
-        THICKNESS = Properties.THICKNESS;
-        WATERLOGGED = Properties.WATERLOGGED;
-        TIP_MERGE_SHAPE = Block.createCuboidShape((double)5.0F, (double)0.0F, (double)5.0F, (double)11.0F, (double)16.0F, (double)11.0F);
-        UP_TIP_SHAPE = Block.createCuboidShape((double)5.0F, (double)0.0F, (double)5.0F, (double)11.0F, (double)11.0F, (double)11.0F);
-        DOWN_TIP_SHAPE = Block.createCuboidShape((double)5.0F, (double)5.0F, (double)5.0F, (double)11.0F, (double)16.0F, (double)11.0F);
-        BASE_SHAPE = Block.createCuboidShape((double)4.0F, (double)0.0F, (double)4.0F, (double)12.0F, (double)16.0F, (double)12.0F);
-        FRUSTUM_SHAPE = Block.createCuboidShape((double)3.0F, (double)0.0F, (double)3.0F, (double)13.0F, (double)16.0F, (double)13.0F);
-        MIDDLE_SHAPE = Block.createCuboidShape((double)2.0F, (double)0.0F, (double)2.0F, (double)14.0F, (double)16.0F, (double)14.0F);
-        DRIP_COLLISION_SHAPE = Block.createCuboidShape((double)6.0F, (double)0.0F, (double)6.0F, (double)10.0F, (double)16.0F, (double)10.0F);
+        TIP_DIRECTION = BlockStateProperties.VERTICAL_DIRECTION;
+        THICKNESS = BlockStateProperties.DRIPSTONE_THICKNESS;
+        WATERLOGGED = BlockStateProperties.WATERLOGGED;
+        SHAPE_TIP_MERGE = Block.column((double)6.0F, (double)0.0F, (double)16.0F);
+        SHAPE_TIP_UP = Block.column((double)6.0F, (double)0.0F, (double)11.0F);
+        SHAPE_TIP_DOWN = Block.column((double)6.0F, (double)5.0F, (double)16.0F);
+        SHAPE_FRUSTUM = Block.column((double)8.0F, (double)0.0F, (double)16.0F);
+        SHAPE_MIDDLE = Block.column((double)10.0F, (double)0.0F, (double)16.0F);
+        SHAPE_BASE = Block.column((double)12.0F, (double)0.0F, (double)16.0F);
+        STALACTITE_DRIP_START_PIXEL = SHAPE_TIP_DOWN.min(Axis.Y);
+        MAX_HORIZONTAL_OFFSET = (float)SHAPE_BASE.min(Axis.X);
+        REQUIRED_SPACE_TO_DRIP_THROUGH_NON_SOLID_BLOCK = Block.column((double)4.0F, (double)0.0F, (double)16.0F);
     }
 
-    static record DrippingFluid(BlockPos pos, Fluid fluid, BlockState sourceState) {
+    static record FluidInfo(BlockPos pos, Fluid fluid, BlockState sourceState) {
     }
 }

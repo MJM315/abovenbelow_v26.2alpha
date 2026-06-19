@@ -4,55 +4,160 @@
       "processor_type": "minecraft:rule",
       "rules": [
         {
-          "input_predicate": {
-            "block": "minecraft:cobweb",
-            "predicate_type": "minecraft:random_block_match",
-            "probability": 0.5
-          },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "west"
+              }
+            },
+            "probability": 0.1
+          },
           "output_state": {
-            "Name": "minecraft:air"
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "west"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "east"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "east"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "south"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "south"
+            }
+          }
+        },
+        {
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "input_predicate": {
+            "predicate_type": "minecraft:random_blockstate_match",
+            "block_state": {
+              "Name": "minecraft:end_portal_frame",
+              "Properties": {
+                "eye": "false",
+                "facing": "north"
+              }
+            },
+            "probability": 0.1
+          },
+          "output_state": {
+            "Name": "minecraft:end_portal_frame",
+            "Properties": {
+              "eye": "true",
+              "facing": "north"
+            }
           }
         },
         {
           "input_predicate": {
-            "block": "abovenbelow:aerostone",
+            "block": "minecraft:stone_bricks",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.01
+            "probability": 0.05
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "abovenbelow:aerostone_emerald_ore"
+            "Name": "minecraft:cracked_stone_bricks"
           }
         },
         {
           "input_predicate": {
-            "block": "abovenbelow:aerostone",
+            "block": "minecraft:stone_bricks",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.2
+            "probability": 0.05
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "abovenbelow:cobbled_aerostone"
+            "Name": "minecraft:mossy_stone_bricks"
           }
         },
         {
           "input_predicate": {
-            "block": "abovenbelow:aerostone",
+            "block": "minecraft:stone_bricks",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.07
+            "probability": 0.05
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
-            "Name": "abovenbelow:mossy_cobbled_aerostone"
+            "Name": "minecraft:infested_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.05
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:infested_mossy_stone_bricks"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "minecraft:stone_bricks",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.05
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "minecraft:infested_cracked_stone_bricks"
           }
         }
       ]

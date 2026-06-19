@@ -1,9 +1,9 @@
 {
-  "feature": "abovenbelow:skyshroom_patch",
+  "feature": "abovenbelow:golden_dandelion",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 100
+      "count": 30
     },
     {
       "type": "minecraft:in_square"

@@ -4,26 +4,6 @@
     "default": "minecraft:spruce_checked",
     "features": [
       {
-        "chance": 0.0525,
-        "feature": {
-          "feature": "fallen_spruce_tree",
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
         "chance": 0.025641026,
         "feature": "minecraft:mega_spruce_checked"
       },
@@ -34,6 +14,10 @@
       {
         "chance": 0.33333334,
         "feature": "minecraft:pine_checked"
+      },
+      {
+        "chance": 0.0325,
+        "feature": "minecraft:fallen_spruce_tree"
       }
     ]
   }

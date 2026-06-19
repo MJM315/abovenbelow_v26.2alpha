@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/warped_hydrangea_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/warped_hydrangea_top"
+    }
+  }
+}

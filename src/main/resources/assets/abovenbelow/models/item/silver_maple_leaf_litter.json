@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "abovenbelow:block/silver_maple_leaf_litter"
+  }
+}

@@ -1,0 +1,36 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"4": "abovenbelow:block/warped_fungus_full",
+		"all": "block/warped_fungus",
+		"particle": "block/warped_fungus"
+	},
+	"elements": [
+		{
+			"from": [7, 0, 7],
+			"to": [9, 5, 9],
+			"faces": {
+				"north": {"uv": [7, 16, 9, 11], "texture": "#all"},
+				"east": {"uv": [7, 16, 9, 11], "texture": "#all"},
+				"south": {"uv": [7, 16, 9, 11], "texture": "#all"},
+				"west": {"uv": [7, 16, 9, 11], "texture": "#all"},
+				"up": {"uv": [7, 14, 9, 16], "texture": "#all"},
+				"down": {"uv": [7, 14, 9, 16], "texture": "#all", "cullface": "down"}
+			}
+		},
+		{
+			"from": [3, 5, 3],
+			"to": [13, 9, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 1]},
+			"faces": {
+				"north": {"uv": [3, 11, 13, 7], "texture": "#all"},
+				"east": {"uv": [3, 11, 13, 7], "texture": "#all"},
+				"south": {"uv": [3, 11, 13, 7], "texture": "#all"},
+				"west": {"uv": [3, 11, 13, 7], "texture": "#all"},
+				"up": {"uv": [3, 1, 13, 11], "texture": "#4"},
+				"down": {"uv": [3, 1, 13, 11], "texture": "#4"}
+			}
+		}
+	]
+}

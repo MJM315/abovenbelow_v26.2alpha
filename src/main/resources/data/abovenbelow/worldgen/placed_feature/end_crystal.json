@@ -1,9 +1,9 @@
 {
-  "feature": "abovenbelow:obsidian_pillar",
+  "feature": "abovenbelow:end_crystal",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 10
+      "count": 30
     },
     {
       "type": "minecraft:in_square"
@@ -48,8 +48,7 @@
         ],
         "blocks": [
           "end_stone",
-          "abovenbelow:enigmite",
-          "abovenbelow:obsidian_dust"
+          "abovenbelow:crystal_moss"
         ]
       }
     },

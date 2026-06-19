@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/shadow_fern_tall_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/shadow_fern_tall_top"
+    }
+  }
+}

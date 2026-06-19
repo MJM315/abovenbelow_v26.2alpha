@@ -6,8 +6,6 @@
 package net.acaiiberry.abovenbelow.world.gen.feature;
 
 import com.mojang.serialization.Codec;
-import java.util.Optional;
-
 import net.acaiiberry.abovenbelow.block.ModBlocks;
 import net.acaiiberry.abovenbelow.world.gen.feature.util.ModDripstoneUtils;
 import net.minecraft.SharedConstants;
@@ -24,13 +22,14 @@ import net.minecraft.world.level.levelgen.Column;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.LargeDripstoneFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.LargeDripstoneConfiguration;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public class LargeAmethystClusterFeature extends Feature<LargeDripstoneConfiguration> {
-    public LargeAmethystClusterFeature(final Codec<LargeDripstoneConfiguration> codec) {
+import java.util.Optional;
+
+public class LargeSangriteSpikeFeature extends Feature<LargeDripstoneConfiguration> {
+    public LargeSangriteSpikeFeature(final Codec<LargeDripstoneConfiguration> codec) {
         super(codec);
     }
 
@@ -57,7 +56,7 @@ public class LargeAmethystClusterFeature extends Feature<LargeDripstoneConfigura
                     if (stalactite.isSuitableForWind(config) && stalagmite.isSuitableForWind(config)) {
                         wind = new WindOffsetter(origin.getY(), random, config.windSpeed);
                     } else {
-                        wind = LargeAmethystClusterFeature.WindOffsetter.noWind();
+                        wind = LargeSangriteSpikeFeature.WindOffsetter.noWind();
                     }
 
                     boolean stalactiteBaseEmbeddedInStone = stalactite.moveBackUntilBaseIsInsideStoneAndShrinkRadiusIfNecessary(level, wind);
@@ -92,7 +91,7 @@ public class LargeAmethystClusterFeature extends Feature<LargeDripstoneConfigura
 
         for(BlockPos.MutableBlockPos pos = origin.atY(range.floor() + 2).mutable(); pos.getY() < range.ceiling() - 1; pos.move(Direction.UP)) {
             BlockPos windAdjustedPos = wind.offset(pos);
-            if (ModDripstoneUtils.isEmptyOrWater(level, windAdjustedPos) || level.getBlockState(windAdjustedPos).is(Blocks.AMETHYST_BLOCK)) {
+            if (ModDripstoneUtils.isEmptyOrWater(level, windAdjustedPos) || level.getBlockState(windAdjustedPos).is(ModBlocks.SANGRITE)) {
                 level.setBlock(windAdjustedPos, Blocks.CREEPER_HEAD.defaultBlockState(), 2);
             }
         }
@@ -173,9 +172,9 @@ public class LargeAmethystClusterFeature extends Feature<LargeDripstoneConfigura
                                 BlockPos windAdjustedPos = wind.offset(pos);
                                 if (ModDripstoneUtils.isEmptyOrWaterOrLava(level, windAdjustedPos)) {
                                     hasBeenOutOfStone = true;
-                                    Block block = SharedConstants.DEBUG_LARGE_DRIPSTONE ? Blocks.GLASS : Blocks.AMETHYST_BLOCK;
+                                    Block block = SharedConstants.DEBUG_LARGE_DRIPSTONE ? Blocks.GLASS : ModBlocks.SANGRITE;
                                     level.setBlock(windAdjustedPos, block.defaultBlockState(), 2);
-                                } else if (hasBeenOutOfStone && level.getBlockState(windAdjustedPos).is(BlockTags.BASE_STONE_OVERWORLD)) {
+                                } else if (hasBeenOutOfStone && level.getBlockState(windAdjustedPos).is(BlockTags.NETHER_CARVER_REPLACEABLES)) {
                                     break;
                                 }
 

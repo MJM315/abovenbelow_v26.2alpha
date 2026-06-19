@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/megablock_rose_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/megablock_rose_top"
+    }
+  }
+}

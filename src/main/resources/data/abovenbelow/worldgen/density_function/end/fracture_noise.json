@@ -1,0 +1,6 @@
+{
+  "type": "noise",
+  "noise": "abovenbelow:fracture_noise",
+  "xz_scale": 0.1,
+  "y_scale": 0.1
+}

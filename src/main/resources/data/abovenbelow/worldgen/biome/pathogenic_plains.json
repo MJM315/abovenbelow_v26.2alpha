@@ -1,36 +1,39 @@
 {
-  "carvers": {
-    "air": "minecraft:nether_cave"
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "minecraft:ambient.warped_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.nether.warped_forest"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:warped_spore"
+        },
+        "probability": 0.01428
+      }
+    ],
+    "minecraft:visual/fog_color": "#1a051a"
   },
+  "carvers": "minecraft:nether_cave",
   "downfall": 0,
   "effects": {
-    "additions_sound": {
-      "sound": "minecraft:ambient.underwater.loop.additions.rare",
-      "tick_chance": 0.0511
-    },
-    "ambient_sound": "minecraft:ambient.warped_forest.loop",
-    "fog_color": 16722402,
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.warped_forest.mood",
-      "tick_delay": 6000
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.nether.nether_wastes"
-    },
-    "particle": {
-      "options": {
-        "type": "abovenbelow:biofilm_particle"
-      },
-      "probability": 0.00828
-    },
-    "sky_color": 10631572,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
@@ -61,6 +64,7 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:nether_sprouts",
+      "minecraft:twisting_vines",
       "abovenbelow:biofilm_spikes",
       "abovenbelow:biofilm_spikes_ceiling",
       "abovenbelow:toxic_bubbles",
@@ -88,9 +92,9 @@
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:zombified_piglin",
-        "maxCount": 16,
-        "minCount": 10,
+        "type": "minecraft:enderman",
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 1
       }
     ],

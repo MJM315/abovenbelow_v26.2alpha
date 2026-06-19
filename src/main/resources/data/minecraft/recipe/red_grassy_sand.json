@@ -6,7 +6,7 @@
       "grass_block"
     ],
     "#": [
-      "sand"
+      "red_sand"
     ]
   },
   "pattern": [
@@ -14,7 +14,7 @@
     "#"
   ],
   "result": {
-    "id": "abovenbelow:grassy_sand",
+    "id": "abovenbelow:red_grassy_sand",
     "count": 1
   }
 }

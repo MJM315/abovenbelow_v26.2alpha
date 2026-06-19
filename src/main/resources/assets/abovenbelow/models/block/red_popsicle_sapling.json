@@ -3,8 +3,8 @@
 	"credit": "Made with Blockbench",
 	"textures": {
 		"3": "abovenbelow:block/popsicle_sapling_stem",
-		"4": "red_popsicle_block",
-		"5": "popsicle_sapling_stem",
+		"4": "abovenbelow:block/red_popsicle_block",
+		"5": "abovenbelow:block/popsicle_sapling_stem",
 		"particle": "abovenbelow:block/red_popsicle_block"
 	},
 	"elements": [

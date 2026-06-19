@@ -1,42 +1,31 @@
 {
-  "carvers": {
-    "air": [
-      "canyon",
-      "minecraft:cave",
-      "minecraft:cave_extra_underground"
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.jagged_peaks"
+      }
+    },
+    "minecraft:gameplay/increased_fire_burnout": true,
+    "minecraft:visual/sky_color": "#969696",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "ash"
+        },
+        "probability": 0.001
+      }
     ]
   },
-  "downfall": 0.9,
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0,
   "effects": {
-    "fog_color": 8753043,
-    "grass_color": 7039851,
-    "foliage_color": 10263708,
-    "ambient_sound": "minecraft:ambient.nether_wastes.loop",
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000
-    },
-    "additions_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.mood",
-      "tick_chance": 0.002
-    },
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.overworld.dripstone_caves"
-    },
-    "sky_color": 9280160,
-    "water_color": 9083287,
-    "water_fog_color": 329011,
-    "particle": {
-      "options": {
-        "type": "minecraft:large_smoke"
-      },
-      "probability": 0.005
-    }
+    "water_color": "#8c93a1"
   },
   "features": [
     [],
@@ -52,9 +41,7 @@
       "minecraft:monster_room_deep"
     ],
     [],
-    [
-      "abovenbelow:pumice_columns"
-    ],
+    [],
     [
       "minecraft:ore_dirt",
       "minecraft:ore_gravel",
@@ -96,14 +83,13 @@
       "minecraft:spring_lava_frozen"
     ],
     [
-      "minecraft:glow_lichen",
-      "abovenbelow:island_vegetation"
+      "minecraft:glow_lichen"
     ],
     [
       "minecraft:freeze_top_layer"
     ]
   ],
-  "has_precipitation": true,
+  "has_precipitation": false,
   "spawn_costs": {},
   "spawners": {
     "ambient": [

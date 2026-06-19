@@ -3,63 +3,39 @@
     "config": {
       "features": [
         {
-          "chance": 0.1,
+          "chance": 0.0325,
           "feature": {
-            "feature": "abovenbelow:trees_wisteria",
+            "feature": "minecraft:fallen_aspen_tree",
             "placement": []
           }
         },
         {
-          "chance": 0.1,
+          "chance": 0.35,
           "feature": {
-            "feature": "minecraft:super_birch_bees_0002",
+            "feature": "abovenbelow:maple",
             "placement": []
           }
         },
         {
-          "chance": 0.1,
+          "chance": 0.0325,
           "feature": {
-            "feature": "minecraft:oak_bees_005",
+            "feature": "minecraft:fallen_silver_maple_tree",
             "placement": []
           }
         },
         {
-          "chance": 0.1,
-          "feature": {
-            "feature": "abovenbelow:silver_maple",
-            "placement": []
-          }
+          "chance": 0.0325,
+          "feature": "minecraft:fallen_spruce_tree"
         },
         {
-          "chance": 0.1,
-          "feature": {
-            "feature": "abovenbelow:aspen",
-            "placement": []
-          }
-        },
-        {
-          "chance": 0.1,
-          "feature": {
-            "feature": "minecraft:dark_oak",
-            "placement": []
-          }
-        },
-        {
-          "chance": 0.1,
-          "feature": {
-            "feature": "minecraft:jungle_tree",
-            "placement": []
-          }
-        },
-        {
-          "chance": 0.1,
+          "chance": 0.2,
           "feature": {
             "feature": "minecraft:spruce",
             "placement": []
           }
         },
         {
-          "chance": 0.1,
+          "chance": 0.2,
           "feature": {
             "feature": "minecraft:pine",
             "placement": []
@@ -67,7 +43,7 @@
         }
       ],
       "default": {
-        "feature": "minecraft:cherry_bees_005",
+        "feature": "abovenbelow:aspen",
         "placement": []
       }
     },
@@ -80,14 +56,15 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 35,
-            "weight": 6
+            "data": 0,
+            "weight": 19
+          },
+          {
+            "data": 1,
+            "weight": 1
           }
         ]
       }
-    },
-    {
-      "type": "minecraft:in_square"
     },
     {
       "type": "minecraft:surface_water_depth_filter",

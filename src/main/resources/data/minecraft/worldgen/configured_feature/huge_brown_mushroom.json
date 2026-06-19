@@ -3,23 +3,36 @@
   "config": {
     "features": [
       {
-        "chance": 0.25,
+        "chance": 0.45,
         "feature": {
           "feature": {
             "config": {
               "ignore_vines": true,
-              "force_dirt": false,
               "minimum_size": {
                 "type": "minecraft:two_layers_feature_size",
                 "limit": 1,
                 "lower_size": 1,
                 "upper_size": 2
               },
-              "dirt_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:dirt"
-                }
+              "below_trunk_provider": {
+                "type": "minecraft:rule_based_state_provider",
+                "rules": [
+                  {
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "predicate": {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:cannot_replace_below_tree_trunk"
+                      }
+                    },
+                    "then": {
+                      "type": "minecraft:simple_state_provider",
+                      "state": {
+                        "Name": "minecraft:dirt"
+                      }
+                    }
+                  }
+                ]
               },
               "trunk_provider": {
                 "type": "minecraft:simple_state_provider",
@@ -50,58 +63,18 @@
                 }
               },
               "trunk_placer": {
-                "type": "minecraft:cherry_trunk_placer",
-                "base_height": 2,
-                "branch_count": {
-                  "type": "minecraft:weighted_list",
-                  "distribution": [
-                    {
-                      "data": 1,
-                      "weight": 1
-                    },
-                    {
-                      "data": 2,
-                      "weight": 1
-                    },
-                    {
-                      "data": 3,
-                      "weight": 1
-                    }
-                  ]
-                },
-                "branch_end_offset_from_top": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 0,
-                  "min_inclusive": -1
-                },
-                "branch_horizontal_length": {
-                  "type": "minecraft:uniform",
-                  "max_inclusive": 2,
-                  "min_inclusive": 2
-                },
-                "branch_start_offset_from_top": {
-                  "max_inclusive": -3,
-                  "min_inclusive": -4
-                },
+                "type": "abovenbelow:mushroom_trunk_placer",
+                "base_height": 15,
                 "height_rand_a": 1,
-                "height_rand_b": 20
+                "height_rand_b": 22
               },
               "foliage_placer": {
-                "type": "minecraft:acacia_foliage_placer",
-                "radius": 3,
-                "offset": 1
+                "type": "abovenbelow:mushroom_foliage_placer",
+                "radius": 5,
+                "offset": 2,
+                "height": 7
               },
-              "decorators": [
-                {
-                  "type": "minecraft:alter_ground",
-                  "provider": {
-                    "type": "minecraft:simple_state_provider",
-                    "state": {
-                      "Name": "minecraft:mycelium"
-                    }
-                  }
-                }
-              ]
+              "decorators": []
             },
             "type": "minecraft:tree"
           },
@@ -127,18 +100,31 @@
           "feature": {
             "config": {
               "ignore_vines": true,
-              "force_dirt": false,
               "minimum_size": {
                 "type": "minecraft:two_layers_feature_size",
                 "limit": 1,
                 "lower_size": 1,
                 "upper_size": 2
               },
-              "dirt_provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:dirt"
-                }
+              "below_trunk_provider": {
+                "type": "minecraft:rule_based_state_provider",
+                "rules": [
+                  {
+                    "if_true": {
+                      "type": "minecraft:not",
+                      "predicate": {
+                        "type": "minecraft:matching_block_tag",
+                        "tag": "minecraft:cannot_replace_below_tree_trunk"
+                      }
+                    },
+                    "then": {
+                      "type": "minecraft:simple_state_provider",
+                      "state": {
+                        "Name": "minecraft:dirt"
+                      }
+                    }
+                  }
+                ]
               },
               "trunk_provider": {
                 "type": "minecraft:simple_state_provider",
@@ -169,27 +155,18 @@
                 }
               },
               "trunk_placer": {
-                "type": "minecraft:silver_maple_trunk_placer",
+                "type": "abovenbelow:silver_maple_trunk_placer",
                 "base_height": 20,
                 "height_rand_a": 2,
                 "height_rand_b": 8
               },
               "foliage_placer": {
-                "type": "minecraft:acacia_foliage_placer",
+                "type": "minecraft:blob_foliage_placer",
                 "radius": 3,
-                "offset": 2
+                "offset": 2,
+                "height": 2
               },
-              "decorators": [
-                {
-                  "type": "minecraft:alter_ground",
-                  "provider": {
-                    "type": "minecraft:simple_state_provider",
-                    "state": {
-                      "Name": "minecraft:mycelium"
-                    }
-                  }
-                }
-              ]
+              "decorators": []
             },
             "type": "minecraft:tree"
           },
@@ -242,6 +219,10 @@
                 "west": "true"
               }
             }
+          },
+          "can_place_on": {
+            "type": "minecraft:matching_block_tag",
+            "tag": "minecraft:huge_brown_mushroom_can_place_on"
           }
         }
       },

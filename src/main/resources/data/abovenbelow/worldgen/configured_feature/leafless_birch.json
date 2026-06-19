@@ -43,7 +43,7 @@
             "upper_size": 2
           },
           "trunk_placer": {
-            "type": "minecraft:legacy_birch_trunk_placer",
+            "type": "abovenbelow:legacy_birch_trunk_placer",
             "base_height": 8,
             "height_rand_a": 12,
             "height_rand_b": 0
@@ -102,7 +102,7 @@
                 "upper_size": 2
               },
               "trunk_placer": {
-                "type": "minecraft:birch_trunk_placer",
+                "type": "abovenbelow:birch_trunk_placer",
                 "base_height": 8,
                 "height_rand_a": 12,
                 "height_rand_b": 0

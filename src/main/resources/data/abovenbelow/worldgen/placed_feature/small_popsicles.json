@@ -1,10 +1,7 @@
 {
-  "feature": "abovenbelow:autumn_flowers",
+  "feature": "abovenbelow:small_popsicles",
   "placement": [
-    {
-      "type": "minecraft:rarity_filter",
-      "chance": 4
-    },
+
     {
       "type": "minecraft:in_square"
     },
@@ -17,7 +14,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 64
+      "count": 32
     },
     {
       "type": "minecraft:random_offset",
@@ -39,6 +36,22 @@
       "predicate": {
         "type": "minecraft:matching_block_tag",
         "tag": "minecraft:air"
+      }
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "offset": [
+          0,
+          -1,
+          0
+        ],
+        "blocks": [
+          "minecraft:snow_block",
+          "minecraft:packed_ice",
+          "minecraft:blue_ice"
+        ]
       }
     }
   ]

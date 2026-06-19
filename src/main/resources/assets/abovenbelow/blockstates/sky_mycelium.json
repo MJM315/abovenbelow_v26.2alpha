@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "abovenbelow:block/sky_mycelium"
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium"
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium"
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium"
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium",
+        "y": 270
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium_flower"
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium_flower",
+        "y": 90
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium_flower",
+        "y": 180
+      },
+      {
+        "model": "abovenbelow:block/sky_mycelium_flower",
+        "y": 270
+      }
+
+    ],
+    "snowy=true": {
+      "model": "abovenbelow:block/sky_mycelium_snow"
+    }
+  }
+}

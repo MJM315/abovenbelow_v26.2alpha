@@ -1,8 +1,13 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "abovenbelow:block/grass_block",
+    "model": "abovenbelow:block/red_grassy_sand",
     "tints": [
+      {
+        "type": "minecraft:grass",
+        "downfall": 1.0,
+        "temperature": 0.5
+      },
       {
         "type": "minecraft:grass",
         "downfall": 1.0,

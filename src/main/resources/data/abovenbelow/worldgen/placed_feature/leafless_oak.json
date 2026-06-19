@@ -3,11 +3,19 @@
     "config": {
       "features": [
         {
-          "chance": 0.6,
+          "chance": 0.5,
           "feature": {
             "feature": "abovenbelow:leafless_oak",
             "placement": []
           }
+        },
+        {
+          "chance": 0.0525,
+          "feature": "minecraft:fallen_oak_tree"
+        },
+        {
+          "chance": 0.0525,
+          "feature": "minecraft:fallen_birch_tree"
         }
       ],
       "default": {
@@ -24,11 +32,11 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 6,
+            "data": 4,
             "weight": 7
           },
           {
-            "data": 2,
+            "data": 1,
             "weight": 1
           }
         ]

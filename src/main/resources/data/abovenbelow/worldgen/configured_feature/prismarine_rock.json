@@ -1,52 +1,12 @@
 {
-  "type": "minecraft:vegetation_patch",
+  "type": "minecraft:block_blob",
   "config": {
-    "surface": "floor",
-    "depth": 1,
-    "vertical_range": 50,
-    "extra_bottom_block_chance": 1,
-    "extra_edge_column_chance": 0.3,
-    "vegetation_chance": 0.06,
-    "xz_radius": 3,
-    "replaceable": "#minecraft:overworld_carver_replaceables",
-    "ground_state": {
-      "type": "minecraft:weighted_state_provider",
-      "entries": [
-        {
-          "weight": 1,
-          "data": {
-            "Name": "minecraft:sandstone"
-          }
-        }
-      ]
+    "state": {
+      "Name": "minecraft:prismarine"
     },
-    "vegetation_feature": {
-      "feature": {
-        "config": {
-          "direction": "up",
-          "allowed_placement": {
-            "type": "minecraft:unobstructed"
-          },
-          "prioritize_tip": true,
-          "layers": [
-            {
-              "height": {
-                "type": "minecraft:uniform",
-                "min_inclusive": 0,
-                "max_inclusive": 4
-              },
-              "provider": {
-                "type": "minecraft:simple_state_provider",
-                "state": {
-                  "Name": "minecraft:bone_block"
-                }
-              }
-            }
-          ]
-        },
-        "type": "minecraft:block_column"
-      },
-      "placement": []
+    "can_place_on": {
+      "type": "minecraft:matching_block_tag",
+      "tag": "minecraft:sand"
     }
   }
 }

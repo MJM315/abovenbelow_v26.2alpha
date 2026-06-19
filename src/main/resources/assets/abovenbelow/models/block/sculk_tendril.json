@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "abovenbelow:block/sculk_tendril"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "abovenbelow:item/nether_shrub"
+    "model": "abovenbelow:item/warped_hydrangea"
+
   }
 }

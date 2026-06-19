@@ -1,238 +1,180 @@
 {
-  "type": "minecraft:equipment",
+  "type": "minecraft:chest",
   "pools": [
     {
       "entries": [
         {
-          "type": "minecraft:loot_table",
-          "value": {
-            "pools": [
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:chainmail_helmet"
-                  }
-                ],
-                "rolls": 1
-              },
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:chainmail_chestplate"
-                  }
-                ],
-                "rolls": 1
-              }
-            ]
-          },
-          "weight": 4
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:harming"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
         },
         {
-          "type": "minecraft:loot_table",
-          "value": {
-            "pools": [
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:iron_helmet"
-                  }
-                ],
-                "rolls": 1
-              },
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:iron_chestplate"
-                  }
-                ],
-                "rolls": 1
-              }
-            ]
-          },
-          "weight": 2
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:infested"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
         },
         {
-          "type": "minecraft:loot_table",
-          "value": {
-            "pools": [
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:diamond_helmet"
-                  }
-                ],
-                "rolls": 1
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:weaving"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:slowness"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:weakness"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:wind_charged"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:slow_falling"
+            }
+          ],
+          "name": "minecraft:lingering_potion"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:arrow"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:poison"
+            }
+          ],
+          "name": "minecraft:arrow"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": 1,
+              "function": "minecraft:set_count"
+            },
+            {
+              "function": "minecraft:set_potion",
+              "id": "minecraft:strong_slowness"
+            }
+          ],
+          "name": "minecraft:arrow"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
               },
-              {
-                "conditions": [
-                  {
-                    "chance": 0.5,
-                    "condition": "minecraft:random_chance"
-                  }
-                ],
-                "entries": [
-                  {
-                    "type": "minecraft:item",
-                    "functions": [
-                      {
-                        "components": {
-                          "minecraft:trim": {
-                            "material": "minecraft:amethyst",
-                            "pattern": "minecraft:eye"
-                          }
-                        },
-                        "function": "minecraft:set_components"
-                      },
-                      {
-                        "enchantments": {
-                          "minecraft:fire_protection": 4,
-                          "minecraft:projectile_protection": 4,
-                          "minecraft:protection": 4
-                        },
-                        "function": "minecraft:set_enchantments"
-                      }
-                    ],
-                    "name": "minecraft:diamond_chestplate"
-                  }
-                ],
-                "rolls": 1
-              }
-            ]
-          }
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:fire_charge"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:wind_charge"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "minecraft:equipment/trial_chamber"
+  "random_sequence": "minecraft:spawners/trial_chamber/items_to_drop_when_ominous"
 }

@@ -1,0 +1,74 @@
+{
+  "type": "mul",
+  "argument1": {
+    "type": "spline",
+    "spline": {
+      "coordinate": "abovenbelow:end/center",
+      "points": [
+        {
+          "derivative": 0,
+          "location": 0,
+          "value": 0
+        },
+        {
+          "derivative": 0,
+          "location": 0.06,
+          "value": {
+            "coordinate": "abovenbelow:end/small_island_noise",
+            "points": [
+              {
+                "derivative": 0,
+                "location": -1,
+                "value": -0.3
+              },
+              {
+                "derivative": 0,
+                "location": 0,
+                "value": 0
+              },
+              {
+                "derivative": 0,
+                "location": 1,
+                "value": 0.3
+              }
+            ]
+          }
+
+        },
+        {
+          "derivative": 0,
+          "location": 0,
+          "value": 1.2
+        },
+
+        {
+          "derivative": 0,
+          "location": 1.3,
+          "value": {
+            "coordinate": "abovenbelow:end/small_island_noise",
+            "points": [
+              {
+                "derivative": 0,
+                "location": -1,
+                "value": -3
+              },
+              {
+                "derivative": 0,
+                "location": 0,
+                "value": 0
+              },
+              {
+                "derivative": 0,
+                "location": 1,
+                "value": 3
+              }
+            ]
+          }
+
+        }
+
+      ]
+    }
+  },
+  "argument2": "abovenbelow:end/end_depth"
+}

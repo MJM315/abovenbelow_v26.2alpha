@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "abovenbelow:block/skygrass_block",
+    "model": "abovenbelow:block/sky_grass_block",
     "tints": [
       {
         "type": "minecraft:grass",

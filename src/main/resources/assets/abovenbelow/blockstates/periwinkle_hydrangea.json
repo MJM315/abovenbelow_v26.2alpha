@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "abovenbelow:block/periwinkle_hydrangea_bottom"
+    },
+    "half=upper": {
+      "model": "abovenbelow:block/periwinkle_hydrangea_top"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "abs",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "abovenbelow:end/center",
+        "points": [
+          {
+            "location": 0.06,
+            "derivative": 0,
+            "value": 0
+          },
+          {
+            "location": 0.6,
+            "derivative": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    "argument2": {
+      "type": "noise",
+      "noise": "abovenbelow:end_jaggedness",
+      "xz_scale": 0.05,
+      "y_scale": 0.03
+    }
+  }
+}

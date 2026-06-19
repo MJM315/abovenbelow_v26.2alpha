@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "abovenbelow:block/sky_sandstone_bottom",
+    "side": "abovenbelow:block/sky_sandstone_side",
+    "top": "abovenbelow:block/sky_sandstone_top"
+  }
+}

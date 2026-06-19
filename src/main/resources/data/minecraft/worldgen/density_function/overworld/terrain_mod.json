@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:add",
+  "argument1": "minecraft:overworld/dunes",
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": 0,
+    "argument2": 0
+  }
+}

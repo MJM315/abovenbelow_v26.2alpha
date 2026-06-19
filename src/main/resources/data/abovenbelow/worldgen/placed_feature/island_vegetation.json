@@ -3,9 +3,23 @@
     "config": {
       "features": [
         {
-          "chance": 0.6,
+          "chance": 0.2,
           "feature": {
             "feature": "abovenbelow:tropical_tree",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.3,
+          "feature": {
+            "feature": "abovenbelow:papaya",
+            "placement": []
+          }
+        },
+        {
+          "chance": 0.3,
+          "feature": {
+            "feature": "abovenbelow:mega_papaya",
             "placement": []
           }
         }

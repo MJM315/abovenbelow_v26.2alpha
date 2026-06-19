@@ -4,32 +4,16 @@
     "default": "minecraft:jungle_tree",
     "features": [
       {
-        "chance": 0.0225,
-        "feature": {
-          "feature": "fallen_oak_tree",
-          "placement": [
-            {
-              "type": "minecraft:block_predicate_filter",
-              "predicate": {
-                "type": "minecraft:would_survive",
-                "state": {
-                  "Name": "minecraft:oak_sapling",
-                  "Properties": {
-                    "stage": "0"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
         "chance": 0.1,
         "feature": "minecraft:fancy_oak_checked"
       },
       {
         "chance": 0.5,
         "feature": "minecraft:jungle_bush"
+      },
+      {
+        "chance": 0.0525,
+        "feature": "minecraft:fallen_jungle_tree"
       }
     ]
   }

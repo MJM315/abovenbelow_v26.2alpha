@@ -1,61 +1,50 @@
 {
-  "carvers": {},
-  "downfall": 0,
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.nether_wastes.loop",
+      "additions": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.04
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:falling_obsidian_tear"
+        },
+        "probability": 0.007
+      }
+    ],
+    "minecraft:visual/ambient_light_color": 2621501
+  },
+  "carvers": [],
+  "downfall": 0.5,
   "effects": {
-    "particle": {
-      "options": {
-        "type": "minecraft:falling_obsidian_tear"
-      },
-      "probability": 0.004
-    },
-    "fog_color": 12638463,
-    "ambient_sound": "minecraft:ambient.nether_wastes.loop",
-    "music": {
-      "max_delay": 24000,
-      "min_delay": 12000,
-      "replace_current_music": false,
-      "sound": "minecraft:music.credits"
-    },
-    "additions_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.additions",
-      "tick_chance": 0.04
-    },
-    "mood_sound": {
-      "block_search_extent": 8,
-      "offset": 2,
-      "sound": "minecraft:ambient.basalt_deltas.mood",
-      "tick_delay": 600
-    },
-    "sky_color": 7907327,
-    "water_color": 4159204,
-    "grass_color": 0,
-    "foliage_color": 0,
-    "water_fog_color": 329011
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
     [],
     [],
+    [],
     [
-      "minecraft:end_gateway_return"
+      "minecraft:end_gateway_return",
+      "abovenbelow:fibergrass"
     ],
     [],
     [],
     [],
+    [],
     [
-      "abovenbelow:huge_obsidian_mushroom"
-    ],
-    [],
-    [],
-    []
+      "abovenbelow:huge_obsidian_mushroom",
+      "abovenbelow:obsidian_mushroom_extra",
+      "minecraft:chorus_plant"
+
+
+    ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {
-    "minecraft:phantom": {
-      "energy_budget": 0.1,
-      "charge": 0.3
-    }
-  },
+  "spawn_costs": {},
   "spawners": {
     "ambient": [],
     "axolotls": [],
@@ -63,9 +52,9 @@
     "misc": [],
     "monster": [
       {
-        "maxCount": 1,
-        "minCount": 1,
         "type": "minecraft:enderman",
+        "maxCount": 4,
+        "minCount": 4,
         "weight": 10
       }
     ],
@@ -73,5 +62,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.9
+  "temperature": 1
 }
